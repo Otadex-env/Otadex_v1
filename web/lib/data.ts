@@ -44,6 +44,13 @@ export type Character = {
   citations?: string[];
   trivia?: string[];
   relations?: Relation[];
+  // Format de fiche de l'itération 1 (voir ANIME_WORKFLOW.md, étape 6).
+  role?: string;
+  affiliation?: string;
+  etat?: string;
+  pouvoirsDetail?: { nom: string; description: string; limite?: string; source?: string }[];
+  repliques?: { texte: string; source: string }[];
+  revelations?: string[];
 };
 
 /** Ce qu'une carte affiche (seules données envoyées au navigateur). */

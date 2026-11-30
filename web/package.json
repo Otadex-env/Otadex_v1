@@ -3,12 +3,15 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
-    "sync": "node scripts/sync-data.mjs && node scripts/fix-images.mjs && node scripts/clean-catalogue.mjs",
+    "sync": "node scripts/sync-data.mjs && node scripts/fix-images.mjs && node scripts/clean-catalogue.mjs && node scripts/check-catalogue.mjs",
     "images": "node scripts/fix-images.mjs",
     "dev": "next dev -p 3100",
     "build": "next build",
     "start": "next start -p 3100",
-    "clean": "node scripts/clean-catalogue.mjs"
+    "clean": "node scripts/clean-catalogue.mjs",
+    "check": "node scripts/check-catalogue.mjs",
+    "prebuild": "node scripts/check-catalogue.mjs",
+    "images:sheet": "node scripts/image-sheet.mjs"
   },
   "dependencies": {
     "next": "15.5.9",

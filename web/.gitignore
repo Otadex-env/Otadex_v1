@@ -2,3 +2,6 @@ node_modules
 .next
 next-env.d.ts
 *.tsbuildinfo
+
+# Planche de contrôle des images (outil local, non publié)
+review/

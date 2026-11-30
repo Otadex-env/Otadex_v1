@@ -12,6 +12,16 @@ import { CONTACT, SITE_URL } from "@/lib/site";
 
 export const dynamicParams = false;
 
+const ROLE_LABELS: Record<string, React.ReactNode> = {
+  principal: <T fr="Personnage principal" en="Main character" />,
+  allié: <T fr="Allié" en="Ally" />,
+  rival: <T fr="Rival" en="Rival" />,
+  mentor: <T fr="Mentor" en="Mentor" />,
+  antagoniste: <T fr="Antagoniste" en="Antagonist" />,
+  ambivalent: <T fr="Change de camp" en="Shifting loyalties" />,
+  secondaire: <T fr="Personnage secondaire" en="Supporting character" />,
+};
+
 type Props = { params: Promise<{ id: string }> };
 
 export function generateStaticParams() {
@@ -45,8 +55,10 @@ export default async function CharacterPage({ params }: Props) {
   const facts = [
     [<T fr="Âge" en="Age" />, c.age],
     [<T fr="Sexe" en="Gender" />, c.sexe],
-    // Le statut répète souvent le badge du haut : on ne l'affiche qu'une fois.
-    [<T fr="Statut" en="Status" />, c.statut !== c.rang ? c.statut : ""],
+    // L'ancien « statut » n'est plus affiché : il mélangeait état, rôle et poste,
+    // souvent faux (voir ANIME_WORKFLOW.md). Le rôle le remplace, saisi à la main.
+    [<T fr="Rôle" en="Role" />, c.role ? ROLE_LABELS[c.role] ?? c.role : ""],
+    [<T fr="Affiliation" en="Affiliation" />, c.affiliation],
     [<T fr="Nationalité" en="Nationality" />, c.nationalite],
     [<T fr="Naissance" en="Born" />, c.dateNaissance],
     [<T fr="Voix japonaise" en="Japanese voice" />, c.voixJaponaise],
@@ -101,7 +113,21 @@ La bonne information, et où la vérifier (épisode, chapitre) :
             </section>
           )}
 
-          {!!c.pouvoirs?.length && (
+          {c.pouvoirsDetail?.length ? (
+            <section>
+              <h2><T fr="Pouvoirs et capacités" en="Powers and abilities" /></h2>
+              <ul className="powers">
+                {c.pouvoirsDetail.map((p) => (
+                  <li key={p.nom}>
+                    <h3>{p.nom}</h3>
+                    <p>{p.description}</p>
+                    {p.limite && <p className="limit"><strong><T fr="Limite" en="Limit" /> :</strong> {p.limite}</p>}
+                    {p.source && <p className="src">{p.source}</p>}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : !!c.pouvoirs?.length && (
             <section>
               <h2><T fr="Pouvoirs et capacités" en="Powers and abilities" /></h2>
               <ul className="list">{c.pouvoirs.map((p) => <li key={p}>{p}</li>)}</ul>
@@ -125,10 +151,17 @@ La bonne information, et où la vérifier (épisode, chapitre) :
             </section>
           )}
 
-          {!!c.citations?.length && (
+          {!!c.repliques?.length && (
             <section>
-              <h2><T fr="Citations" en="Quotes" /></h2>
-              <ul className="list">{c.citations.map((q) => <li key={q}>« {q} »</li>)}</ul>
+              <h2><T fr="Répliques" en="Quotes" /></h2>
+              <ul className="quotes">
+                {c.repliques.map((q) => (
+                  <li key={q.texte}>
+                    <blockquote>« {q.texte} »</blockquote>
+                    <cite>{q.source}</cite>
+                  </li>
+                ))}
+              </ul>
             </section>
           )}
 
@@ -136,6 +169,19 @@ La bonne information, et où la vérifier (épisode, chapitre) :
             <section>
               <h2><T fr="Le savais-tu ?" en="Did you know?" /></h2>
               <ul className="list">{c.trivia.map((t) => <li key={t}>{t}</li>)}</ul>
+            </section>
+          )}
+
+          {(!!c.revelations?.length || c.etat) && (
+            <section>
+              <h2><T fr="Révélations" en="Spoilers" /></h2>
+              <details className="spoiler">
+                <summary><T fr="Afficher les révélations sur l'histoire" en="Show story spoilers" /></summary>
+                <ul className="list">
+                  {c.etat && <li><T fr="État à la fin de l'histoire connue :" en="Status at the latest point of the story:" /> {c.etat}</li>}
+                  {c.revelations?.map((r) => <li key={r}>{r}</li>)}
+                </ul>
+              </details>
             </section>
           )}
 

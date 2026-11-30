@@ -232,6 +232,19 @@ footer .legal { margin-top: 32px; font-size: 12px; }
 .note a { color: var(--accent); }
 .report { margin-top: 36px; padding: 14px 16px; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); font-size: 14px; }
 .report a { color: var(--accent); font-weight: 700; }
+/* Fiches au format détaillé */
+.powers { display: grid; gap: 10px; }
+.powers li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.powers h3 { font-size: 17px; margin-bottom: 4px; }
+.powers p { color: var(--text); }
+.powers .limit { margin-top: 8px; color: var(--muted); font-size: 14px; }
+.powers .src, .quotes cite { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; font-style: normal; }
+.quotes { display: grid; gap: 10px; }
+.quotes li { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 14px; padding: 14px 16px; }
+.quotes blockquote { margin: 0; font-size: 17px; }
+.spoiler { background: var(--card); border: 1px dashed var(--line); border-radius: 14px; padding: 12px 16px; }
+.spoiler summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+.spoiler[open] summary { margin-bottom: 10px; }
 
 @media (max-width: 900px) {
   .profile { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "head" "side" "body"; }

@@ -14,7 +14,7 @@
 //      une fois sourcées.
 //   3. Images d'un autre personnage, repérées à la main (liste WRONG_IMAGES).
 import { readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /** Fichiers qui montrent un autre personnage que celui de la fiche. */
@@ -23,14 +23,15 @@ export const WRONG_IMAGES = {
 };
 
 // Valeur entière à retirer : il n'y a pas d'information derrière la note.
-const EMPTY = /^(non (listée?s?|précisée?|confirmée?|vérifiée?)\b|n\/a\b)|nos sources|source unique|non recoupée|selon une source/i;
+// (Pas de \b après « é » : en JavaScript, « é » n'est pas une lettre pour \b.)
+export const EMPTY = /^(non (listée?s?|précisée?|confirmée?|vérifiée?)(?=$|[\s(,.—-])|n\/a(?=$|[\s—-]))|nos sources|source unique|non recoupée|selon une source|selon certaines sources|non officiel/i;
 // Note entre parenthèses à retirer, la valeur reste.
-const NOTE = /\s*\((?:source ?:[^)]*|[^)]*dans certaines sources|détails ?: non listés? dans nos sources|[^)]*selon (?:Epicstream|MacMyths|TVmaze|Attack of the Fanboy)[^)]*)\)/gi;
+export const NOTE = /\s*\((?:source ?:[^)]*|[^)]*certaines sources[^)]*|détails ?: non listés? dans nos sources|[^)]*selon (?:Epicstream|MacMyths|TVmaze|Attack of the Fanboy)[^)]*)\)/gi;
 // Anecdote qui parle des sources au lieu du personnage.
-const SOURCE_TALK = /nos sources|une seule source|selon une source|une autre source|les sources (divergent|donnent)|la source consultée|selon les sources|dans les sources/i;
+export const SOURCE_TALK = /nos sources|une seule source|selon une source|une autre source|les sources (divergent|donnent)|la source consultée|selon les sources|dans les sources/i;
 // Mention de site en fin de phrase : « … selon Epicstream ».
-const SITE_NOTE = /\s+selon (Epicstream|MacMyths|TVmaze|Attack of the Fanboy|Fandom|MyAnimeList|MAL)\s*$/i;
-const PLACEHOLDER = /\s*—\s*Statut\s*:\s*Voir œuvre/gi;
+export const SITE_NOTE = /\s+selon (Epicstream|MacMyths|TVmaze|Attack of the Fanboy|Fandom|MyAnimeList|MAL)\s*$/i;
+export const PLACEHOLDER = /\s*—\s*Statut\s*:\s*Voir œuvre/gi;
 
 const TEXT_FIELDS = ["age", "dateNaissance", "voixAnglaise", "voixJaponaise", "voixFrancaise", "nationalite", "sexe", "taille", "groupeSanguin"];
 
@@ -53,8 +54,10 @@ export function cleanCharacter(c) {
 
   for (const k of TEXT_FIELDS) {
     if (typeof out[k] !== "string") continue;
-    const v = out[k].replace(NOTE, "").replace(SITE_NOTE, "").trim();
-    if (EMPTY.test(out[k]) || /\bnon précisée?$/i.test(v)) {
+    const v = out[k].replace(NOTE, "").replace(SITE_NOTE, "").replace(/\s+selon les sources/gi, "").trim();
+    // Testé après le retrait des notes entre parenthèses : « 15 ans (16 ans selon
+    // certaines sources) » garde « 15 ans », « 31 ans selon certaines sources » part.
+    if (EMPTY.test(v) || /\bnon précisée?$/i.test(v)) {
       changes.push(`${k} retiré : « ${out[k]} »`);
       delete out[k];
       removed.push(k);
@@ -102,11 +105,25 @@ export function cleanCharacter(c) {
     }
   }
 
+  // 4. Statut « Vivant » : valeur mise par défaut par l'ancien import
+  //    (setup_anime.js), fausse pour plusieurs personnages qui meurent dans
+  //    leur série, et qui dévoile l'histoire quand elle est juste. Retirée.
+  if (/^vivante?$/i.test((out.statut ?? "").trim())) {
+    changes.push(`statut retiré : « ${out.statut} » (valeur par défaut)`);
+    delete out.statut;
+    removed.push("statut");
+  }
+
   return { clean: out, changes, removed, citations };
 }
 
+/** Rôles possibles d'un personnage (champ « role », saisi à la main). */
+export const ROLES = ["principal", "allié", "rival", "mentor", "antagoniste", "ambivalent", "secondaire"];
+/** États possibles (champ « etat », toujours affiché comme révélation). */
+export const ETATS = ["vivant", "décédé", "inconnu"];
+
 // Utilisation en ligne de commande : nettoie web/data/characters.json.
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
   const DATA = join(dirname(fileURLToPath(import.meta.url)), "..", "data");
   const file = join(DATA, "characters.json");
   const all = JSON.parse(readFileSync(file, "utf8"));
