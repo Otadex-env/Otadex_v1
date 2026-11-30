@@ -29,11 +29,16 @@
  *   AGE: 16 ans
  *   NAISSANCE: 15 juillet
  *   NATIONALITE: Japonais
- *   STATUT_PERSO: Vivant
- *   DESCRIPTION: ...
- *   POUVOIRS: One For All, Full Cowl
- *   CITATIONS: Citation 1 | Citation 2
+ *   ROLE: principal          (principal, allié, rival, mentor, antagoniste, ambivalent, secondaire)
+ *   AFFILIATION: Lycée U.A., classe 1-A
+ *   ETAT: vivant             (vivant, décédé, inconnu — affiché comme révélation ; à omettre si non vérifié)
+ *   DESCRIPTION: ...         (sans révélation majeure)
+ *   POUVOIR: One For All | Ce que ça fait, en 2-3 phrases | Limite ou prix à payer | Épisode 1
+ *   POUVOIR: Full Cowl | ... | ... | Épisode 40
+ *   REPLIQUE: Texte exact de la réplique | Épisode 12   (sans source précise : ne pas l'ajouter)
+ *   REVELATION: Fait qui dévoile l'histoire (identité secrète, mort…), masqué par défaut
  *   TRIVIA: Fait 1 | Fait 2
+ *   (Champ inconnu ou non vérifié : ne pas l'écrire. Ne jamais écrire « Non listée », « source unique »…)
  *   VOIX_JP: Daiki Yamashita
  *   VOIX_EN: Justin Briner
  *   RELATION: Katsuki Bakugo|rival
@@ -147,6 +152,21 @@ function parseText(text) {
           case 'NAISSANCE':    currentChar.dateNaissance = value; break;
           case 'NATIONALITE':  currentChar.nationalite = value; break;
           case 'STATUT_PERSO': currentChar.statut = value; break;
+          case 'ROLE':         currentChar.role = value.toLowerCase(); break;
+          case 'AFFILIATION':  currentChar.affiliation = value; break;
+          case 'ETAT':         currentChar.etat = value.toLowerCase(); break;
+          case 'REVELATION':   (currentChar.revelations ??= []).push(value); break;
+          case 'REPLIQUE': {
+            const [texte, source = ''] = value.split('|').map(s => s.trim());
+            (currentChar.repliques ??= []).push({ texte, source });
+            break;
+          }
+          case 'POUVOIR': {
+            const [nom, description = '', limite = '', source = ''] = value.split('|').map(s => s.trim());
+            (currentChar.pouvoirsDetail ??= []).push(Object.fromEntries(
+              Object.entries({ nom, description, limite, source }).filter(([, v]) => v)));
+            break;
+          }
           case 'DESCRIPTION':  currentChar.description = value; break;
           case 'POUVOIRS':     currentChar.pouvoirs = value.split(',').map(p => p.trim()); break;
           case 'CITATIONS':    currentChar.citations = value.split('|').map(c => c.trim()); break;
@@ -180,7 +200,6 @@ function parseText(text) {
     if (!c.id && c.nom) {
       c.id = `${anime.prefix}-${toSlug(c.nom)}`;
     }
-    if (!c.statut) c.statut = 'Vivant';
     if (!c.pouvoirs) c.pouvoirs = [];
     if (!c.citations) c.citations = [];
     if (!c.trivia) c.trivia = [];
@@ -341,11 +360,22 @@ function generateImportScript(anime, characters) {
 
   const charsCode = characters.map((c, i) => {
     const imgPath = buildImagePath(anime, c);
+    // Champs facultatifs : écrits seulement s'ils sont renseignés (jamais de
+    // valeur par défaut comme « Vivant » ou « Inconnu »).
+    const optional = {};
+    for (const k of ['sexe', 'age', 'dateNaissance', 'nationalite', 'statut', 'voixJaponaise', 'voixAnglaise', 'role', 'affiliation', 'etat']) {
+      if (c[k]) optional[k] = c[k];
+    }
+    for (const k of ['pouvoirsDetail', 'repliques', 'revelations']) {
+      if (c[k] && c[k].length) optional[k] = c[k];
+    }
+    const extra = Object.entries(optional).map(([k, v]) => `
+      ${k}: ${JSON.stringify(v)},`).join('');
     return `
   // ── ${c.nom}
   {
     id: '${c.id}',
-    data: {
+    data: {${extra}
       nom: ${JSON.stringify(c.nom)},
       animeName: ${JSON.stringify(anime.nom)},
       animeId: '${anime.slug}',
@@ -354,17 +384,10 @@ function generateImportScript(anime, characters) {
       imagePath: ${JSON.stringify(imgPath)},
       images: [],
       description: ${JSON.stringify(c.description || '')},
-      sexe: ${JSON.stringify(c.sexe || 'Inconnu')},
-      age: ${JSON.stringify(c.age || '')},
-      dateNaissance: ${JSON.stringify(c.dateNaissance || '')},
-      nationalite: ${JSON.stringify(c.nationalite || '')},
-      statut: ${JSON.stringify(c.statut || 'Vivant')},
       pouvoirs: ${JSON.stringify(c.pouvoirs)},
-      citations: ${JSON.stringify(c.citations)},
+      citations: [],
       trivia: ${JSON.stringify(c.trivia)},
       relations: ${JSON.stringify(c.relations)},
-      voixJaponaise: ${JSON.stringify(c.voixJaponaise || '')},
-      voixAnglaise: ${JSON.stringify(c.voixAnglaise || '')},
       auteurId: '${auteurId}',
       likesCount: 0,
     },
@@ -540,6 +563,31 @@ async function main() {
   console.log(`🔑  Slug      : ${anime.slug}`);
   console.log(`🏷️   Préfixe   : ${anime.prefix}_`);
   console.log(`👥  Personnages: ${characters.length}\n`);
+
+  // Contrôle qualité (web/scripts/check-catalogue.mjs) : on refuse d'écrire
+  // une fiche fausse ou trompeuse. Les fiches seulement « à enrichir » passent.
+  const { pathToFileURL } = require('url');
+  const { checkCharacter } = await import(pathToFileURL(path.join(ROOT, 'web', 'scripts', 'check-catalogue.mjs')).href);
+  let blocked = 0;
+  for (const c of characters) {
+    if (c.citations && c.citations.length) {
+      console.warn(`  ⚠️  ${c.nom} : CITATIONS ignorées (sans source). Utilise REPLIQUE: texte | Épisode N`);
+      c.citations = [];
+    }
+    const { bloquant, enrichir } = checkCharacter({ ...c, animeId: anime.slug, animeName: anime.nom, images: ['à venir'] });
+    if (bloquant.length) {
+      blocked++;
+      console.error(`  ✖ ${c.nom}`);
+      for (const b of bloquant) console.error(`      - ${b}`);
+    } else if (enrichir.length) {
+      console.log(`  · ${c.nom} : ${enrichir.join(' ; ')}`);
+    }
+  }
+  if (blocked) {
+    console.error(`\n❌  ${blocked} fiche(s) refusée(s) : corrige le .docx puis relance. Rien n'a été modifié.`);
+    process.exit(1);
+  }
+  console.log('');
 
   console.log('📦  Étape C — Mise à jour app_assets.dart...');
   updateAppAssets(anime, characters);

@@ -243,66 +243,87 @@ env NODE_OPTIONS='--require ./scripts/google_time_offset.js' node scripts/normal
 **Collection** : `characters`
 **Document ID** : `mha-izuku-midoriya` (même convention que `app_assets.dart`)
 
-### Structure complète du document
+### Règle d'or : vérifié ou absent
+
+Une fiche ne contient que des informations vérifiées. **Un champ inconnu n'est pas écrit** : jamais de « Non listée dans nos sources », « source unique », « Voir œuvre », « Vivant » par défaut. Un champ absent ne s'affiche pas ; une information fausse détruit la confiance dans tout le catalogue.
+
+Le contrôle qualité refuse les fiches fausses ou trompeuses :
+
+```bash
+npm --prefix web run check              # résumé
+npm --prefix web run check -- --detail  # chaque problème, fiche par fiche
+```
+
+`setup_anime.js` le lance avant tout import, et la construction du site échoue si une fiche est bloquée.
+
+### Structure du document
 
 ```json
 {
   "nom": "Izuku Midoriya",
   "animeName": "My Hero Academia",
   "animeId": "my-hero-academia",
-  "rang": "Héros Pro",
+  "rang": "Élève de la classe 1-A du lycée U.A.",
+  "role": "principal",
+  "affiliation": "Lycée U.A., classe 1-A",
   "popularityRank": 1,
   "imagePath": "https://raw.githubusercontent.com/Otadex-env/otadex-assets/main/Animé pictures/My Hero Academia/Izuku Midoriya/mha_izuku1.jpeg",
   "images": [],
-  "description": "Né sans Alter dans un monde de super-héros, Izuku Midoriya...",
+  "description": "Résumé sans révélation majeure, 300 caractères ou plus…",
   "sexe": "Masculin",
   "age": "16 ans",
-  "dateNaissance": "15 juillet",
-  "nationalite": "Japonais",
-  "statut": "Vivant",
-  "pouvoirs": ["One For All", "Full Cowl", "Blackwhip", "Fa Jin"],
-  "citations": [
-    "Je cours toujours droit devant !",
-    "Mon héritage, c'est tout ce dont j'ai besoin."
-  ],
-  "trivia": [
-    "Son carnet de héros était numéroté #13.",
-    "Il a mémorisé plus de 1000 techniques de héros."
-  ],
-  "relations": [
+  "voixJaponaise": "Daiki Yamashita",
+  "pouvoirsDetail": [
     {
-      "nomPersonnage": "Katsuki Bakugo",
-      "type": "rival"
-    },
-    {
-      "nomPersonnage": "All Might",
-      "type": "mentor"
+      "nom": "One For All",
+      "description": "Ce que fait le pouvoir, en 2 ou 3 phrases claires.",
+      "limite": "Son prix ou sa contrainte (ce qui rend le pouvoir intéressant).",
+      "source": "Épisode 1"
     }
   ],
-  "voixJaponaise": "Daiki Yamashita",
-  "voixAnglaise": "Justin Briner",
+  "pouvoirs": ["One For All"],
+  "repliques": [
+    { "texte": "Texte exact de la réplique", "source": "Épisode 12" }
+  ],
+  "citations": [],
+  "revelations": ["Fait qui dévoile l'histoire : affiché masqué, à toucher pour le lire."],
+  "etat": "vivant",
+  "trivia": ["Fait vérifiable et intéressant, pas une répétition d'un autre champ."],
+  "relations": [{ "nomPersonnage": "All Might", "type": "mentor" }],
   "auteurId": "kohei-horikoshi",
   "likesCount": 0
 }
 ```
 
-### Champs obligatoires minimum
+### Les champs, un par un
 
-| Champ            | Obligatoire | Notes                                           |
-| ---------------- | ----------- | ----------------------------------------------- |
-| `nom`            | ✅          | Nom complet affiché                             |
-| `animeName`      | ✅          | Affiché sous le nom dans la fiche               |
-| `animeId`        | ✅          | Doit correspondre au doc dans `animes/`         |
-| `rang`           | ✅          | Tier affiché (Grade 1, Spécial, Héros Pro…)     |
-| `popularityRank` | ✅          | 1-3 → trending, 1-10 → recommandé, 1 → featured |
-| `imagePath`      | ✅          | URL GitHub raw de l'image principale            |
-| `description`    | ✅          | Bio affichée dans l'onglet Infos                |
-| `pouvoirs`       | ✅ (array)  | Affiché dans la section Pouvoirs                |
-| `citations`      | ✅ (array)  | Premier élément = citation hero card            |
-| `likesCount`     | ✅          | Initialiser à `0`                               |
-| `images`         | optionnel   | Si vide → fallback sur `app_assets.dart`        |
-| `trivia`         | optionnel   | Section Kage uniquement                         |
-| `relations`      | optionnel   | Chaque relation : `{nomPersonnage, type}`       |
+| Champ | Obligatoire | Règle |
+| --- | --- | --- |
+| `nom`, `animeName`, `animeId` | ✅ | |
+| `rang` | ✅ | Titre court affiché en badge (« Capitaine de la 6e division »). L'app en déduit le tier (voir plus bas). |
+| `popularityRank`, `imagePath`, `likesCount` | ✅ | |
+| `description` | ✅ | 300 caractères ou plus, **sans révélation majeure** (identité secrète, mort, trahison). |
+| `role` | recommandé | Une valeur parmi : `principal`, `allié`, `rival`, `mentor`, `antagoniste`, `ambivalent` (change de camp), `secondaire`. À choisir à la main, en connaissant la série. |
+| `affiliation` | facultatif | Groupe, école, organisation. |
+| `pouvoirsDetail` | recommandé | Chaque capacité importante : `nom`, `description` (2-3 phrases), `limite`, `source` (épisode ou chapitre de première apparition). |
+| `pouvoirs` | ✅ (array) | Ancien format, une ligne par pouvoir. Encore lu par l'app : garder les noms en attendant sa mise à jour. |
+| `repliques` | facultatif | `{ texte, source }`. **Sans épisode ni chapitre, pas de réplique.** Pas de résumé ni de reformulation présentée comme une citation. |
+| `citations` | `[]` | Ancien format sans source : toujours vide. Le nettoyage retire tout ce qui y est mis. |
+| `revelations` | facultatif | Faits qui dévoilent l'histoire, affichés masqués. |
+| `etat` | facultatif | `vivant`, `décédé`, `inconnu`. Toujours affiché comme révélation. À omettre si non vérifié. |
+| `statut` | ne plus utiliser | Ancien champ qui mélangeait l'état, le rôle et le poste. Remplacé par `etat`, `role` et `rang`. |
+| `sexe`, `age`, `dateNaissance`, `nationalite`, `voixJaponaise`, `voixAnglaise` | facultatifs | Vérifiés, sinon absents. |
+| `trivia` | facultatif | Pas de remplissage (« très populaire ») ni de répétition du doubleur. |
+| `images` | ✅ | Chaque image montre **ce** personnage : vérifier avec la planche (`npm --prefix web run images:sheet`). |
+| `relations` | facultatif | Chaque relation : `{nomPersonnage, type}` |
+
+### Sources à utiliser
+
+1. L'œuvre elle-même (épisode, chapitre) : c'est la seule source pour une réplique.
+2. Les sites officiels (studio, éditeur) et les guides officiels.
+3. Les wikis de fans (Fandom…) pour **vérifier** des faits, jamais pour copier leur texte : il est sous licence CC BY-SA (citation de la source et même licence obligatoires). Réécrire avec ses propres mots.
+
+En cas de doute, ne pas écrire l'information. Une fiche plus courte et juste vaut mieux qu'une fiche complète et fausse.
 
 ### Valeurs de `rang` et correspondance tier
 
@@ -356,6 +377,9 @@ env NODE_OPTIONS='--require ./scripts/google_time_offset.js' node scripts/normal
 - [ ] Firestore `creators/` : document créé si auteur non existant
 - [ ] Hot restart Flutter → personnages visibles en home (grille)
 - [ ] Tap sur un personnage → fiche ouvre, images galerie chargent
+- [ ] `npm --prefix web run check` : aucune fiche bloquée
+- [ ] Planche des images (`npm --prefix web run images:sheet`) : chaque image montre le bon personnage
+- [ ] Aucune réplique sans épisode ou chapitre, aucune révélation dans les descriptions
 
 ---
 
@@ -380,6 +404,7 @@ Les étapes 3-7 sont automatisées par deux scripts Node.js.
 ### `scripts/setup_anime.js` — Initialisation
 
 Lit un fichier `.docx` structuré et :
+- **Contrôle d'abord chaque fiche** : une fiche fausse ou trompeuse (note de travail, réplique sans source, rôle inconnu…) arrête tout, avant la moindre écriture
 - Crée les tokens couleurs dans `app_colors.dart`
 - Génère les listes vides dans `app_assets.dart`
 - Ajoute les 3 switch dans `firestore_character_service.dart`
@@ -390,6 +415,22 @@ Lit un fichier `.docx` structuré et :
 ```bash
 node scripts/setup_anime.js Mon\ Anime.docx
 ```
+
+Champs du `.docx` pour chaque personnage (une ligne par champ ; détail dans l'en-tête de `setup_anime.js`) :
+
+```
+PERSONNAGE: Izuku Midoriya
+RANG: Élève de la classe 1-A du lycée U.A.
+ROLE: principal
+AFFILIATION: Lycée U.A., classe 1-A
+DESCRIPTION: … (sans révélation)
+POUVOIR: One For All | Ce que ça fait | Limite ou prix | Épisode 1
+REPLIQUE: Texte exact | Épisode 12
+REVELATION: Fait qui dévoile l'histoire
+ETAT: vivant
+```
+
+`CITATIONS:` (sans source) est ignoré. Un champ non vérifié ne s'écrit pas.
 
 ### `scripts/push_images.js` — Publication des images
 
