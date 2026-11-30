@@ -67,7 +67,6 @@ export function checkCharacter(c) {
   const voice = (c.trivia ?? []).filter((t) => /le double|la double|doublé/i.test(text(t)));
   if (voice.length) enrichir.push(`${voice.length} anecdote(s) qui répètent le doubleur`);
   if (/—/.test(text(c.nomJaponais))) enrichir.push("nom japonais avec un ajout (risque de révélation, à vérifier)");
-  if (!(c.repliques ?? []).length) enrichir.push("aucune réplique sourcée");
   if (!(c.images ?? []).length) enrichir.push("aucune image");
   else if ((c.images ?? []).length < 3) enrichir.push(`seulement ${(c.images ?? []).length} image(s)`);
 

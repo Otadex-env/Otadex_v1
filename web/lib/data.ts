@@ -38,6 +38,7 @@ export type Character = {
   statut?: string;
   nationalite?: string;
   dateNaissance?: string;
+  taille?: string;
   voixJaponaise?: string;
   voixAnglaise?: string;
   pouvoirs?: string[];

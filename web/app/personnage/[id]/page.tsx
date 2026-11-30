@@ -61,6 +61,7 @@ export default async function CharacterPage({ params }: Props) {
     [<T fr="Affiliation" en="Affiliation" />, c.affiliation],
     [<T fr="Nationalité" en="Nationality" />, c.nationalite],
     [<T fr="Naissance" en="Born" />, c.dateNaissance],
+    [<T fr="Taille" en="Height" />, c.taille],
     [<T fr="Voix japonaise" en="Japanese voice" />, c.voixJaponaise],
     [<T fr="Voix anglaise" en="English voice" />, c.voixAnglaise],
   ].filter(([, v]) => v);
