@@ -1,0 +1,61 @@
+{
+  "id": "mha-eijiro-kirishima",
+  "_sources": [
+    "Anime : saison 4 épisodes 5, 9 et 10 (résumés des épisodes, Wikipédia anglais).",
+    "Alter, techniques, date de naissance, taille : My Hero Academia Wiki (Fandom), vérification des faits seulement."
+  ],
+  "rang": "Élève de la classe 1-A du lycée U.A. — Alter Hardening — Héros « Red Riot »",
+  "role": "allié",
+  "affiliation": "Lycée U.A., classe 1-A",
+  "dateNaissance": "16 octobre",
+  "taille": "170 cm",
+  "description": "Eijiro Kirishima, le héros Red Riot, est un élève de la classe 1-A franc, chaleureux et courageux, qui met un point d'honneur à se comporter avec virilité et loyauté. Il est l'un des rares à se lier d'amitié avec Bakugo, dont il supporte le caractère. Il garde pourtant la honte d'un passé où il s'est montré lâche. En stage chez le héros Fat Gum, il affronte les yakuzas du clan Shie Hassaikai et prouve qu'il est devenu le héros qui ne recule plus.",
+  "pouvoirs": [
+    "Hardening",
+    "Red Riot Unbreakable",
+    "Red Gauntlet",
+    "Red Counter"
+  ],
+  "pouvoirsDetail": [
+    {
+      "nom": "Hardening",
+      "description": "Il durcit tout ou partie de son corps, qui devient rugueux et tranchant comme de la roche. Il encaisse les coups et frappe plus fort.",
+      "limite": "Son corps durci a une limite : à force d'encaisser, le durcissement se dissipe et il s'épuise à le maintenir."
+    },
+    {
+      "nom": "Red Riot Unbreakable",
+      "description": "Il pousse son durcissement au maximum : son corps prend une allure monstrueuse et devient presque invulnérable aux attaques physiques.",
+      "limite": "Il ne peut tenir cette forme qu'environ 30 à 40 secondes.",
+      "source": "Saison 4, épisode 5 (épisode 68 au total)"
+    },
+    {
+      "nom": "Red Gauntlet",
+      "description": "Il charge l'adversaire et lui porte un seul coup de poing très puissant à l'estomac, encore plus redoutable sous sa forme Unbreakable."
+    },
+    {
+      "nom": "Red Counter",
+      "description": "Durci, il encaisse une attaque à bout portant puis riposte aussitôt d'un coup de poing direct."
+    }
+  ],
+  "trivia": [
+    "Face au combattant Rappa, il tient tête avec Fat Gum : vaincu, Rappa leur révèle le plan d'Overhaul par respect pour leur combat."
+  ],
+  "relations": [
+    {
+      "nomPersonnage": "Katsuki Bakugo",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Denki Kaminari",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Mina Ashido",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Fat Gum",
+      "type": "mentor"
+    }
+  ]
+}

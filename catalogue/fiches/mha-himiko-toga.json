@@ -1,0 +1,48 @@
+{
+  "id": "mha-himiko-toga",
+  "_sources": [
+    "Anime : saison 3 épisodes 6 et 22, saison 5 épisode 21 (résumés des épisodes, Wikipédia anglais).",
+    "Alter, date de naissance, taille : My Hero Academia Wiki (Fandom), vérification des faits seulement."
+  ],
+  "rang": "Membre de la Ligue des Vilains — Alter Transform",
+  "role": "antagoniste",
+  "affiliation": "Ligue des Vilains",
+  "dateNaissance": "7 août",
+  "taille": "157 cm",
+  "description": "Himiko Toga est une jeune membre de la Ligue des Vilains, souriante et imprévisible, fascinée par le sang. Elle affronte Ochaco et Tsuyu lors de l'attaque du camp d'entraînement de la classe 1-A, puis se retire quand d'autres élèves arrivent. Son Alter lui permet de se faire passer pour n'importe qui, ce qui en fait une infiltrée redoutable : elle se glisse ainsi parmi les candidats de l'examen de licence provisoire. Derrière son air enjoué, c'est l'une des vilaines les plus dangereuses de la Ligue.",
+  "pouvoirs": [
+    "Transform"
+  ],
+  "pouvoirsDetail": [
+    {
+      "nom": "Transform",
+      "description": "Elle prend l'apparence et la voix d'une personne dont elle a bu le sang. Plus elle en boit, plus la transformation peut durer : environ une tasse de sang lui donne dix-huit heures. Elle peut passer d'une apparence à l'autre si elle a bu le sang de plusieurs personnes.",
+      "limite": "Elle ne copie que des personnes dont elle a bu le sang. Ses propres vêtements restent par-dessus la transformation, et l'apparence empruntée fond en un liquide gris quand elle l'abandonne.",
+      "source": "Saison 3, épisode 22 (épisode 60 au total)"
+    }
+  ],
+  "revelations": [
+    "Son Alter s'éveille : en se transformant en quelqu'un, elle peut désormais utiliser aussi son Alter (saison 5, épisode 21, épisode 109 au total)."
+  ],
+  "trivia": [
+    "À l'examen de licence provisoire, elle se fait passer pour une candidate, Camie, et repart avec un échantillon du sang de Deku."
+  ],
+  "relations": [
+    {
+      "nomPersonnage": "Tomura Shigaraki",
+      "type": "allié"
+    },
+    {
+      "nomPersonnage": "Dabi",
+      "type": "allié"
+    },
+    {
+      "nomPersonnage": "Ochaco Uraraka",
+      "type": "rival"
+    },
+    {
+      "nomPersonnage": "Izuku Midoriya",
+      "type": "ennemi"
+    }
+  ]
+}

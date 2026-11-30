@@ -1,0 +1,38 @@
+{
+  "id": "mha-mirio-togata",
+  "_sources": [
+    "Anime : saison 3 épisode 25, saison 4 épisodes 2, 3, 8 et 11 (résumés des épisodes, Wikipédia anglais).",
+    "Alter, techniques, date de naissance, taille : My Hero Academia Wiki (Fandom), vérification des faits seulement."
+  ],
+  "rang": "Élève de 3e année du lycée U.A. — Membre des « Big Three » — Héros « Lemillion »",
+  "role": "allié",
+  "affiliation": "Lycée U.A., « Big Three »",
+  "dateNaissance": "15 juillet",
+  "taille": "181 cm",
+  "description": "Mirio Togata, le héros Lemillion, est en troisième année à l'U.A. et fait partie des « Big Three », les trois élèves les plus forts du lycée. Toujours souriant, il adore les blagues, même les plus ratées. Il met à lui seul toute la classe 1-A en difficulté lors d'un combat d'entraînement. Son talent est tel que le directeur Nezu l'avait proposé à All Might comme successeur du One For All. En stage chez Sir Nighteye, l'ancien acolyte d'All Might, il fait équipe avec Deku pour enquêter sur un clan de yakuzas et sur une petite fille, Eri.",
+  "pouvoirs": ["Permeation", "Phantom Menace"],
+  "pouvoirsDetail": [
+    {
+      "nom": "Permeation",
+      "description": "Il devient intangible et traverse la matière : murs, sol, et même les attaques ennemies passent à travers lui. En redevenant solide à l'intérieur d'un objet, il est éjecté vers l'extérieur, et il se sert de cet effet pour se propulser.",
+      "limite": "Quand il est intangible, la lumière, le son et l'air le traversent aussi : il ne voit plus, n'entend plus et ne respire plus. Il doit garder un pied solide pour ne pas tomber à travers le sol. Il lui a fallu un long entraînement pour maîtriser ces contraintes.",
+      "source": "Saison 3, épisode 25 (épisode 63 au total)"
+    },
+    {
+      "nom": "Phantom Menace",
+      "description": "Il plonge dans une surface, s'en fait éjecter, plonge dans une autre, et enchaîne ainsi à grande vitesse pour frapper tous ses adversaires de tous les côtés à la fois."
+    }
+  ],
+  "revelations": [
+    "En protégeant Eri, il reçoit une balle qui détruit les Alters et perd son pouvoir (saison 4, épisode 11, épisode 74 au total)."
+  ],
+  "trivia": [
+    "Quand il traverse quelque chose, ses vêtements, eux, ne passent pas : lors du combat contre la classe 1-A, ils tombent dès le début."
+  ],
+  "relations": [
+    { "nomPersonnage": "Tamaki Amajiki", "type": "ami" },
+    { "nomPersonnage": "Nejire Hado", "type": "ami" },
+    { "nomPersonnage": "Sir Nighteye", "type": "mentor" },
+    { "nomPersonnage": "Izuku Midoriya", "type": "allié" }
+  ]
+}

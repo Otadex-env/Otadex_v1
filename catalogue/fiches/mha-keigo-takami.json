@@ -1,0 +1,46 @@
+{
+  "id": "mha-keigo-takami",
+  "_sources": [
+    "Anime : saison 4 épisodes 24 et 25, saison 5 épisode 2, saison 6 épisodes 3 et 4 (résumés des épisodes, Wikipédia anglais).",
+    "Alter, techniques, date de naissance, taille : My Hero Academia Wiki (Fandom), vérification des faits seulement."
+  ],
+  "rang": "Héros « Hawks » — Alter Fierce Wings",
+  "role": "allié",
+  "affiliation": "Héros professionnel",
+  "dateNaissance": "28 décembre",
+  "taille": "172 cm",
+  "description": "Keigo Takami, le héros Hawks, est entré dans le top 10 des héros dès 18 ans, un record au Japon : il est classé numéro deux quand Endeavor devient numéro un. Rapide, détendu en apparence et très lucide, il règle les affaires si vite que ses équipes n'ont souvent plus qu'à nettoyer derrière lui. Il combat le Nomu surpuissant Hood aux côtés d'Endeavor, en protégeant les passants pendant que celui-ci affronte le monstre. Derrière son assurance, il rêve d'un monde où les héros auraient enfin du temps libre.",
+  "pouvoirs": [
+    "Fierce Wings",
+    "Lames de plumes"
+  ],
+  "pouvoirsDetail": [
+    {
+      "nom": "Fierce Wings",
+      "description": "De grandes ailes rouges qui lui permettent de voler, et dont il contrôle chaque plume à distance. Il les durcit, les lance comme des projectiles ou s'en sert pour porter des personnes : une seule plume suffit à soulever quelqu'un.",
+      "limite": "Son Alter n'augmente pas sa force physique : il compense par la vitesse et la précision.",
+      "source": "Saison 4, épisode 25 (épisode 88 au total)"
+    },
+    {
+      "nom": "Lames de plumes",
+      "description": "Il arrache deux grandes plumes de ses ailes et les durcit pour s'en servir comme d'épées, assez tranchantes pour découper des Nomu."
+    }
+  ],
+  "revelations": [
+    "Il infiltre la Ligue des Vilains en tant qu'agent double, sur ordre de la Commission de sécurité publique des héros (saison 5, épisode 2, épisode 90 au total).",
+    "Pendant la guerre contre le Front de libération du paranormal, il tue Twice pour l'empêcher de nuire, puis Dabi brûle ses ailes (saison 6, épisodes 3 et 4, épisodes 116 et 117 au total)."
+  ],
+  "trivia": [
+    "Il arrête les criminels ordinaires si vite que ses acolytes ne servent souvent qu'à nettoyer après son passage."
+  ],
+  "relations": [
+    {
+      "nomPersonnage": "Enji Todoroki",
+      "type": "allié"
+    },
+    {
+      "nomPersonnage": "Dabi",
+      "type": "ennemi"
+    }
+  ]
+}

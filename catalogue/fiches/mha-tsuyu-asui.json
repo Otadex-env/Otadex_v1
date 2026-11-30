@@ -1,0 +1,39 @@
+{
+  "id": "mha-tsuyu-asui",
+  "_sources": [
+    "Anime : saison 1 épisodes 10 et 11, saison 2 épisode 19 (résumés des épisodes, Wikipédia anglais).",
+    "Alter, techniques, date de naissance, taille : My Hero Academia Wiki (Fandom), vérification des faits seulement."
+  ],
+  "rang": "Élève de la classe 1-A du lycée U.A. — Alter Frog — Héroïne « Froppy »",
+  "role": "allié",
+  "affiliation": "Lycée U.A., classe 1-A",
+  "dateNaissance": "12 février",
+  "taille": "150 cm",
+  "description": "Tsuyu Asui, l'héroïne Froppy, est une élève de la classe 1-A calme, franche et lucide : elle dit toujours ce qu'elle pense, sans détour mais sans méchanceté. Lors de l'attaque de l'U.S.J., elle se retrouve encerclée sur un bateau avec Deku et Mineta, et le trio s'en sort en combinant leurs Alters. Très à l'aise dans l'eau, elle est aussi l'une des amies les plus proches d'Ochaco. Son sang-froid fait d'elle un appui précieux quand la situation tourne mal.",
+  "pouvoirs": ["Frog", "Camouflage", "Froppy Hopper"],
+  "pouvoirsDetail": [
+    {
+      "nom": "Frog",
+      "description": "Elle a les capacités d'une grenouille : elle nage très vite, fait des bonds immenses, adhère aux murs et projette sa langue jusqu'à 20 mètres, assez forte pour soulever une personne. Elle peut aussi sécréter différents mucus, irritant ou paralysant.",
+      "limite": "Comme une grenouille, elle supporte mal le froid : exposée trop longtemps, elle tombe dans une sorte d'hibernation et ne peut plus agir.",
+      "source": "Saison 1, épisode 10"
+    },
+    {
+      "nom": "Camouflage",
+      "description": "Elle adapte la couleur et la température de son corps à son environnement pour passer inaperçue."
+    },
+    {
+      "nom": "Froppy Hopper",
+      "description": "Elle utilise ses jambes de grenouille pour bondir à des hauteurs extrêmes."
+    }
+  ],
+  "trivia": [
+    "Un épisode original de l'anime lui est consacré : pendant son stage chez le héros Selkie, elle aide à démanteler un réseau de contrebandiers en mer (saison 2, épisode 19)."
+  ],
+  "relations": [
+    { "nomPersonnage": "Ochaco Uraraka", "type": "ami" },
+    { "nomPersonnage": "Izuku Midoriya", "type": "ami" },
+    { "nomPersonnage": "Minoru Mineta", "type": "camarade" },
+    { "nomPersonnage": "Momo Yaoyorozu", "type": "ami" }
+  ]
+}
