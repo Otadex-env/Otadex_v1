@@ -1,0 +1,59 @@
+{
+  "id": "mha-all-for-one",
+  "_sources": [
+    "Anime : saison 3 épisodes 10 et 11, saison 4 épisode 25 (résumés des épisodes, Wikipédia anglais).",
+    "Alter, apparence, nom réel, taille : My Hero Academia Wiki (Fandom), vérification des faits seulement.",
+    "Images : portrait masqué en premier (les autres images montrent son apparence de la fin de la série)."
+  ],
+  "rang": "Cerveau de la Ligue des Vilains — Ennemi juré d'All Might",
+  "role": "antagoniste",
+  "affiliation": "Ligue des Vilains",
+  "taille": "225 cm",
+  "imagePath": "https://raw.githubusercontent.com/Otadex-env/otadex-assets/main/Anim%C3%A9%20pictures/My%20Hero%20Academia/All%20For%20One/mha_allf6.jpeg",
+  "images": [
+    "https://raw.githubusercontent.com/Otadex-env/otadex-assets/main/Anim%C3%A9%20pictures/My%20Hero%20Academia/All%20For%20One/mha_allf6.jpeg",
+    "https://raw.githubusercontent.com/Otadex-env/otadex-assets/main/Anim%C3%A9%20pictures/My%20Hero%20Academia/All%20For%20One/mha_allf1.jpeg",
+    "https://raw.githubusercontent.com/Otadex-env/otadex-assets/main/Anim%C3%A9%20pictures/My%20Hero%20Academia/All%20For%20One/mha_allf2.jpeg",
+    "https://raw.githubusercontent.com/Otadex-env/otadex-assets/main/Anim%C3%A9%20pictures/My%20Hero%20Academia/All%20For%20One/mha_allf3.jpeg",
+    "https://raw.githubusercontent.com/Otadex-env/otadex-assets/main/Anim%C3%A9%20pictures/My%20Hero%20Academia/All%20For%20One/mha_allf4.jpeg",
+    "https://raw.githubusercontent.com/Otadex-env/otadex-assets/main/Anim%C3%A9%20pictures/My%20Hero%20Academia/All%20For%20One/mha_allf5.jpeg"
+  ],
+  "description": "All For One est l'ennemi juré d'All Might et le cerveau caché derrière la Ligue des Vilains. Longtemps le vilain le plus puissant du Japon, il a été grièvement blessé par All Might lors d'un affrontement passé : son visage n'est plus qu'une cicatrice et il vit sous un masque qui l'aide à respirer. Calme, poli et manipulateur, il agit dans l'ombre en guidant Tomura Shigaraki. Quand il entre enfin en scène, il montre une puissance capable de mettre All Might lui-même en difficulté.",
+  "pouvoirs": [
+    "All For One",
+    "Combinaison d'Alters"
+  ],
+  "pouvoirsDetail": [
+    {
+      "nom": "All For One",
+      "description": "Il vole l'Alter d'une personne, qui se retrouve sans pouvoir, et peut s'en servir lui-même. Il peut aussi donner les Alters qu'il a volés à d'autres. Au fil des années, il en a accumulé un très grand nombre."
+    },
+    {
+      "nom": "Combinaison d'Alters",
+      "description": "Il combine plusieurs Alters volés dans un seul membre pour décupler sa force, au point de repousser All Might.",
+      "source": "Saison 3, épisode 10 (épisode 48 au total)"
+    }
+  ],
+  "revelations": [
+    "Il est le frère aîné du premier porteur du One For All, le pouvoir d'All Might et de Deku (saison 4, épisode 25, épisode 88 au total).",
+    "Tomura Shigaraki, qu'il a choisi pour successeur, est le petit-fils de Nana Shimura, le maître d'All Might, que All For One a tuée (saison 3, épisode 11, épisode 49 au total).",
+    "Son vrai nom est Zen Shigaraki."
+  ],
+  "trivia": [
+    "Privé de ses yeux par ses blessures, il « voit » grâce à un Alter qui lui fait percevoir la chaleur et les vibrations autour de lui."
+  ],
+  "relations": [
+    {
+      "nomPersonnage": "All Might",
+      "type": "ennemi"
+    },
+    {
+      "nomPersonnage": "Tomura Shigaraki",
+      "type": "élève"
+    },
+    {
+      "nomPersonnage": "Izuku Midoriya",
+      "type": "ennemi"
+    }
+  ]
+}

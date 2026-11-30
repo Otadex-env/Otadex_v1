@@ -1,0 +1,35 @@
+{
+  "id": "mha-dabi",
+  "_sources": [
+    "Anime : saison 3 épisode 6, saison 6 épisodes 11 et 17 (résumés des épisodes, Wikipédia anglais).",
+    "Alter, date de naissance, taille : My Hero Academia Wiki (Fandom), vérification des faits seulement.",
+    "Nom japonais, rang, description et relations familiales visibles retirés : ils dévoilaient son identité."
+  ],
+  "rang": "Membre de la Ligue des Vilains — Alter Blueflame",
+  "role": "antagoniste",
+  "affiliation": "Ligue des Vilains",
+  "nomJaponais": "荼毘 (Dabi)",
+  "dateNaissance": "18 janvier",
+  "taille": "176 cm",
+  "description": "Dabi est un membre de la Ligue des Vilains, reconnaissable aux larges brûlures violacées qui couvrent son corps, retenues par des agrafes. Froid, sarcastique et imprévisible, il rejoint la Ligue en se réclamant des idées du Tueur de héros Stain. Son Alter produit des flammes bleues d'une puissance redoutable. Il participe à l'attaque du camp d'entraînement de la classe 1-A et nourrit une haine particulière envers Endeavor, le héros numéro deux, dont les raisons restent longtemps un mystère.",
+  "pouvoirs": ["Blueflame"],
+  "pouvoirsDetail": [
+    {
+      "nom": "Blueflame",
+      "description": "Il produit et contrôle des flammes bleues très destructrices, capables de couvrir de grandes zones à distance. Elles sont plus puissantes encore quand il est en colère.",
+      "limite": "Son corps supporte mal ses propres flammes : utilisées trop longtemps, elles le brûlent lui-même, ce qui limite fortement son endurance."
+    }
+  ],
+  "revelations": [
+    "Son vrai nom est Toya Todoroki : il est le fils aîné d'Endeavor et le frère de Shoto (saison 6, épisode 11, épisode 124 au total).",
+    "Il a hérité d'un feu plus puissant que celui de son père, mais de la constitution de sa mère, faite pour le froid : son propre feu le brûle. C'est ce qui l'a éloigné de son père (saison 6, épisode 17, épisode 130 au total)."
+  ],
+  "trivia": [
+    "Ses flammes étaient rouges et orange à l'origine : elles sont devenues bleues pendant sa croissance."
+  ],
+  "relations": [
+    { "nomPersonnage": "Tomura Shigaraki", "type": "allié" },
+    { "nomPersonnage": "Himiko Toga", "type": "allié" },
+    { "nomPersonnage": "Enji Todoroki", "type": "ennemi" }
+  ]
+}

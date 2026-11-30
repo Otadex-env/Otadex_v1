@@ -1,0 +1,67 @@
+{
+  "id": "mha-tomura-shigaraki",
+  "_sources": [
+    "Anime : saison 1 épisodes 9 à 12, saison 2 épisode 15, saison 3 épisodes 10 et 11, saison 5 épisodes 23 et 24, saison 6 épisode 4 (résumés des épisodes, Wikipédia anglais).",
+    "Alter, origine, date de naissance, taille : My Hero Academia Wiki (Fandom), vérification des faits seulement.",
+    "Ancien rang « Né Tenko Shimura » retiré : révélation majeure.",
+    "Images : mha_tomu1 (forme de la fin de la série) déplacée en dernier ; toutes ses images datent de la saison 5 ou après."
+  ],
+  "rang": "Chef de la Ligue des Vilains — Alter Decay",
+  "role": "antagoniste",
+  "affiliation": "Ligue des Vilains",
+  "nomJaponais": "死柄木 弔 (Shigaraki Tomura)",
+  "dateNaissance": "4 avril",
+  "taille": "175 cm",
+  "imagePath": "https://raw.githubusercontent.com/Otadex-env/otadex-assets/main/Anim%C3%A9%20pictures/My%20Hero%20Academia/Tomura%20Shigaraki/mha_tomu4.jpeg",
+  "images": [
+    "https://raw.githubusercontent.com/Otadex-env/otadex-assets/main/Anim%C3%A9%20pictures/My%20Hero%20Academia/Tomura%20Shigaraki/mha_tomu4.jpeg",
+    "https://raw.githubusercontent.com/Otadex-env/otadex-assets/main/Anim%C3%A9%20pictures/My%20Hero%20Academia/Tomura%20Shigaraki/mha_tomu3.jpeg",
+    "https://raw.githubusercontent.com/Otadex-env/otadex-assets/main/Anim%C3%A9%20pictures/My%20Hero%20Academia/Tomura%20Shigaraki/mha_tomu2.jpeg",
+    "https://raw.githubusercontent.com/Otadex-env/otadex-assets/main/Anim%C3%A9%20pictures/My%20Hero%20Academia/Tomura%20Shigaraki/mha_tomu5.jpeg",
+    "https://raw.githubusercontent.com/Otadex-env/otadex-assets/main/Anim%C3%A9%20pictures/My%20Hero%20Academia/Tomura%20Shigaraki/mha_tomu1.jpeg"
+  ],
+  "description": "Tomura Shigaraki dirige la Ligue des Vilains. Le visage couvert de mains, il se comporte d'abord comme un enfant capricieux et arrogant, qui ne supporte pas de perdre. Il voue une haine profonde aux héros et à All Might en particulier, qu'il rêve de tuer. Il apparaît lors de l'attaque de l'U.S.J., où la Ligue tente d'éliminer All Might. Guidé dans l'ombre par un mystérieux mentor, il apprend peu à peu à devenir un vrai chef, et l'une des plus grandes menaces de la série.",
+  "pouvoirs": [
+    "Decay"
+  ],
+  "pouvoirsDetail": [
+    {
+      "nom": "Decay",
+      "description": "Tout ce qu'il touche avec ses cinq doigts tombe en poussière, matière vivante ou non. La désintégration se propage rapidement : une victime touchée au bras doit parfois l'amputer pour survivre.",
+      "limite": "Il doit toucher sa cible avec les cinq doigts, et toucher un objet solide : on peut le contrer avec des liquides ou des particules.",
+      "source": "Saison 1, épisode 11"
+    }
+  ],
+  "revelations": [
+    "Son vrai nom est Tenko Shimura : il est le petit-fils de Nana Shimura, le maître d'All Might (saison 3, épisode 11, épisode 49 au total).",
+    "Enfant, il a tué sans le vouloir toute sa famille lorsque son Alter s'est déclenché pour la première fois. Les mains qu'il porte sur lui sont celles de ses proches (saison 5, épisodes 23 et 24, épisodes 111 et 112 au total).",
+    "Son Alter s'éveille : la désintégration se propage désormais à tout ce qui est relié à ce qu'il touche, et il rase une ville entière (saison 5, épisode 24, épisode 112 au total).",
+    "All For One lui a transmis son propre Alter (saison 6, épisode 4, épisode 117 au total).",
+    "Son nom de vilain vient d'un mot japonais qui signifie « faire son deuil » et du nom de famille d'All For One (saison 5, épisode 24, épisode 112 au total)."
+  ],
+  "trivia": [
+    "Grand amateur de jeux vidéo, il se rapproche de Spinner, un membre de la Ligue, grâce à cette passion commune."
+  ],
+  "relations": [
+    {
+      "nomPersonnage": "All For One",
+      "type": "mentor"
+    },
+    {
+      "nomPersonnage": "Dabi",
+      "type": "allié"
+    },
+    {
+      "nomPersonnage": "Himiko Toga",
+      "type": "allié"
+    },
+    {
+      "nomPersonnage": "All Might",
+      "type": "ennemi"
+    },
+    {
+      "nomPersonnage": "Izuku Midoriya",
+      "type": "ennemi"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mha-shota-aizawa",
+  "_sources": [
+    "Anime : saison 1 épisodes 5, 9 à 11 (résumés des épisodes, Wikipédia anglais).",
+    "Alter, équipement, blessures, date de naissance, taille : My Hero Academia Wiki (Fandom), vérification des faits seulement."
+  ],
+  "rang": "Professeur principal de la classe 1-A — Héros « Eraser Head »",
+  "role": "mentor",
+  "affiliation": "Lycée U.A. (professeur)",
+  "dateNaissance": "8 novembre",
+  "taille": "183 cm",
+  "description": "Shota Aizawa est le professeur principal de la classe 1-A et un héros de l'ombre, connu sous le nom d'Eraser Head. Débraillé, toujours fatigué en apparence, il préfère l'efficacité aux grands discours. Dès le premier jour, il soumet ses élèves à un test d'aptitude en menaçant de renvoyer le dernier du classement. Derrière cette sévérité, il protège ses élèves avant tout : lors de l'attaque de l'U.S.J., il affronte seul une foule de vilains pour leur laisser le temps de fuir, et en ressort gravement blessé.",
+  "pouvoirs": ["Erasure", "Arme de capture"],
+  "pouvoirsDetail": [
+    {
+      "nom": "Erasure",
+      "description": "En regardant quelqu'un, il annule son Alter tant que dure le regard. Ses cheveux se dressent quand il l'utilise. C'est une arme redoutable contre les vilains qui comptent uniquement sur leur pouvoir.",
+      "limite": "L'effet cesse dès qu'il cligne des yeux ou perd sa cible de vue. Ses yeux se dessèchent vite, ce qui l'oblige à cligner plus souvent. Il n'a aucun effet sur les Alters qui transforment le corps de façon permanente, ni sur la force physique naturelle."
+    },
+    {
+      "nom": "Arme de capture",
+      "description": "Une longue écharpe tissée de fils d'acier et de fibres de carbone, qu'il manie comme un fouet pour ligoter ses adversaires, se déplacer ou se suspendre. Ses lunettes cachent la direction de son regard : l'ennemi ne sait pas quel Alter il vient d'annuler."
+    }
+  ],
+  "revelations": [
+    "Pendant la guerre contre le Front de libération du paranormal, il perd un œil, ce qui limite fortement son Alter, et doit sacrifier sa jambe droite."
+  ],
+  "trivia": [
+    "Il garde toujours sur lui un collyre : ses yeux se dessèchent à force de rester grands ouverts pour utiliser son Alter."
+  ],
+  "relations": [
+    { "nomPersonnage": "Izuku Midoriya", "type": "élève" },
+    { "nomPersonnage": "Katsuki Bakugo", "type": "élève" },
+    { "nomPersonnage": "Shoto Todoroki", "type": "élève" },
+    { "nomPersonnage": "All Might", "type": "collègue" }
+  ]
+}

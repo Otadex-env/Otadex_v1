@@ -1,0 +1,50 @@
+{
+  "id": "mha-enji-todoroki",
+  "_sources": [
+    "Anime : saison 2 épisodes 6, 7 et 10, saison 4 épisodes 24 et 25, saison 6 épisode 11 (résumés des épisodes, Wikipédia anglais).",
+    "Alter, techniques, date de naissance, taille : My Hero Academia Wiki (Fandom), vérification des faits seulement."
+  ],
+  "rang": "Héros « Endeavor » — Alter Hellflame",
+  "role": "allié",
+  "affiliation": "Agence d'Endeavor",
+  "dateNaissance": "8 août",
+  "taille": "195 cm",
+  "description": "Enji Todoroki, le héros Endeavor, est longtemps le numéro deux, toujours derrière All Might. Incapable de le dépasser, il reporte son obsession sur ses enfants et élève durement son fils Shoto pour en faire le héros qui battra All Might. Ce passé pèse sur toute sa famille, et Shoto refuse d'utiliser le feu hérité de lui. Redoutablement efficace, il détient le record d'affaires résolues de l'histoire, mais son tempérament brutal effraie une partie du public. Il doit apprendre à devenir un héros, et un père, digne de ce nom.",
+  "pouvoirs": ["Hellflame", "Flashfire Fist", "Hell Spider", "Jet Burn"],
+  "pouvoirsDetail": [
+    {
+      "nom": "Hellflame",
+      "description": "Il produit et contrôle des flammes d'une intensité extrême, assez pour réduire en cendres des adversaires ou se propulser dans les airs.",
+      "limite": "S'il en abuse, son corps surchauffe : il s'épuise et ses capacités physiques diminuent."
+    },
+    {
+      "nom": "Flashfire Fist",
+      "description": "Sa technique emblématique : il pousse la température de ses flammes au maximum et les concentre en un point chauffé à blanc, pour des attaques dévastatrices ou des accélérations brutales."
+    },
+    {
+      "nom": "Hell Spider",
+      "description": "De longs jets de feu très fins jaillissent du bout de ses doigts et tranchent ce qu'ils touchent, jusqu'au sommet d'un gratte-ciel.",
+      "limite": "Comme ses attaques les plus puissantes, il ne peut pas la répéter souvent sans surchauffer."
+    },
+    {
+      "nom": "Jet Burn",
+      "description": "Un jet de flammes concentré qu'il projette sur sa cible, assez puissant pour envoyer un adversaire voler hors d'un immeuble.",
+      "limite": "Elle fait beaucoup chauffer son corps : il ne peut pas l'enchaîner."
+    }
+  ],
+  "revelations": [
+    "Après la retraite d'All Might, il devient le héros numéro un, puis affronte un Nomu surpuissant aux côtés de Hawks (saison 4, épisodes 24 et 25, épisodes 87 et 88 au total).",
+    "Dabi, de la Ligue des Vilains, est en réalité son fils aîné, Toya, qu'il croyait mort (saison 6, épisode 11, épisode 124 au total)."
+  ],
+  "trivia": [
+    "Au Festival sportif, il interpelle Deku pour lui dire que son pouvoir ressemble à celui d'All Might."
+  ],
+  "relations": [
+    { "nomPersonnage": "Shoto Todoroki", "type": "fils" },
+    { "nomPersonnage": "Rei Todoroki", "type": "épouse" },
+    { "nomPersonnage": "Fuyumi", "type": "famille" },
+    { "nomPersonnage": "Natsuo", "type": "famille" },
+    { "nomPersonnage": "All Might", "type": "rival" },
+    { "nomPersonnage": "Keigo Takami", "type": "allié" }
+  ]
+}
