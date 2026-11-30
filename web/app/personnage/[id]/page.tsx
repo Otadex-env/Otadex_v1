@@ -8,6 +8,7 @@ import { Gallery } from "@/components/Gallery";
 import { NewsletterBand } from "@/components/NewsletterBand";
 import { getCharacters, toCard } from "@/lib/data";
 import { fold } from "@/lib/search";
+import { CONTACT, SITE_URL } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -44,12 +45,19 @@ export default async function CharacterPage({ params }: Props) {
   const facts = [
     [<T fr="Âge" en="Age" />, c.age],
     [<T fr="Sexe" en="Gender" />, c.sexe],
-    [<T fr="Statut" en="Status" />, c.statut],
+    // Le statut répète souvent le badge du haut : on ne l'affiche qu'une fois.
+    [<T fr="Statut" en="Status" />, c.statut !== c.rang ? c.statut : ""],
     [<T fr="Nationalité" en="Nationality" />, c.nationalite],
     [<T fr="Naissance" en="Born" />, c.dateNaissance],
     [<T fr="Voix japonaise" en="Japanese voice" />, c.voixJaponaise],
     [<T fr="Voix anglaise" en="English voice" />, c.voixAnglaise],
   ].filter(([, v]) => v);
+  const report = `mailto:${CONTACT}?subject=${encodeURIComponent(`Erreur sur la fiche ${c.nom}`)}&body=${encodeURIComponent(`Fiche : ${SITE_URL}/personnage/${c.id}
+
+Ce qui est faux (texte, image, pouvoir…) :
+
+La bonne information, et où la vérifier (épisode, chapitre) :
+`)}`;
 
   return (
     <>
@@ -130,6 +138,11 @@ export default async function CharacterPage({ params }: Props) {
               <ul className="list">{c.trivia.map((t) => <li key={t}>{t}</li>)}</ul>
             </section>
           )}
+
+          <p className="report">
+            <T fr="Une information fausse ou une image d'un autre personnage ?" en="Wrong information or an image of another character?" />{" "}
+            <a href={report}><T fr="Signaler une erreur" en="Report an error" /></a>
+          </p>
         </article>
       </div>
 

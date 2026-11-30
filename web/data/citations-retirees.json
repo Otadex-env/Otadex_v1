@@ -1,0 +1,891 @@
+{
+  "clk-airi-sakura": {
+    "nom": "Airi Sakura",
+    "citations": [
+      "Derrière chaque photo, il y a une vérité que les mots ne peuvent pas exprimer."
+    ]
+  },
+  "clk-arisu-sakayanagi": {
+    "nom": "Arisu Sakayanagi",
+    "citations": [
+      "Chaque mot que je prononce est un coup planifié.",
+      "Il n'existe qu'une seule personne dans cet établissement qui mérite d'être mon adversaire."
+    ]
+  },
+  "clk-hiyori-shiina": {
+    "nom": "Hiyori Shiina",
+    "citations": [
+      "Un livre peut révéler la vérité sur une personne mieux que n'importe quelle conversation."
+    ]
+  },
+  "clk-honami-ichinose": {
+    "nom": "Honami Ichinose",
+    "citations": [
+      "On peut gagner sans écraser les autres.",
+      "La force d'une classe, c'est la confiance que ses membres se portent."
+    ]
+  },
+  "clk-ichika-amasawa": {
+    "nom": "Ichika Amasawa",
+    "citations": [
+      "Je suis l'une des rares à savoir vraiment qui tu es. Et ça ne me fait pas peur."
+    ]
+  },
+  "clk-kakeru-ryuen": {
+    "nom": "Kakeru Ryuen",
+    "citations": [
+      "La peur est l'outil de gestion le plus efficace.",
+      "Tu es le cerveau de la Classe D. Je l'ai compris depuis le début."
+    ]
+  },
+  "clk-kei-karuizawa": {
+    "nom": "Kei Karuizawa",
+    "citations": [
+      "Je ne veux plus jamais être faible.",
+      "Tu m'as utilisée... mais c'est toi qui m'as aussi sauvée."
+    ]
+  },
+  "clk-ken-sudo": {
+    "nom": "Ken Sudo",
+    "citations": [
+      "Je suis nul en cours, mais sur le terrain, personne ne me dépasse."
+    ]
+  },
+  "clk-kikyo-kushida": {
+    "nom": "Kikyo Kushida",
+    "citations": [
+      "Je veux être amie avec tout le monde à cette école.",
+      "Si tu révèles mon secret... je détruirai tout ce que tu as construit."
+    ]
+  },
+  "clk-kiyotaka-ayanokoji": {
+    "nom": "Kiyotaka Ayanokoji",
+    "citations": [
+      "Les humains ne sont que des instruments.",
+      "Je dois devenir le meilleur — non pour moi, mais pour prouver la fausseté de cette phrase."
+    ]
+  },
+  "clk-kohei-katsuragi": {
+    "nom": "Kohei Katsuragi",
+    "citations": [
+      "La discipline et les règles sont les seules bases fiables d'un succès durable."
+    ]
+  },
+  "clk-manabu-horikita": {
+    "nom": "Manabu Horikita",
+    "citations": [
+      "Deviens quelqu'un dont tu peux être fier — sans compter sur moi."
+    ]
+  },
+  "clk-mio-ibuki": {
+    "nom": "Mio Ibuki",
+    "citations": [
+      "Ryuen-kun m'a donné une raison de me battre. Maintenant je dois trouver la mienne."
+    ]
+  },
+  "clk-miyabi-nagumo": {
+    "nom": "Miyabi Nagumo",
+    "citations": [
+      "Les règles sont faites pour être utilisées, pas pour être respectées aveuglément."
+    ]
+  },
+  "clk-rokusuke-koenji": {
+    "nom": "Rokusuke Koenji",
+    "citations": [
+      "Je n'agis que selon mes propres règles. Ce que pensent les autres ne m'intéresse pas."
+    ]
+  },
+  "clk-sae-chabashira": {
+    "nom": "Sae Chabashira",
+    "citations": [
+      "Tu vises la Classe A — sinon je révèle ce que je sais sur toi."
+    ]
+  },
+  "clk-suzune-horikita": {
+    "nom": "Suzune Horikita",
+    "citations": [
+      "Je n'ai besoin de personne pour atteindre mon objectif.",
+      "Je me suis trompée. La force véritable ne se construit pas seul."
+    ]
+  },
+  "clk-takuya-yagami": {
+    "nom": "Takuya Yagami",
+    "citations": [
+      "La White Room m'a créé pour surpasser tout ce qui existait avant moi — y compris toi."
+    ]
+  },
+  "clk-tsubasa-nanase": {
+    "nom": "Tsubasa Nanase",
+    "citations": [
+      "Je voulais juste te connaître... vraiment."
+    ]
+  },
+  "clk-yosuke-hirata": {
+    "nom": "Yosuke Hirata",
+    "citations": [
+      "Je crois en la capacité de chacun à s'améliorer si on lui donne une chance."
+    ]
+  },
+  "fma-alphonse-elric": {
+    "nom": "Alphonse Elric",
+    "citations": [
+      "Je ne suis pas sûr d'être réel. Est-ce que mes souvenirs sont vrais ou juste ce que Ed a mis en moi ?",
+      "Frère ne ment pas. Il fait juste tout pour que je ne remarque pas ce qu'il sacrifie."
+    ]
+  },
+  "fma-edward-elric": {
+    "nom": "Edward Elric",
+    "citations": [
+      "Un humain qui sacrifie quelque chose d'humain peut récupérer quelque chose d'équivalent — c'est la Loi de l'Échange Équivalent.",
+      "Je ne peux pas m'arrêter. Tant qu'Al n'a pas récupéré son corps, je n'ai pas le droit de m'arrêter."
+    ]
+  },
+  "fma-father": {
+    "nom": "Père (Father)",
+    "citations": [
+      "Vous, les humains, vous appelez ça un péché. Mais je l'appelle le progrès.",
+      "Je voulais tout avoir — la connaissance, la liberté, la perfection. Et maintenant je n'ai plus rien."
+    ]
+  },
+  "fma-greed-ling-yao": {
+    "nom": "Greed / Ling Yao",
+    "citations": [
+      "Je veux tout — argent, femmes, pouvoir, liberté. Non, ce que je veux vraiment, c'est des camarades.",
+      "Ne te plains pas, gamin. Le monde appartient à ceux qui le veulent assez fort."
+    ]
+  },
+  "fma-izumi-curtis": {
+    "nom": "Izumi Curtis",
+    "citations": [
+      "Je suis une belle femme forte et quelque peu violente qui sait cuisiner — et je suis votre maîtresse.",
+      "Si vous n'avez pas souffert, vous n'avez pas appris l'alchimie."
+    ]
+  },
+  "fma-king-bradley": {
+    "nom": "King Bradley / Wrath",
+    "citations": [
+      "Le Führer n'a pas d'erreurs. C'est son existence même qui définit ce qu'est la juste décision.",
+      "Je suis né humain. Et je mourrai humain. C'est ma seule fierté en tant qu'Homunculus."
+    ]
+  },
+  "fma-maes-hughes": {
+    "nom": "Maes Hughes",
+    "citations": [
+      "Ma fille Elicia a dit ses premiers mots hier ! Vous voulez voir la photo ?",
+      "Mustang. J'ai trouvé quelque chose de très important. Ne t'approche pas de Central pour l'instant."
+    ]
+  },
+  "fma-pride-selim-bradley": {
+    "nom": "Pride / Selim Bradley",
+    "citations": [
+      "Je suis l'Orgueil. Le Premier-Né. Vous ne pouvez pas me battre dans les ténèbres.",
+      "C'est ça la différence entre nous, les humains. Vous vous battez pour des gens. Moi, je me bats pour la perfection."
+    ]
+  },
+  "fma-riza-hawkeye": {
+    "nom": "Riza Hawkeye",
+    "citations": [
+      "Je suis le lieutenant Hawkeye. Mon travail est de garder le colonel en vie.",
+      "Si le colonel s'égare, c'est moi qui l'abattrai. C'est notre pacte."
+    ]
+  },
+  "fma-roy-mustang": {
+    "nom": "Roy Mustang",
+    "citations": [
+      "Je deviendrai Führer d'Amestris. Ce n'est pas un rêve — c'est un objectif.",
+      "Un homme sait quand il doit pleurer. Et moi, je pleure dans la pluie."
+    ]
+  },
+  "fma-scar": {
+    "nom": "Scar",
+    "citations": [
+      "Je ne cherche pas la rédemption. Je cherche juste à protéger ce qui reste de mon peuple.",
+      "L'alchimie est une abomination contre Dieu. Je me sers d'une abomination pour punir d'autres abominateurs."
+    ]
+  },
+  "fma-van-hohenheim": {
+    "nom": "Van Hohenheim",
+    "citations": [
+      "J'ai vécu si longtemps, et j'ai tout perdu. Trisha était la seule chose qui me donnait envie de rester humain.",
+      "Père... c'est l'heure de rembourser cette dette. Avec toutes les âmes que tu m'as données."
+    ]
+  },
+  "fma-winry-rockbell": {
+    "nom": "Winry Rockbell",
+    "citations": [
+      "Vous savez ce que vous avez fait ? Vous avez abîmé mon automail sans raison !",
+      "Je vous attends ici à Resembool. Revenez vivants, tous les deux."
+    ]
+  },
+  "hxh-biscuit-krueger": {
+    "nom": "Biscuit Krueger",
+    "citations": [
+      "57 ans d'expérience et vous pensez que je n'ai pas tout vu ?",
+      "L'entraînement d'aujourd'hui vous tuera. C'est le but. Relevez-vous."
+    ]
+  },
+  "hxh-chrollo-lucilfer": {
+    "nom": "Chrollo Lucilfer",
+    "citations": [
+      "La vie n'a de valeur que parce qu'elle finit. C'est ce que nous rappelle Meteor City.",
+      "Je vole. Je tue. Mais la Brigade est ma famille. Ça ne change pas."
+    ]
+  },
+  "hxh-feitan-portor": {
+    "nom": "Feitan Portor",
+    "citations": [
+      "(Langue xingaise — incompréhensible dans l'intensité du combat)",
+      "Douleur... toi tu as causé beaucoup. Maintenant moi je te rends."
+    ]
+  },
+  "hxh-ging-freecss": {
+    "nom": "Ging Freecss",
+    "citations": [
+      "Tu es mon fils. La meilleure chose que j'ai faite dans ma vie. Et je n'en suis pas fier.",
+      "Le voyage, c'est ça qui compte. Pas la destination."
+    ]
+  },
+  "hxh-gon-freecss": {
+    "nom": "Gon Freecss",
+    "citations": [
+      "Je n'ai pas besoin de comprendre. J'ai juste besoin de croire.",
+      "Killua m'a appris ce que c'est d'avoir un ami. Je ne l'oublierai jamais."
+    ]
+  },
+  "hxh-hisoka-morow": {
+    "nom": "Hisoka Morow",
+    "citations": [
+      "J'aime les fruits pas mûrs. Les voir mûrir... puis les cueillir au moment parfait.",
+      "Bungee Gum possède les propriétés à la fois du latex et de la gomme."
+    ]
+  },
+  "hxh-illumi-zoldyck": {
+    "nom": "Illumi Zoldyck",
+    "citations": [
+      "Killua m'appartient. C'est la règle dans notre famille.",
+      "Je n'ai pas de sentiments pour quiconque. Sauf peut-être pour Killua. Mais c'est différent."
+    ]
+  },
+  "hxh-isaac-netero": {
+    "nom": "Isaac Netero",
+    "citations": [
+      "Je ne cherche pas la victoire. Je cherche à te ralentir suffisamment pour que ma bombe fasse son travail.",
+      "Il y a des choses qu'on ne peut accomplir qu'en sacrifiant tout ce qu'on est."
+    ]
+  },
+  "hxh-killua-zoldyck": {
+    "nom": "Killua Zoldyck",
+    "citations": [
+      "Gon, tu sais... pour la première fois de ma vie, j'ai eu envie d'avoir un ami.",
+      "Je peux tuer quelqu'un sans y penser. Ce qui m'effraye, c'est de ne rien ressentir."
+    ]
+  },
+  "hxh-kurapika": {
+    "nom": "Kurapika",
+    "citations": [
+      "Mes yeux sont écarlates quand je suis en colère. Et face à la Brigade Fantôme, je suis toujours en colère.",
+      "Je n'ai pas besoin d'alliés. J'ai besoin des 36 paires d'yeux de mon clan."
+    ]
+  },
+  "hxh-leorio-paradinight": {
+    "nom": "Leorio Paradinight",
+    "citations": [
+      "Je veux devenir médecin pour que plus personne ne meure comme Pietro.",
+      "Je ne suis pas un héros. Je suis juste quelqu'un qui veut aider les gens."
+    ]
+  },
+  "hxh-meruem": {
+    "nom": "Meruem",
+    "citations": [
+      "Ceux qui ne sont pas utiles au Roi n'ont aucune valeur. Mais toi, Komugi... tu m'as appris quelque chose.",
+      "Je suis né pour régner. Mais je ne savais pas ce que signifiait vivre."
+    ]
+  },
+  "hxh-neferpitou": {
+    "nom": "Neferpitou",
+    "citations": [
+      "Si le Roi ordonne, même ma mort n'interrompra pas ma mission.",
+      "Tu es fort, humain. Mais tu arrives trop tard."
+    ]
+  },
+  "jjk-aoi-todo": {
+    "nom": "Aoi Todo",
+    "citations": [
+      "Quelle musique tu écoutes ?",
+      "Yuji, tu es mon meilleur frère."
+    ]
+  },
+  "jjk-choso": {
+    "nom": "Choso",
+    "citations": [
+      "Yuji... tu es mon frère.",
+      "Je protégerai ma famille, même si je dois mourir pour ça."
+    ]
+  },
+  "jjk-gojo-satoru": {
+    "nom": "Satoru Gojo",
+    "citations": [
+      "Tout seul, tu comprends ? Je suis le plus fort.",
+      "Je t'apprendrai les deux choses essentielles : comment utiliser ton énergie maudite, et comment ne pas mourir."
+    ]
+  },
+  "jjk-kasumi-miwa": {
+    "nom": "Kasumi Miwa",
+    "citations": [
+      "Je deviendrai forte pour ma famille.",
+      "Gojo-senpai est vraiment impressionnant..."
+    ]
+  },
+  "jjk-kenjaku": {
+    "nom": "Kenjaku",
+    "citations": [
+      "L'évolution de l'humanité requiert des sacrifices.",
+      "Je suis bien plus vieux que tu ne l'imagines."
+    ]
+  },
+  "jjk-kento-nanami": {
+    "nom": "Kento Nanami",
+    "citations": [
+      "Je te laisse ça.",
+      "Je fais des heures supplémentaires pour vous, les jeunes."
+    ]
+  },
+  "jjk-mahito": {
+    "nom": "Mahito",
+    "citations": [
+      "Les humains sont si fascinants. Particulièrement quand ils souffrent.",
+      "L'âme est tout. Le corps n'est qu'argile."
+    ]
+  },
+  "jjk-maki-zenin": {
+    "nom": "Maki Zenin",
+    "citations": [
+      "Je n'ai pas besoin d'énergie maudite pour être plus forte que vous.",
+      "Le clan Zenin... je vais le détruire de mes propres mains."
+    ]
+  },
+  "jjk-megumi-fushiguro": {
+    "nom": "Megumi Fushiguro",
+    "citations": [
+      "Je ne suis pas là pour sauver tout le monde. Seulement les gens que je veux sauver.",
+      "Je déteste perdre plus que tout."
+    ]
+  },
+  "jjk-mei-mei": {
+    "nom": "Mei Mei",
+    "citations": [
+      "L'argent. C'est mon seul intérêt.",
+      "Je ne me bats que si ça vaut le coup financièrement."
+    ]
+  },
+  "jjk-nobara-kugisaki": {
+    "nom": "Nobara Kugisaki",
+    "citations": [
+      "So what? I am me. (Et alors ? Je suis moi.)",
+      "Je suis venue à Tokyo pour vivre, pas pour survivre."
+    ]
+  },
+  "jjk-noritoshi-kamo": {
+    "nom": "Noritoshi Kamo",
+    "citations": [
+      "Je porterai le clan Kamo avec honneur.",
+      "Mon sang est ma technique et mon arme."
+    ]
+  },
+  "jjk-panda": {
+    "nom": "Panda",
+    "citations": [
+      "Je suis Panda. C'est tout ce que tu as besoin de savoir.",
+      "Ne te laisse pas avoir par les apparences."
+    ]
+  },
+  "jjk-ryomen-sukuna": {
+    "nom": "Ryomen Sukuna",
+    "citations": [
+      "Ce monde m'appartient.",
+      "Je suis le seul à qui il soit permis d'aller au-delà des limites."
+    ]
+  },
+  "jjk-shoko-ieiri": {
+    "nom": "Shoko Ieiri",
+    "citations": [
+      "Je guéris. Je ne me bats pas.",
+      "Quelqu'un doit rester en vie pour soigner les survivants."
+    ]
+  },
+  "jjk-suguru-geto": {
+    "nom": "Suguru Geto",
+    "citations": [
+      "Purifier le monde de cette espèce faible — c'est mon idéal.",
+      "Gojo... tu es l'unique exception."
+    ]
+  },
+  "jjk-toge-inumaki": {
+    "nom": "Toge Inumaki",
+    "citations": [
+      "Bonite séchée.",
+      "Saumon."
+    ]
+  },
+  "jjk-toji-fushiguro": {
+    "nom": "Toji Fushiguro",
+    "citations": [
+      "Intéressant. Tu mérites de porter le nom Fushiguro.",
+      "L'énergie occulte ne fait pas un sorcier."
+    ]
+  },
+  "jjk-yuji-itadori": {
+    "nom": "Yuji Itadori",
+    "citations": [
+      "Je veux mourir entouré de mes proches.",
+      "Je ne sais pas si j'ai eu raison... mais je n'ai aucun regret."
+    ]
+  },
+  "jjk-yuta-okkotsu": {
+    "nom": "Yuta Okkotsu",
+    "citations": [
+      "Je veux être fort pour protéger les gens que j'aime.",
+      "Rika... tu peux te reposer maintenant."
+    ]
+  },
+  "knb-aida-riko": {
+    "nom": "Riko Aida",
+    "citations": [
+      "Je n'ai pas besoin d'être grande pour entraîner les plus grands.",
+      "Mes programmes d'entraînement sont parfaits. C'est vous qui devez être à la hauteur."
+    ]
+  },
+  "knb-akashi-seijuro": {
+    "nom": "Seijūrō Akashi",
+    "citations": [
+      "Je ne perds jamais. Soit je gagne, soit je meurs.",
+      "Mes ordres sont absolus. Ils transcendent toute logique humaine."
+    ]
+  },
+  "knb-aomine-daiki": {
+    "nom": "Daiki Aomine",
+    "citations": [
+      "Le seul qui peut me battre, c'est moi.",
+      "Je ne m'ennuie que quand les autres sont trop faibles pour me défier."
+    ]
+  },
+  "knb-himuro-tatsuya": {
+    "nom": "Tatsuya Himuro",
+    "citations": [
+      "Kagami. Notre pacte de jadis… il est terminé ce soir.",
+      "Le basket ne ment pas. La technique pure finit toujours par parler."
+    ]
+  },
+  "knb-hyuga-junpei": {
+    "nom": "Junpei Hyūga",
+    "citations": [
+      "Je suis le Roi du 4e quart-temps. Et les rois ne flanchent pas.",
+      "Seirin ne perd pas. Pas sous ma capitainerie."
+    ]
+  },
+  "knb-kagami-taiga": {
+    "nom": "Taiga Kagami",
+    "citations": [
+      "Je suis la lumière qui illumine l'ombre de Kuroko.",
+      "Je ne regrette rien. Chaque match m'a rapproché de la NBA."
+    ]
+  },
+  "knb-kise-ryota": {
+    "nom": "Ryōta Kise",
+    "citations": [
+      "Kurokocchi ! Attends-moi, je vais te surpasser !",
+      "Je peux copier n'importe qui… mais pas toi, Kuroko."
+    ]
+  },
+  "knb-kiyoshi-teppei": {
+    "nom": "Teppei Kiyoshi",
+    "citations": [
+      "Un cœur de fer ne se brise pas. Même blessé, je jouerai.",
+      "Le basket, c'est fait pour être partagé. C'est pour ça que Seirin est unique."
+    ]
+  },
+  "knb-kuroko-tetsuya": {
+    "nom": "Tetsuya Kuroko",
+    "citations": [
+      "Je suis le fantôme qui fait briller les lumières.",
+      "Le basket ne se joue pas seul. C'est ça que la Génération des Miracles a oublié."
+    ]
+  },
+  "knb-midorima-shintaro": {
+    "nom": "Shintarō Midorima",
+    "citations": [
+      "Le Cancer est le signe le plus fort. C'est une certitude, pas une opinion.",
+      "Je ne manque jamais. C'est un principe, pas une prétention."
+    ]
+  },
+  "knb-momoi-satsuki": {
+    "nom": "Satsuki Momoi",
+    "citations": [
+      "Kuroko-kun ! Je t'ai cherché partout… comment tu fais pour être invisible ?",
+      "Les statistiques ne mentent pas. Je connais chaque adversaire mieux qu'il ne se connaît lui-même."
+    ]
+  },
+  "knb-murasakibara-atsushi": {
+    "nom": "Atsushi Murasakibara",
+    "citations": [
+      "Le basket, c'est ennuyeux. Les autres sont tous trop faibles.",
+      "Si Muro-chin dit que c'est important… alors peut-être que je vais jouer pour de vrai."
+    ]
+  },
+  "knb-takao-kazunari": {
+    "nom": "Kazunari Takao",
+    "citations": [
+      "Midorima, accroche-toi ! Je vais te faire briller.",
+      "Ton invisibilité ne marche pas sur moi, Kuroko."
+    ]
+  },
+  "mt-aisha-greyrat": {
+    "nom": "Aisha Greyrat",
+    "citations": [
+      "Onii-sama est le plus grand du monde !"
+    ]
+  },
+  "mt-ariel-anemoi-asura": {
+    "nom": "Ariel Anemoi Asura",
+    "citations": [
+      "Sylphie, je t'ai choisie. Et tu ne m'as jamais déçue."
+    ]
+  },
+  "mt-badigadi": {
+    "nom": "Badigadi",
+    "citations": [
+      "Un bon combat vaut mille victoires faciles !",
+      "Tu as les Stone Cannon d'un Roi ou d'un Empereur, petit mage."
+    ]
+  },
+  "mt-cliff-grimoire": {
+    "nom": "Cliff Grimoire",
+    "citations": [
+      "Je t'aime, Elinalise. Ta malédiction n'y changera rien."
+    ]
+  },
+  "mt-elinalise-dragonroad": {
+    "nom": "Elinalise Dragonroad",
+    "citations": [
+      "Les malédictions ne définissent pas qui tu es."
+    ]
+  },
+  "mt-eris-boreas-greyrat": {
+    "nom": "Eris Boreas Greyrat",
+    "citations": [
+      "Rudeus ! Je ne te pardonne pas de m'avoir rendue si faible face à toi."
+    ]
+  },
+  "mt-ghislaine-dedoldia": {
+    "nom": "Ghislaine Dedoldia",
+    "citations": [
+      "Les mots sont inutiles quand l'épée parle."
+    ]
+  },
+  "mt-hitogami": {
+    "nom": "Hitogami",
+    "citations": [
+      "Je te connais mieux que tu ne te connais toi-même, Rudeus.",
+      "Chaque coup que tu joues, je l'ai déjà prévu."
+    ]
+  },
+  "mt-lilia-greyrat": {
+    "nom": "Lilia Greyrat",
+    "citations": [
+      "Je servirai cette famille jusqu'à mon dernier souffle."
+    ]
+  },
+  "mt-nanahoshi-shizuka": {
+    "nom": "Nanahoshi Shizuka",
+    "citations": [
+      "Je rentrerai chez moi. Peu importe le temps que ça prendra."
+    ]
+  },
+  "mt-norn-greyrat": {
+    "nom": "Norn Greyrat",
+    "citations": [
+      "Onii-chan... tu m'as enfin dit la vérité."
+    ]
+  },
+  "mt-orsted": {
+    "nom": "Orsted",
+    "citations": [
+      "Chaque loop, je reviens avec mes souvenirs. Chaque loop, j'échoue. Jusqu'à toi."
+    ]
+  },
+  "mt-paul-greyrat": {
+    "nom": "Paul Greyrat",
+    "citations": [
+      "Tu es mon fils. Je suis fier de toi, même si je ne te l'ai jamais dit assez."
+    ]
+  },
+  "mt-perugius-dola": {
+    "nom": "Perugius Dola",
+    "citations": [
+      "Je ne donne mon respect qu'à ceux qui en sont dignes. Et tu es l'un d'eux."
+    ]
+  },
+  "mt-roxy-migurdia": {
+    "nom": "Roxy Migurdia",
+    "citations": [
+      "Même si tu ne peux pas entendre les autres, ton cœur parle pour toi."
+    ]
+  },
+  "mt-rudeus-greyrat": {
+    "nom": "Rudeus Greyrat",
+    "citations": [
+      "Je vis dans ce monde sans regrets.",
+      "Le mana brut ne fait pas tout — l'enseignement, c'est ma vraie force."
+    ]
+  },
+  "mt-ruijerd-superdia": {
+    "nom": "Ruijerd Superdia",
+    "citations": [
+      "Je protège les enfants. C'est ma seule loi.",
+      "L'honneur d'un Superd ne peut être restauré que par un Superd."
+    ]
+  },
+  "mt-sylphiette-greyrat": {
+    "nom": "Sylphiette Greyrat",
+    "citations": [
+      "Je t'ai attendu si longtemps... enfin retrouvé."
+    ]
+  },
+  "mt-zanoba-shirone": {
+    "nom": "Zanoba Shirone",
+    "citations": [
+      "Maître Rudeus ! Cette figurine est un chef-d'œuvre absolu !"
+    ]
+  },
+  "mt-zenith-greyrat": {
+    "nom": "Zenith Greyrat",
+    "citations": [
+      "Rudeus... mon enfant..."
+    ]
+  },
+  "ns-gaara": {
+    "nom": "Gaara",
+    "citations": [
+      "Je ne reviens jamais sur ma parole !"
+    ]
+  },
+  "ns-hashirama-senju": {
+    "nom": "Hashirama Senju",
+    "citations": [
+      "Je ne reviens jamais sur ma parole !"
+    ]
+  },
+  "ns-hinata-hyuga": {
+    "nom": "Hinata Hyuga",
+    "citations": [
+      "Je ne reviens jamais sur ma parole !"
+    ]
+  },
+  "ns-itachi-uchiha": {
+    "nom": "Itachi Uchiha",
+    "citations": [
+      "Je ne reviens jamais sur ma parole !"
+    ]
+  },
+  "ns-jiraiya": {
+    "nom": "Jiraiya",
+    "citations": [
+      "Je ne reviens jamais sur ma parole !"
+    ]
+  },
+  "ns-kakashi-hatake": {
+    "nom": "Kakashi Hatake",
+    "citations": [
+      "Je ne reviens jamais sur ma parole !"
+    ]
+  },
+  "ns-konan": {
+    "nom": "Konan",
+    "citations": [
+      "Je ne reviens jamais sur ma parole !"
+    ]
+  },
+  "ns-madara-uchiha": {
+    "nom": "Madara Uchiha",
+    "citations": [
+      "Je ne reviens jamais sur ma parole !"
+    ]
+  },
+  "ns-might-guy": {
+    "nom": "Might Guy",
+    "citations": [
+      "Je ne reviens jamais sur ma parole !"
+    ]
+  },
+  "ns-minato-namikaze": {
+    "nom": "Minato Namikaze",
+    "citations": [
+      "Je ne reviens jamais sur ma parole !"
+    ]
+  },
+  "ns-naruto-uzumaki": {
+    "nom": "Naruto Uzumaki",
+    "citations": [
+      "Je ne reviens jamais sur ma parole !"
+    ]
+  },
+  "ns-neji-hyuga": {
+    "nom": "Neji Hyuga",
+    "citations": [
+      "Je ne reviens jamais sur ma parole !"
+    ]
+  },
+  "ns-obito-uchiha": {
+    "nom": "Obito Uchiha",
+    "citations": [
+      "Je ne reviens jamais sur ma parole !"
+    ]
+  },
+  "ns-orochimaru": {
+    "nom": "Orochimaru",
+    "citations": [
+      "Je ne reviens jamais sur ma parole !"
+    ]
+  },
+  "ns-pain": {
+    "nom": "Pain",
+    "citations": [
+      "Je ne reviens jamais sur ma parole !"
+    ]
+  },
+  "ns-rock-lee": {
+    "nom": "Rock Lee",
+    "citations": [
+      "Je ne reviens jamais sur ma parole !"
+    ]
+  },
+  "ns-sakura-haruno": {
+    "nom": "Sakura Haruno",
+    "citations": [
+      "Je ne reviens jamais sur ma parole !"
+    ]
+  },
+  "ns-sasuke-uchiha": {
+    "nom": "Sasuke Uchiha",
+    "citations": [
+      "Je ne reviens jamais sur ma parole !"
+    ]
+  },
+  "ns-shikamaru-nara": {
+    "nom": "Shikamaru Nara",
+    "citations": [
+      "Je ne reviens jamais sur ma parole !"
+    ]
+  },
+  "ns-tsunade": {
+    "nom": "Tsunade",
+    "citations": [
+      "Je ne reviens jamais sur ma parole !"
+    ]
+  },
+  "op-boa-hancock": {
+    "nom": "Boa Hancock",
+    "citations": [
+      "Je suis belle, donc je peux faire ce que je veux.",
+      "J'aime Luffy. C'est une maladie dont je ne veux pas guérir."
+    ]
+  },
+  "op-brook": {
+    "nom": "Brook",
+    "citations": [
+      "Yohohoho ! Puis-je voir vos sous-vêtements ?",
+      "La musique est l'âme. Et moi, je n'ai plus que ça."
+    ]
+  },
+  "op-franky": {
+    "nom": "Franky",
+    "citations": [
+      "Je suis Franky et je suis SUPER !",
+      "Je construis des navires pour qu'ils transportent les rêves des gens."
+    ]
+  },
+  "op-jinbe": {
+    "nom": "Jinbe",
+    "citations": [
+      "Un homme sage connaît ses limites. Un homme sage les repousse quand même.",
+      "La haine ne construit rien. Je choisis l'espoir."
+    ]
+  },
+  "op-monkey-d-luffy": {
+    "nom": "Monkey D. Luffy",
+    "citations": [
+      "Je vais devenir le Roi des Pirates !",
+      "Je ne veux pas conquérir le monde. Je veux juste que mes amis puissent vivre librement."
+    ]
+  },
+  "op-nami": {
+    "nom": "Nami",
+    "citations": [
+      "Un navire sans carte n'arrive nulle part. Je suis indispensable.",
+      "Je ne serai jamais ta complice, même contre mes amis."
+    ]
+  },
+  "op-nico-robin": {
+    "nom": "Nico Robin",
+    "citations": [
+      "Je veux vivre ! Emmenez-moi en mer !",
+      "L'histoire ne disparaît jamais. Elle attend d'être découverte."
+    ]
+  },
+  "op-portgas-d-ace": {
+    "nom": "Portgas D. Ace",
+    "citations": [
+      "Je suis né de la volonté de mon père et de l'amour de ma mère.",
+      "Merci d'être nés dans ce monde, Luffy."
+    ]
+  },
+  "op-roronoa-zoro": {
+    "nom": "Roronoa Zoro",
+    "citations": [
+      "Rien n'est impossible à quelqu'un qui a une ambition suffisante.",
+      "Si je meurs ici, je n'atteindrai jamais mon ambition."
+    ]
+  },
+  "op-sabo": {
+    "nom": "Sabo",
+    "citations": [
+      "Ace, je porterai ton héritage et ton fruit.",
+      "La liberté ne s'obtient pas sans combat."
+    ]
+  },
+  "op-sanji-vinsmoke": {
+    "nom": "Sanji Vinsmoke",
+    "citations": [
+      "Un cuisinier qui ne peut pas nourrir un ennemi n'est pas digne de ce nom.",
+      "Un homme ne doit jamais lever la main sur une femme."
+    ]
+  },
+  "op-shanks": {
+    "nom": "Shanks le Roux",
+    "citations": [
+      "Je suis venu pour mettre fin à la guerre.",
+      "Un chapeau de paille pour un roi des pirates."
+    ]
+  },
+  "op-tony-tony-chopper": {
+    "nom": "Tony Tony Chopper",
+    "citations": [
+      "Je ne suis pas mignon du tout ! Tais-toi !",
+      "Je veux créer un médicament capable de soigner toutes les maladies du monde."
+    ]
+  },
+  "op-trafalgar-law": {
+    "nom": "Trafalgar D. Water Law",
+    "citations": [
+      "Je suis un médecin. Je soigne ceux qui en ont besoin.",
+      "Je t'ai détesté toute ma vie, Doflamingo. Mais c'est Corazon que je chéris."
+    ]
+  },
+  "op-usopp": {
+    "nom": "Usopp",
+    "citations": [
+      "Je suis le grand capitaine Usopp ! Je suis invincible !",
+      "J'ai peur, mais je vais quand même me battre !"
+    ]
+  }
+}

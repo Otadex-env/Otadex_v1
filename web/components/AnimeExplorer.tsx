@@ -15,6 +15,7 @@ export function AnimeExplorer({ animes }: { animes: AnimeCardData[] }) {
 
   return (
     <>
+      <div className="toolbar">
       <div className="filters">
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={en ? "Anime title…" : "Titre de l'animé…"} aria-label={en ? "Search an anime" : "Rechercher un animé"} />
       </div>
@@ -24,6 +25,7 @@ export function AnimeExplorer({ animes }: { animes: AnimeCardData[] }) {
             {g || (en ? "All" : "Tous")}
           </button>
         ))}
+      </div>
       </div>
       <p className="count" aria-live="polite">{results.length} {en ? "anime" : results.length > 1 ? "animés" : "animé"}</p>
       {results.length ? <AnimeGrid items={results} /> : <p className="empty">{en ? "No anime matches." : "Aucun animé ne correspond."}</p>}

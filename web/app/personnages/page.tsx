@@ -17,7 +17,7 @@ export default function CharactersPage() {
       <Suspense fallback={<p className="empty"><T fr="Chargement du catalogue…" en="Loading the catalogue…" /></p>}>
         <CharacterExplorer
           characters={getCharacters().map(toCard)}
-          animes={getAnimeCards().map(({ id, titre }) => ({ id, titre }))}
+          animes={getAnimeCards().map(({ id, titre, count, covers }) => ({ id, titre, count, image: covers[0] }))}
         />
       </Suspense>
     </>

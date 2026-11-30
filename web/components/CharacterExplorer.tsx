@@ -1,21 +1,23 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { Card } from "@/lib/data";
 import { fold } from "@/lib/search";
 import { CharacterGrid } from "./Cards";
+import { FilterSheet } from "./FilterSheet";
 import { useLang } from "./prefs";
 
 const STEP = 48;
 
-export function CharacterExplorer({ characters, animes }: { characters: Card[]; animes: { id: string; titre: string }[] }) {
+export function CharacterExplorer({ characters, animes }: { characters: Card[]; animes: { id: string; titre: string; count: number; image?: string }[] }) {
   const en = useLang() === "en";
   const params = useSearchParams();
   const q = params.get("q") ?? "";
   const anime = params.get("anime") ?? "";
   const sort = params.get("tri") === "nom" ? "nom" : "";
   const [limit, setLimit] = useState(STEP);
+  const top = useRef<HTMLDivElement>(null);
 
   // L'adresse porte les filtres : un résultat peut être partagé ou retrouvé.
   function show(next: URLSearchParams) {
@@ -28,6 +30,11 @@ export function CharacterExplorer({ characters, animes }: { characters: Card[]; 
     else next.delete(key);
     show(next);
   }
+  // Depuis la barre restée en haut de l'écran, on revient au début des résultats.
+  function pick(key: string, value: string) {
+    set(key, value);
+    if (top.current && top.current.getBoundingClientRect().top < 0) top.current.scrollIntoView();
+  }
 
   const words = fold(q).split(/\s+/).filter(Boolean);
   const results = characters.filter((c) => {
@@ -39,18 +46,32 @@ export function CharacterExplorer({ characters, animes }: { characters: Card[]; 
 
   return (
     <>
-      <div className="filters">
-        <input type="search" value={q} onChange={(e) => set("q", e.target.value)} placeholder={en ? "Name, Japanese name, anime…" : "Nom, nom japonais, animé…"} aria-label={en ? "Search" : "Rechercher"} />
-        <select value={anime} onChange={(e) => set("anime", e.target.value)} aria-label={en ? "Filter by anime" : "Filtrer par animé"}>
-          <option value="">{en ? "All anime" : "Tous les animés"}</option>
-          {animes.map((a) => (
-            <option key={a.id} value={a.id}>{a.titre}</option>
-          ))}
-        </select>
-        <select value={sort} onChange={(e) => set("tri", e.target.value)} aria-label={en ? "Sort" : "Trier"}>
-          <option value="">{en ? "Most popular" : "Les plus populaires"}</option>
-          <option value="nom">{en ? "A to Z" : "De A à Z"}</option>
-        </select>
+      <div ref={top} className="anchor" />
+      <div className="toolbar">
+        <div className="filters">
+          <input type="search" value={q} onChange={(e) => set("q", e.target.value)} placeholder={en ? "Name, Japanese name, anime…" : "Nom, nom japonais, animé…"} aria-label={en ? "Search" : "Rechercher"} />
+          <div className="picks">
+            <FilterSheet
+              title={en ? "Anime" : "Animé"}
+              search={en ? "Anime title…" : "Titre de l'animé…"}
+              value={anime}
+              onChange={(v) => pick("anime", v)}
+              options={[
+                { value: "", label: en ? "All anime" : "Tous les animés", hint: `${characters.length} ${en ? "characters" : "personnages"}`, image: "" },
+                ...animes.map((a) => ({ value: a.id, label: a.titre, hint: `${a.count} ${en ? "characters" : "personnages"}`, image: a.image ?? "" })),
+              ]}
+            />
+            <FilterSheet
+              title={en ? "Sort" : "Trier"}
+              value={sort}
+              onChange={(v) => pick("tri", v)}
+              options={[
+                { value: "", label: en ? "Most popular" : "Populaires" },
+                { value: "nom", label: en ? "A to Z" : "De A à Z" },
+              ]}
+            />
+          </div>
+        </div>
       </div>
 
       <p className="count" aria-live="polite">
