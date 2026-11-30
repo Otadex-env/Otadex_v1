@@ -1,0 +1,51 @@
+{
+  "id": "mha-izuku-midoriya",
+  "_sources": [
+    "Anime : saison 1 épisodes 2 à 4, saison 2 épisodes 14 à 17, saison 3 épisode 14, saison 5 épisode 10 (résumés des épisodes, Wikipédia anglais).",
+    "Date de naissance, taille, carnets d'analyse : My Hero Academia Wiki (Fandom), vérification des faits seulement."
+  ],
+  "rang": "Élève de la classe 1-A du lycée U.A. — Héritier du One For All",
+  "role": "principal",
+  "affiliation": "Lycée U.A., classe 1-A",
+  "dateNaissance": "15 juillet",
+  "taille": "166 cm",
+  "description": "Izuku Midoriya, surnommé « Deku », rêve de devenir un héros dans un monde où presque tout le monde possède un super-pouvoir, appelé Alter. Lui est né sans. Fan absolu d'All Might, il remplit depuis l'enfance des carnets où il analyse les Alters et les techniques des héros. Quand il se jette sans réfléchir au secours de son ami d'enfance Katsuki Bakugo, prisonnier d'un vilain, All Might voit en lui un héros et lui confie le One For All, un pouvoir transmis de génération en génération. Admis au lycée U.A., il doit apprendre à maîtriser une force que son corps ne supporte pas encore, en s'appuyant sur ses amis, ses rivaux et ses professeurs.",
+  "pouvoirsDetail": [
+    {
+      "nom": "One For All",
+      "description": "Un Alter qui se transmet d'un porteur à l'autre et accumule la force de chacun. All Might le lui confie après dix mois d'entraînement destinés à préparer son corps. Il décuple sa force, sa vitesse et ses réflexes.",
+      "limite": "Au début, son corps ne supporte pas cette puissance : son premier coup, à l'examen d'entrée, lui brise le bras (saison 1, épisode 4). Il doit apprendre à n'en utiliser qu'une partie.",
+      "source": "Saison 1, épisode 3"
+    },
+    {
+      "nom": "Full Cowl",
+      "description": "Au lieu de concentrer toute la puissance dans un seul coup, il en répartit une petite partie dans tout son corps, en continu. Il gagne en vitesse, en force et en mobilité sans se blesser. Il met au point cette technique pendant son stage auprès de Gran Torino.",
+      "limite": "Il ne peut libérer qu'une fraction de la puissance totale du One For All sans abîmer son corps.",
+      "source": "Saison 2, épisode 14 (épisode 27 au total)"
+    },
+    {
+      "nom": "Shoot Style",
+      "description": "Un style de combat fondé sur les jambes plutôt que sur les poings. Il l'invente pour épargner ses bras, abîmés par ses premiers combats, et pour s'éloigner du style d'All Might, qui frappe surtout avec les bras.",
+      "limite": "Ses bras restent fragiles : les coups de poing à pleine puissance demeurent un dernier recours, qui peut le blesser gravement.",
+      "source": "Saison 3, épisode 14 (épisode 52 au total)"
+    },
+    {
+      "nom": "Blackwhip",
+      "description": "Des filaments d'énergie noire qui jaillissent de ses bras pour saisir, attacher ou l'aider à se déplacer.",
+      "limite": "La première fois, il ne le contrôle pas : le pouvoir déborde quand il se laisse emporter par la colère.",
+      "source": "Saison 5, épisode 10 (épisode 98 au total)"
+    },
+    {
+      "nom": "Analyse des héros",
+      "description": "Avant même d'avoir un Alter, il étudie les héros dans ses carnets « Hero Analysis for the Future ». Il s'en sert en combat pour comprendre vite un adversaire et improviser une stratégie, ce qui compense souvent son manque d'expérience."
+    }
+  ],
+  "pouvoirs": ["One For All", "Full Cowl", "Shoot Style", "Blackwhip", "Analyse des héros"],
+  "revelations": [
+    "Le One For All conserve les Alters de ses anciens porteurs. Ils se réveillent peu à peu en Izuku à partir de la saison 5 : Blackwhip est le premier."
+  ],
+  "trivia": [
+    "Il illustre lui-même ses carnets « Hero Analysis for the Future » de croquis des héros qu'il étudie.",
+    "Dans l'édition française, les « Quirks » de la version originale sont appelés « Alters »."
+  ]
+}
