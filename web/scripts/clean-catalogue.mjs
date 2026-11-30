@@ -25,9 +25,11 @@ export const WRONG_IMAGES = {
 // Valeur entière à retirer : il n'y a pas d'information derrière la note.
 const EMPTY = /^(non (listée?s?|précisée?|confirmée?|vérifiée?)\b|n\/a\b)|nos sources|source unique|non recoupée|selon une source/i;
 // Note entre parenthèses à retirer, la valeur reste.
-const NOTE = /\s*\((?:source ?:[^)]*|[^)]*dans certaines sources|détails ?: non listés? dans nos sources)\)/gi;
+const NOTE = /\s*\((?:source ?:[^)]*|[^)]*dans certaines sources|détails ?: non listés? dans nos sources|[^)]*selon (?:Epicstream|MacMyths|TVmaze|Attack of the Fanboy)[^)]*)\)/gi;
 // Anecdote qui parle des sources au lieu du personnage.
 const SOURCE_TALK = /nos sources|une seule source|selon une source|une autre source|les sources (divergent|donnent)|la source consultée|selon les sources|dans les sources/i;
+// Mention de site en fin de phrase : « … selon Epicstream ».
+const SITE_NOTE = /\s+selon (Epicstream|MacMyths|TVmaze|Attack of the Fanboy|Fandom|MyAnimeList|MAL)\s*$/i;
 const PLACEHOLDER = /\s*—\s*Statut\s*:\s*Voir œuvre/gi;
 
 const TEXT_FIELDS = ["age", "dateNaissance", "voixAnglaise", "voixJaponaise", "voixFrancaise", "nationalite", "sexe", "taille", "groupeSanguin"];
@@ -51,13 +53,13 @@ export function cleanCharacter(c) {
 
   for (const k of TEXT_FIELDS) {
     if (typeof out[k] !== "string") continue;
-    if (EMPTY.test(out[k])) {
+    const v = out[k].replace(NOTE, "").replace(SITE_NOTE, "").trim();
+    if (EMPTY.test(out[k]) || /\bnon précisée?$/i.test(v)) {
       changes.push(`${k} retiré : « ${out[k]} »`);
       delete out[k];
       removed.push(k);
       continue;
     }
-    const v = out[k].replace(NOTE, "").trim();
     if (v !== out[k]) {
       changes.push(`${k} : « ${out[k]} » → « ${v} »`);
       out[k] = v;
@@ -69,7 +71,7 @@ export function cleanCharacter(c) {
     for (const t of out.trivia) {
       if (typeof t !== "string") { kept.push(t); continue; }
       if (SOURCE_TALK.test(t)) { changes.push(`anecdote retirée : « ${t} »`); continue; }
-      const v = t.replace(NOTE, "").trim();
+      const v = t.replace(NOTE, "").replace(SITE_NOTE, "").trim();
       if (v !== t) changes.push(`anecdote : « ${t} » → « ${v} »`);
       kept.push(v);
     }
