@@ -1,0 +1,83 @@
+{
+  "id": "mha-shoto-todoroki",
+  "_sources": [
+    "Anime : saison 2 épisodes 7, 10, 11 et 12 (résumés des épisodes, Wikipédia anglais).",
+    "Fonctionnement de l'Alter, techniques, date de naissance, taille : My Hero Academia Wiki (Fandom), vérification des faits seulement.",
+    "Relation « Toya » retirée : elle dévoile une révélation majeure de la série.",
+    "Images : mha_shot5 (Tenya Ida) retirée ; portrait principal remplacé par mha_shot2 (mha_shot1 montre une scène tardive avec Dabi)."
+  ],
+  "rang": "Élève de la classe 1-A du lycée U.A. — Fils d'Endeavor — Alter Half-Cold Half-Hot",
+  "role": "allié",
+  "affiliation": "Lycée U.A., classe 1-A",
+  "dateNaissance": "11 janvier",
+  "taille": "176 cm",
+  "imagePath": "https://raw.githubusercontent.com/Otadex-env/otadex-assets/main/Anim%C3%A9%20pictures/My%20Hero%20Academia/Shoto%20Todoroki/mha_shot2.jpeg",
+  "images": [
+    "https://raw.githubusercontent.com/Otadex-env/otadex-assets/main/Anim%C3%A9%20pictures/My%20Hero%20Academia/Shoto%20Todoroki/mha_shot2.jpeg",
+    "https://raw.githubusercontent.com/Otadex-env/otadex-assets/main/Anim%C3%A9%20pictures/My%20Hero%20Academia/Shoto%20Todoroki/mha_shot3.jpeg",
+    "https://raw.githubusercontent.com/Otadex-env/otadex-assets/main/Anim%C3%A9%20pictures/My%20Hero%20Academia/Shoto%20Todoroki/mha_shot4.jpeg",
+    "https://raw.githubusercontent.com/Otadex-env/otadex-assets/main/Anim%C3%A9%20pictures/My%20Hero%20Academia/Shoto%20Todoroki/mha_shot6.jpeg",
+    "https://raw.githubusercontent.com/Otadex-env/otadex-assets/main/Anim%C3%A9%20pictures/My%20Hero%20Academia/Shoto%20Todoroki/mha_shot1.jpeg"
+  ],
+  "description": "Shoto Todoroki est le fils d'Endeavor, le héros numéro deux. Il tient le feu de son père et la glace de sa mère. Élevé à la dure par un père obsédé par l'idée de dépasser All Might, il rejette tout ce qui vient de lui et refuse d'utiliser son côté gauche, celui des flammes. Calme, distant et l'un des élèves les plus puissants de sa promotion, il entre à l'U.A. avec la volonté de réussir sans le feu de son père. Son combat contre Deku au Festival sportif le pousse à se demander quel héros il veut vraiment devenir.",
+  "pouvoirs": [
+    "Half-Cold Half-Hot",
+    "Heaven-Piercing Ice Wall",
+    "Flashfreeze Heatwave"
+  ],
+  "pouvoirsDetail": [
+    {
+      "nom": "Half-Cold Half-Hot",
+      "description": "Il produit de la glace avec le côté droit de son corps et des flammes avec le côté gauche. Il peut geler un terrain entier ou emprisonner un adversaire dans la glace en un instant.",
+      "limite": "Utiliser un seul côté trop longtemps abîme son corps : engelures avec la glace, coup de chaleur avec le feu. Alterner les deux règle le problème, mais des années de refus l'ont rendu maladroit avec ses flammes.",
+      "source": "Saison 2, épisode 10 (épisode 23 au total), première utilisation de son feu, face à Deku"
+    },
+    {
+      "nom": "Heaven-Piercing Ice Wall",
+      "description": "Un glacier gigantesque qui emprisonne l'adversaire ou bloque tout le terrain. La première fois, contre Hanta Sero au Festival sportif, il le crée bien plus grand que nécessaire, irrité par une discussion avec son père.",
+      "source": "Saison 2, épisode 7 (épisode 20 au total)"
+    },
+    {
+      "nom": "Flashfreeze Heatwave",
+      "description": "Il refroidit fortement l'air avec sa glace, puis le réchauffe d'un coup avec son feu : l'air se dilate brutalement et produit une onde de chaleur dévastatrice.",
+      "source": "Saison 2, épisode 10 (épisode 23 au total)"
+    }
+  ],
+  "trivia": [
+    "Il avoue à son père qu'il n'a réussi à utiliser son feu, face à Deku, qu'en l'oubliant complètement."
+  ],
+  "relations": [
+    {
+      "nomPersonnage": "Enji Todoroki",
+      "type": "père"
+    },
+    {
+      "nomPersonnage": "Rei Todoroki",
+      "type": "famille"
+    },
+    {
+      "nomPersonnage": "Fuyumi",
+      "type": "famille"
+    },
+    {
+      "nomPersonnage": "Natsuo",
+      "type": "famille"
+    },
+    {
+      "nomPersonnage": "Izuku Midoriya",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Katsuki Bakugo",
+      "type": "rival"
+    },
+    {
+      "nomPersonnage": "Tenya Ida",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Momo Yaoyorozu",
+      "type": "ami"
+    }
+  ]
+}

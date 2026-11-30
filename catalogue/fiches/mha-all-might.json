@@ -1,0 +1,55 @@
+{
+  "id": "mha-all-might",
+  "_sources": [
+    "Anime : saison 1 épisodes 2 à 4, saison 2 épisode 11, saison 3 épisode 11 (résumés des épisodes, Wikipédia anglais).",
+    "Fonctionnement de l'Alter, techniques, date de naissance, taille : My Hero Academia Wiki (Fandom), vérification des faits seulement."
+  ],
+  "rang": "Héros numéro un — Symbole de la Paix — Professeur au lycée U.A.",
+  "role": "mentor",
+  "nomJaponais": "オールマイト (Ōru Maito)",
+  "affiliation": "Lycée U.A. (professeur)",
+  "dateNaissance": "10 juin",
+  "taille": "220 cm (sous sa forme musclée)",
+  "description": "All Might est le héros numéro un et le Symbole de la Paix : sa seule présence rassure la population et dissuade les criminels. Derrière son sourire permanent se cache un secret. Une grave blessure, subie cinq ans plus tôt, ne lui permet plus de garder sa forme de héros que quelques heures par jour. Sous sa vraie apparence, c'est un homme maigre et épuisé. Il cherche un successeur à qui confier son pouvoir, et le trouve en Izuku Midoriya, un garçon sans Alter qui se jette au secours d'un ami au mépris du danger. Il devient ensuite professeur à l'U.A.",
+  "pouvoirs": [
+    "One For All",
+    "Detroit Smash"
+  ],
+  "pouvoirsDetail": [
+    {
+      "nom": "One For All",
+      "description": "L'Alter qui accumule la force de tous ses porteurs successifs. Entre ses mains, il lui donne une force, une vitesse et une résistance hors du commun, au point d'en faire le héros le plus puissant du monde. Il le maîtrise presque d'instinct.",
+      "limite": "Depuis sa blessure, il ne peut garder sa forme de héros qu'environ trois heures par jour.",
+      "source": "Saison 1, épisode 2"
+    },
+    {
+      "nom": "Detroit Smash",
+      "description": "Un coup de poing vers le bas si puissant que son onde de choc peut changer la météo. C'est avec lui qu'il sauve Deku et Bakugo du vilain de boue.",
+      "source": "Saison 1, épisode 2"
+    }
+  ],
+  "revelations": [
+    "Pendant son combat contre All For One, il retrouve sa vraie forme devant le monde entier, puis rassemble ses dernières forces dans une attaque, le United States of Smash. Il gagne, mais c'est la fin de sa carrière de héros (saison 3, épisode 11, épisode 49 au total)."
+  ],
+  "trivia": [
+    "Comme Deku, il est né sans Alter : il le lui confie après le Festival sportif."
+  ],
+  "relations": [
+    {
+      "nomPersonnage": "Izuku Midoriya",
+      "type": "élève"
+    },
+    {
+      "nomPersonnage": "Gran Torino",
+      "type": "mentor"
+    },
+    {
+      "nomPersonnage": "All For One",
+      "type": "ennemi"
+    },
+    {
+      "nomPersonnage": "Shota Aizawa",
+      "type": "collègue"
+    }
+  ]
+}

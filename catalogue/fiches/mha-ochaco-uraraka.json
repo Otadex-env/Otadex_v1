@@ -1,0 +1,41 @@
+{
+  "id": "mha-ochaco-uraraka",
+  "_sources": [
+    "Anime : saison 1 épisodes 4 et 7, saison 2 épisodes 8 et 9 (résumés des épisodes, Wikipédia anglais).",
+    "Fonctionnement de l'Alter, techniques, date de naissance, taille : My Hero Academia Wiki (Fandom), vérification des faits seulement."
+  ],
+  "rang": "Élève de la classe 1-A du lycée U.A. — Alter Zero Gravity — Héroïne « Uravity »",
+  "role": "allié",
+  "affiliation": "Lycée U.A., classe 1-A",
+  "dateNaissance": "27 décembre",
+  "taille": "156 cm",
+  "description": "Ochaco Uraraka rencontre Deku à l'examen d'entrée de l'U.A. Quand il lui sauve la vie et termine l'épreuve avec zéro point, elle demande au jury de lui donner une partie des siens. Elle veut devenir héroïne avant tout pour aider financièrement ses parents. Joyeuse et attentionnée, elle devient l'une des meilleures amies de Deku. Derrière son sourire, elle est très déterminée : au Festival sportif, elle refuse les conseils de Deku pour affronter Bakugo et se bat seule, jusqu'au bout de ses forces.",
+  "pouvoirs": ["Zero Gravity", "Meteor Shower", "Comet Home Run"],
+  "pouvoirsDetail": [
+    {
+      "nom": "Zero Gravity",
+      "description": "Elle annule la gravité de ce qu'elle touche du bout des doigts, objets comme personnes, qui se mettent à flotter. Elle libère l'effet en joignant le bout de ses doigts. C'est un pouvoir précieux pour neutraliser un adversaire ou pour secourir des victimes.",
+      "limite": "Au-delà d'environ trois tonnes, ou si elle se fait flotter elle-même, elle a de fortes nausées. L'entraînement repousse peu à peu cette limite.",
+      "source": "Saison 1, épisode 4"
+    },
+    {
+      "nom": "Meteor Shower",
+      "description": "Elle rend flottants une grande quantité de débris, puis les laisse retomber d'un coup sur son adversaire, comme une pluie de météores.",
+      "source": "Saison 2, épisode 9 (épisode 22 au total), contre Bakugo"
+    },
+    {
+      "nom": "Comet Home Run",
+      "description": "Elle allège un débris et un pilier, puis frappe le débris avec le pilier, comme une batte, pour l'envoyer sur son adversaire.",
+      "source": "Saison 1, épisode 7, pendant l'exercice de combat contre Ida"
+    }
+  ],
+  "trivia": [
+    "À l'examen d'entrée, elle demande au jury de transférer une partie de ses points à Deku, qui l'a sauvée sans en marquer aucun."
+  ],
+  "relations": [
+    { "nomPersonnage": "Izuku Midoriya", "type": "ami" },
+    { "nomPersonnage": "Tenya Ida", "type": "ami" },
+    { "nomPersonnage": "Tsuyu Asui", "type": "ami" },
+    { "nomPersonnage": "Katsuki Bakugo", "type": "rival" }
+  ]
+}

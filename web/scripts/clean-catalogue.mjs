@@ -20,6 +20,7 @@ import { fileURLToPath } from "node:url";
 /** Fichiers qui montrent un autre personnage que celui de la fiche. */
 export const WRONG_IMAGES = {
   "mha-dabi": ["mha_dabi3.jpeg", "mha_dabi4.jpeg"], // All Might
+  "mha-shoto-todoroki": ["mha_shot5.jpeg"], // Tenya Ida en costume
 };
 
 // Valeur entière à retirer : il n'y a pas d'information derrière la note.

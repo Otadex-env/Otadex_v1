@@ -1,0 +1,47 @@
+{
+  "id": "mha-katsuki-bakugo",
+  "_sources": [
+    "Anime : saison 1 épisodes 2 et 7, saison 2 épisodes 11 et 12 (résumés des épisodes, Wikipédia anglais).",
+    "Fonctionnement de l'Alter, techniques, date de naissance, taille : My Hero Academia Wiki (Fandom), vérification des faits seulement."
+  ],
+  "rang": "Élève de la classe 1-A du lycée U.A. — Alter Explosion",
+  "role": "rival",
+  "affiliation": "Lycée U.A., classe 1-A",
+  "dateNaissance": "20 avril",
+  "taille": "172 cm",
+  "description": "Katsuki Bakugo, que Deku appelle « Kacchan », a grandi dans le même quartier que lui. Couvert d'éloges dès l'enfance pour la puissance de son Alter, il se croit supérieur à tous et méprise Deku, né sans pouvoir, qui continue pourtant de vouloir l'aider. Brillant, très exigeant envers lui-même et obsédé par la première place, il entre à l'U.A. avec l'ambition de devenir le héros numéro un. Son tempérament colérique cache un vrai sens du combat et une intelligence tactique rare. Sa rivalité avec Deku est l'un des fils conducteurs de la série.",
+  "pouvoirs": ["Explosion", "Explosive Speed", "Stun Grenade", "Howitzer Impact"],
+  "pouvoirsDetail": [
+    {
+      "nom": "Explosion",
+      "description": "La paume de ses mains sécrète une sueur proche de la nitroglycérine, qu'il enflamme à volonté pour provoquer des explosions. Plus il transpire, plus elles sont puissantes : il devient souvent plus fort à mesure qu'un combat dure.",
+      "limite": "S'il en abuse, ses avant-bras deviennent douloureux.",
+      "source": "Saison 1, épisode 7"
+    },
+    {
+      "nom": "Explosive Speed",
+      "description": "Il tend les mains vers l'arrière et déclenche des explosions pour se propulser : au sol pour accélérer, dans les airs pour une sorte de vol. Il s'en sert aussi pour esquiver en plein saut."
+    },
+    {
+      "nom": "Stun Grenade",
+      "description": "Une explosion qui produit surtout un éclair aveuglant, comme une grenade assourdissante. Au Festival sportif, il s'en sert pour vaincre Fumikage Tokoyami, dont l'ombre craint la lumière.",
+      "source": "Saison 2, épisode 11 (épisode 24 au total)"
+    },
+    {
+      "nom": "Howitzer Impact",
+      "description": "Il s'élève, tourne sur lui-même grâce à ses explosions pour former une tornade qui concentre l'air, puis libère une explosion énorme sur l'adversaire. C'est l'une de ses attaques les plus puissantes.",
+      "limite": "Il lui faut de l'élan et de la hauteur pour la préparer.",
+      "source": "Saison 2, épisode 12 (épisode 25 au total)"
+    }
+  ],
+  "trivia": [
+    "Vainqueur du Festival sportif de l'U.A., il refuse sa médaille d'or, estimant ne pas avoir prouvé qu'il était le meilleur : All Might la lui met de force dans la bouche."
+  ],
+  "relations": [
+    { "nomPersonnage": "Izuku Midoriya", "type": "rival" },
+    { "nomPersonnage": "All Might", "type": "modèle" },
+    { "nomPersonnage": "Eijiro Kirishima", "type": "ami" },
+    { "nomPersonnage": "Denki Kaminari", "type": "ami" },
+    { "nomPersonnage": "Shota Aizawa", "type": "professeur" }
+  ]
+}

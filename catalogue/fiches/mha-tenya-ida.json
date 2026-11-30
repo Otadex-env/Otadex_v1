@@ -1,0 +1,35 @@
+{
+  "id": "mha-tenya-ida",
+  "_sources": [
+    "Anime : saison 1 épisode 7, saison 2 épisodes 11, 16 et 17 (résumés des épisodes, Wikipédia anglais).",
+    "Fonctionnement de l'Alter, techniques, date de naissance, taille : My Hero Academia Wiki (Fandom), vérification des faits seulement."
+  ],
+  "rang": "Délégué de la classe 1-A du lycée U.A. — Alter Engine",
+  "role": "allié",
+  "affiliation": "Lycée U.A., classe 1-A",
+  "dateNaissance": "22 août",
+  "taille": "179 cm",
+  "description": "Tenya Ida vient d'une famille de héros et admire par-dessus tout son frère aîné, le héros Ingenium. Sérieux, très attaché aux règles et parfois raide, il devient le délégué de la classe 1-A. Quand son frère est gravement blessé par le Tueur de héros Stain, la colère le pousse à vouloir se venger seul, au risque d'oublier ce qu'est un héros. Ses amis, Deku en tête, l'aident à retrouver sa voie. Il en sort plus humble et reste l'un des piliers les plus fiables de la classe.",
+  "pouvoirs": ["Engine", "Recipro Burst"],
+  "pouvoirsDetail": [
+    {
+      "nom": "Engine",
+      "description": "Il a dans les mollets des moteurs, comme ceux d'une voiture, avec plusieurs vitesses. Ils lui donnent une vitesse de course et une puissance de coup de pied exceptionnelles.",
+      "limite": "Ses moteurs ont besoin de carburant : il boit du jus d'orange. Les pots d'échappement à l'arrière de ses jambes doivent rester dégagés pour fonctionner."
+    },
+    {
+      "nom": "Recipro Burst",
+      "description": "Il force ses moteurs au-delà de leur régime normal et atteint une vitesse que même Shoto Todoroki n'arrive pas à esquiver complètement.",
+      "limite": "L'accélération ne dure qu'une dizaine de secondes, puis ses moteurs calent et restent hors d'usage un moment."
+    }
+  ],
+  "trivia": [
+    "Au Festival sportif, il apprend en plein tournoi que son frère vient d'être gravement blessé par le Tueur de héros."
+  ],
+  "relations": [
+    { "nomPersonnage": "Tensei Ida", "type": "frère" },
+    { "nomPersonnage": "Izuku Midoriya", "type": "ami" },
+    { "nomPersonnage": "Ochaco Uraraka", "type": "ami" },
+    { "nomPersonnage": "Shoto Todoroki", "type": "ami" }
+  ]
+}
