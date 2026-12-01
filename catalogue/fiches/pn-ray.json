@@ -1,0 +1,60 @@
+{
+  "id": "pn-ray",
+  "_sources": [
+    "Anime : saison 1 épisodes 2, 4, 5, 9, 11 et 12, saison 2 épisode 1 (résumés des épisodes, Wikipédia anglais).",
+    "Âge, date de naissance, taille, capacités : The Promised Neverland Wiki (Fandom), vérification des faits seulement."
+  ],
+  "rang": "Orphelin de Grace Field House",
+  "role": "principal",
+  "affiliation": "Grace Field House",
+  "age": "11 ans au début de l'histoire",
+  "dateNaissance": "16 janvier",
+  "taille": "150 cm au début de l'histoire",
+  "description": "Ray est le troisième génie de Grace Field House, avec Emma et Norman. Discret et méticuleux, il passe son temps plongé dans les livres de la bibliothèque, au point d'être surnommé « l'encyclopédie ambulante ». Plus pragmatique que ses amis, il accepte de participer au plan d'évasion, mais juge impossible d'emmener tous les enfants. Ses connaissances deviennent un atout précieux pour tout le groupe.",
+  "pouvoirs": [
+    "Intelligence et culture",
+    "Sang-froid"
+  ],
+  "pouvoirsDetail": [
+    {
+      "nom": "Intelligence et culture",
+      "description": "Il obtient la note parfaite chaque jour depuis des années et a lu presque tous les livres de la maison, ce qui fait de lui une mine de connaissances.",
+      "limite": "Son pessimisme le pousse à sacrifier certains pour en sauver d'autres, là où Emma refuse d'abandonner qui que ce soit."
+    },
+    {
+      "nom": "Sang-froid",
+      "description": "Il garde la tête froide face au danger, et n'hésite pas à attirer la menace sur lui pour laisser fuir les autres.",
+      "source": "Saison 2, épisode 1 (épisode 13 au total)"
+    }
+  ],
+  "revelations": [
+    "Il renseigne volontairement la Maman depuis des années, pour obtenir des informations utiles à sa propre évasion (saison 1, épisode 5).",
+    "Il connaissait le secret de la maison depuis toujours : il se souvient de sa petite enfance et de son arrivée à la ferme (saison 1, épisode 9).",
+    "Il prévoit de s'immoler dans l'incendie qui doit couvrir l'évasion, mais Norman avait anticipé son plan (saison 1, épisode 11).",
+    "Il est le fils d'Isabella, qui l'a reconnu en l'entendant fredonner une chanson (saison 1, épisode 12).",
+    "En échange de ses services, la Maman lui offre un appareil photo instantané (saison 1, épisode 7)."
+  ],
+  "trivia": [],
+  "relations": [
+    {
+      "nomPersonnage": "Emma",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Norman",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Isabella",
+      "type": "ennemi"
+    },
+    {
+      "nomPersonnage": "Don",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Gilda",
+      "type": "ami"
+    }
+  ]
+}

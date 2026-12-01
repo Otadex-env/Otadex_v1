@@ -1,0 +1,56 @@
+{
+  "id": "pn-sister-krone",
+  "_sources": [
+    "Anime : saison 1 épisodes 2, 3, 6, 7 et 8 (résumés des épisodes, Wikipédia anglais).",
+    "Âge, date de naissance, taille, capacités : The Promised Neverland Wiki (Fandom), vérification des faits seulement.",
+    "Ancien statut « Gardienne — Humaine — Statut : Voir œuvre » remplacé (signalé par les testeurs) ; anecdote de remplissage retirée."
+  ],
+  "rang": "« Sœur » assistante de Grace Field House",
+  "role": "ambivalent",
+  "affiliation": "Grace Field House",
+  "age": "26 ans",
+  "dateNaissance": "15 juillet",
+  "taille": "175 cm",
+  "description": "Sister Krone arrive à Grace Field House pour seconder Isabella, la « Maman ». Grande et athlétique, elle gagne vite la confiance des plus jeunes en jouant avec eux. Mais elle ne cache pas son ambition : elle convoite la place d'Isabella et cherche la faute qui lui permettrait de la faire tomber. Elle soupçonne très tôt qu'Emma, Norman et Ray en savent trop. Imprévisible, elle oscille entre menace pour les enfants et alliée de circonstance contre Isabella.",
+  "pouvoirs": [
+    "Vitesse",
+    "Force physique"
+  ],
+  "pouvoirsDetail": [
+    {
+      "nom": "Vitesse",
+      "description": "Elle est d'une rapidité impressionnante. Lors d'une partie de jeu du loup, elle attrape en un rien de temps tous les enfants, sauf Norman et Ray : une fois qu'elle vous a repéré, impossible de lui échapper.",
+      "source": "Saison 1, épisode 3"
+    },
+    {
+      "nom": "Force physique",
+      "description": "Son entraînement de Sœur l'a rendue très forte et habile au combat à mains nues. Elle porte sans peine plusieurs enfants accrochés à son dos et à ses bras."
+    }
+  ],
+  "revelations": [
+    "Elle a elle-même été orpheline dans une ferme. Une puce implantée dans sa poitrine l'empêche de quitter la zone qui lui est assignée, sous peine de mort (saison 1, épisode 7).",
+    "Elle propose aux enfants une alliance pour faire tomber Isabella et prendre sa place (saison 1, épisode 7).",
+    "Isabella la fait muter : à la porte de la ferme, elle est tuée par un démon, en espérant que les enfants réussiront à s'échapper (saison 1, épisode 8)."
+  ],
+  "trivia": [
+    "Don, Ray et Norman la décrivent comme impossible à semer au jeu du loup."
+  ],
+  "relations": [
+    {
+      "nomPersonnage": "Isabella",
+      "type": "rival"
+    },
+    {
+      "nomPersonnage": "Emma",
+      "type": "ennemi"
+    },
+    {
+      "nomPersonnage": "Norman",
+      "type": "ennemi"
+    },
+    {
+      "nomPersonnage": "Ray",
+      "type": "ennemi"
+    }
+  ]
+}

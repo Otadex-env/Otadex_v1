@@ -1,0 +1,61 @@
+{
+  "id": "pn-emma",
+  "_sources": [
+    "Anime : saison 1 épisodes 1 à 3, 11 et 12, saison 2 épisodes 2, 7 et 11 (résumés des épisodes, Wikipédia anglais).",
+    "Âge, date de naissance, taille, capacités : The Promised Neverland Wiki (Fandom), vérification des faits seulement. Les éléments propres au manga (arc de Goldy Pond) ne sont pas repris."
+  ],
+  "rang": "Orpheline de Grace Field House",
+  "role": "principal",
+  "affiliation": "Grace Field House",
+  "age": "11 ans au début de l'histoire",
+  "dateNaissance": "22 août",
+  "taille": "145 cm au début de l'histoire",
+  "description": "Emma vit à Grace Field House, un orphelinat où une trentaine d'enfants grandissent sous l'aile d'une « Maman » attentionnée, en attendant d'être adoptés. Joyeuse, généreuse et pleine d'énergie, elle est l'une des trois meilleures élèves de la maison avec ses amis Norman et Ray. Un soir, elle découvre avec Norman l'horrible vérité sur leur orphelinat. Dès lors, elle refuse de fuir seule : elle veut sauver tous les enfants, même les plus petits, quoi qu'il en coûte. Son optimisme et son refus d'abandonner qui que ce soit guident toute l'histoire.",
+  "pouvoirs": [
+    "Capacité d'apprentissage",
+    "Agilité et endurance"
+  ],
+  "pouvoirsDetail": [
+    {
+      "nom": "Capacité d'apprentissage",
+      "description": "Elle apprend et mémorise à une vitesse remarquable. Après des débuts difficiles, elle obtient la note parfaite presque tous les jours aux tests de la maison, ce qui la place parmi les trois meilleurs enfants avec Norman et Ray."
+    },
+    {
+      "nom": "Agilité et endurance",
+      "description": "C'est l'enfant la plus endurante et la plus vive de la maison. Au jeu du loup, elle est toujours la dernière attrapée, et seul Norman, grâce à sa stratégie, parvient à la rattraper."
+    }
+  ],
+  "revelations": [
+    "Grace Field House est en réalité une ferme qui élève des enfants pour nourrir des démons : les enfants « adoptés » sont livrés comme de la viande (saison 1, épisode 1).",
+    "Le soir de l'évasion, elle se coupe l'oreille, où est implanté son traceur, pour ne pas pouvoir être suivie (saison 1, épisode 11)."
+  ],
+  "trivia": [
+    "Elle veut tellement sauver tout le monde que Ray accepte d'abord de l'aider à condition de lui cacher qu'ils ne pourront pas emmener tous les enfants."
+  ],
+  "relations": [
+    {
+      "nomPersonnage": "Norman",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Ray",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Isabella",
+      "type": "ennemi"
+    },
+    {
+      "nomPersonnage": "Don",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Gilda",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Mujika",
+      "type": "allié"
+    }
+  ]
+}

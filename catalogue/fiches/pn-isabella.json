@@ -1,0 +1,48 @@
+{
+  "id": "pn-isabella",
+  "_sources": [
+    "Anime : saison 1 épisodes 1, 2, 7, 8, 10 et 12, saison 2 épisodes 10 et 11 (résumés des épisodes, Wikipédia anglais).",
+    "Âge, date de naissance, taille, capacités : The Promised Neverland Wiki (Fandom), vérification des faits seulement. Le destin d'Isabella dans le manga diffère de l'anime : seul l'anime est suivi ici."
+  ],
+  "rang": "« Maman » de Grace Field House",
+  "role": "antagoniste",
+  "affiliation": "Grace Field House",
+  "age": "31 ans au début de l'histoire",
+  "dateNaissance": "9 septembre",
+  "taille": "170 cm",
+  "description": "Isabella est la « Maman » de Grace Field House : douce, souriante et dévouée, elle élève les enfants avec soin et les envoie à l'adoption le moment venu. Derrière cette tendresse se cache une femme d'une intelligence redoutable, qui remarque le moindre détail et n'a jamais perdu une partie d'échecs contre ses enfants. Quand Emma et Norman commencent à se méfier, elle les surveille sans jamais hausser le ton, et garde toujours une longueur d'avance. Elle est l'adversaire principale des enfants pendant toute la première saison.",
+  "pouvoirs": ["Intelligence et sens du détail", "Force physique", "Surveillance"],
+  "pouvoirsDetail": [
+    {
+      "nom": "Intelligence et sens du détail",
+      "description": "Elle devine très vite que des enfants préparent une évasion, et elle n'a jamais perdu aux échecs contre eux. Elle laisse croire aux enfants qu'ils ont l'initiative tout en gardant le contrôle."
+    },
+    {
+      "nom": "Force physique",
+      "description": "Sous ses airs doux, elle est très forte : elle soulève Emma du sol et lui brise la jambe sans effort pour l'empêcher d'escalader le mur.",
+      "source": "Saison 1, épisode 8"
+    },
+    {
+      "nom": "Surveillance",
+      "description": "Un appareil lui indique en permanence la position de chaque enfant, grâce aux traceurs implantés dans leur corps.",
+      "limite": "Le traceur est caché dans l'oreille : si les enfants le découvrent, ils peuvent s'en débarrasser.",
+      "source": "Saison 1, épisode 2"
+    }
+  ],
+  "revelations": [
+    "Elle livre les enfants « adoptés » à des démons qui les mangent : la maison est une ferme (saison 1, épisode 1).",
+    "Elle a elle-même grandi dans une ferme et a choisi de devenir Maman pour survivre (saison 1, épisode 12).",
+    "Ray est son fils : elle l'a compris en l'entendant fredonner une chanson (saison 1, épisode 12).",
+    "Devenue « Grand-mère », elle se retourne contre Peter Ratri et traverse vers le monde des humains avec les enfants (saison 2, épisodes 10 et 11)."
+  ],
+  "trivia": [
+    "Elle propose à Emma, après sa jambe cassée, de devenir à son tour Maman : Emma refuse."
+  ],
+  "relations": [
+    { "nomPersonnage": "Emma", "type": "ennemi" },
+    { "nomPersonnage": "Norman", "type": "ennemi" },
+    { "nomPersonnage": "Ray", "type": "ennemi" },
+    { "nomPersonnage": "Sister Krone", "type": "rival" },
+    { "nomPersonnage": "Peter Ratri", "type": "supérieur" }
+  ]
+}

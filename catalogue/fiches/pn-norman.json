@@ -1,0 +1,64 @@
+{
+  "id": "pn-norman",
+  "_sources": [
+    "Anime : saison 1 épisodes 1 à 5, 9 et 10, saison 2 épisodes 5, 6, 8 et 9 (résumés des épisodes, Wikipédia anglais).",
+    "Âge, date de naissance, taille, capacités : The Promised Neverland Wiki (Fandom), vérification des faits seulement."
+  ],
+  "rang": "Orphelin de Grace Field House",
+  "role": "principal",
+  "affiliation": "Grace Field House",
+  "age": "11 ans au début de l'histoire",
+  "dateNaissance": "21 mars",
+  "taille": "145 cm au début de l'histoire",
+  "description": "Norman est le génie de Grace Field House : il obtient la note parfaite à chaque test depuis l'âge de quatre ans. Il est pourtant l'un des enfants les plus faibles physiquement de la maison. Avec Emma, il découvre le terrible secret de l'orphelinat et devient le cerveau du plan d'évasion. Il anticipe chaque mouvement de leurs adversaires comme dans une partie d'échecs, et n'hésite pas à piéger ses propres amis pour démasquer celui qui renseigne la Maman.",
+  "pouvoirs": [
+    "Génie stratégique",
+    "Maître du jeu du loup"
+  ],
+  "pouvoirsDetail": [
+    {
+      "nom": "Génie stratégique",
+      "description": "Il analyse une situation en un instant et prépare des plans à plusieurs coups d'avance. C'est lui qui tend le piège qui démasque l'espion de la Maman parmi les enfants.",
+      "limite": "Il porte souvent seul le poids de ses plans et garde ses doutes pour lui, au risque de s'isoler.",
+      "source": "Saison 1, épisode 4"
+    },
+    {
+      "nom": "Maître du jeu du loup",
+      "description": "Physiquement faible, il compense par la stratégie : lors d'une partie de jeu du loup, Sister Krone attrape tous les enfants sauf lui et Ray.",
+      "source": "Saison 1, épisode 3"
+    }
+  ],
+  "revelations": [
+    "C'est lui qui démasque Ray, l'espion de la Maman, grâce à un piège tendu à ses propres amis (saison 1, épisodes 4 et 5).",
+    "Choisi pour être « livré », il refuse de s'enfuir seul pour ne pas compromettre l'évasion des autres, et part au moment prévu (saison 1, épisode 10).",
+    "Il a survécu : envoyé dans une ferme d'expérimentation, Lambda 7214, il s'en est évadé avec d'autres enfants et l'a détruite (saison 2, épisode 6).",
+    "Il veut exterminer les démons grâce à un produit qui les fait dégénérer, et les traitements subis à Lambda ne lui laissent plus beaucoup de temps à vivre (saison 2, épisodes 6 à 9)."
+  ],
+  "trivia": [],
+  "relations": [
+    {
+      "nomPersonnage": "Emma",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Ray",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Isabella",
+      "type": "ennemi"
+    },
+    {
+      "nomPersonnage": "Peter Ratri",
+      "type": "ennemi"
+    },
+    {
+      "nomPersonnage": "Barbara",
+      "type": "allié"
+    },
+    {
+      "nomPersonnage": "Cislo",
+      "type": "allié"
+    }
+  ]
+}
