@@ -41,6 +41,7 @@ class TrendingSection extends ConsumerWidget {
               itemBuilder: (context, i) => TrendingCharacterCard(
                 character: characters[i],
                 index: i,
+                rank: measured ? i + 1 : null,
                 onTap: () {
                   ImagePrefetcher.prefetchCharacterImages(context, characters[i]);
                   context.push('/character/${characters[i].id}', extra: characters[i]);

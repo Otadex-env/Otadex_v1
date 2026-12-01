@@ -13,12 +13,18 @@ import '../../../../../core/widgets/otadex_image.dart';
 class TrendingCharacterCard extends StatefulWidget {
   final Character character;
   final int index;
+
+  /// Rang dans le classement Wikipédia de la semaine (1 = premier). Null
+  /// quand la liste vient du classement interne : aucun chiffre n'est alors
+  /// affiché, pour ne pas présenter un ordre arbitraire comme un rang.
+  final int? rank;
   final VoidCallback? onTap;
 
   const TrendingCharacterCard({
     super.key,
     required this.character,
     required this.index,
+    this.rank,
     this.onTap,
   });
 
@@ -105,32 +111,43 @@ class _TrendingCharacterCardState extends State<TrendingCharacterCard> {
                   ),
                 ),
 
-                // Rank index indicator — top left
-                Positioned(
-                  top: 10,
-                  left: 10,
-                  child: Container(
-                    width: 22,
-                    height: 22,
-                    decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.55),
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: Colors.white.withValues(alpha: 0.3),
-                      ),
-                    ),
-                    child: Center(
-                      child: Text(
-                        '#${widget.index + 1}',
-                        style: GoogleFonts.rajdhani(
-                          fontSize: 9,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.white,
+                // Rang de la semaine : grand chiffre en haut à gauche, orange
+                // pour les trois premiers. Absent hors classement mesuré.
+                if (widget.rank != null)
+                  Positioned(
+                    top: 4,
+                    left: 10,
+                    // Contour sombre sous le chiffre : lisible même sur une
+                    // image claire.
+                    child: Stack(
+                      children: [
+                        Text(
+                          '${widget.rank}',
+                          style: GoogleFonts.rajdhani(
+                            fontSize: 38,
+                            height: 1,
+                            fontWeight: FontWeight.w700,
+                            foreground: Paint()
+                              ..style = PaintingStyle.stroke
+                              ..strokeWidth = 3
+                              ..strokeJoin = StrokeJoin.round
+                              ..color = Colors.black.withValues(alpha: 0.75),
+                          ),
                         ),
-                      ),
+                        Text(
+                          '${widget.rank}',
+                          style: GoogleFonts.rajdhani(
+                            fontSize: 38,
+                            height: 1,
+                            fontWeight: FontWeight.w700,
+                            color: widget.rank! <= 3
+                                ? AppColors.accent
+                                : Colors.white,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ),
 
                 // Info panel — bottom
                 Positioned(
