@@ -1,0 +1,50 @@
+{
+  "id": "pn-sonju",
+  "_sources": [
+    "Anime : saison 2 épisodes 1, 2, 3, 9, 10 et 11 (résumés des épisodes, Wikipédia anglais).",
+    "Taille : The Promised Neverland Wiki (Fandom), d'après le fanbook officiel (250 cm ; l'ancienne fiche indiquait 230 cm, erroné). Les éléments propres au manga (famille royale) ne sont pas repris.",
+    "Anciennes anecdotes retirées : taille fausse, doubleurs ; relation vers un groupe retirée."
+  ],
+  "rang": "Démon chasseur",
+  "role": "allié",
+  "taille": "250 cm",
+  "description": "Sonju est un démon immense et impassible qui parcourt la forêt avec Mujika. Comme elle, il ne mange pas d'humains, par conviction religieuse. C'est lui qui sauve Ray des démons lancés à la poursuite des enfants. Dans leur refuge, il raconte aux évadés l'histoire de leur monde : la guerre entre humains et démons, puis la « promesse » qui les a séparés. Chasseur expérimenté, il apprend à Emma à chasser pour nourrir le groupe. Son allure intimidante et ses silences impressionnent les enfants.",
+  "pouvoirs": [
+    "Chasseur expérimenté",
+    "Combattant redoutable"
+  ],
+  "pouvoirsDetail": [
+    {
+      "nom": "Chasseur expérimenté",
+      "description": "Il sait traquer et abattre le gibier, puis le conserver. Il initie Emma à la chasse et au rituel qui l'accompagne, une leçon qui la bouleverse.",
+      "source": "Saison 2, épisode 2 (épisode 14 au total)"
+    },
+    {
+      "nom": "Combattant redoutable",
+      "description": "Grand et puissant, il vient seul à bout des démons qui pourchassaient les enfants dans la forêt, et efface toute trace de leur passage.",
+      "source": "Saison 2, épisode 3 (épisode 15 au total)"
+    }
+  ],
+  "revelations": [
+    "Il avoue à Mujika qu'il compte un jour manger les descendants des enfants, s'ils se multiplient hors des fermes (saison 2, épisode 3).",
+    "Il participe à l'assaut contre le quartier général des fermes, aux côtés des enfants de Lambda (saison 2, épisode 10).",
+    "Il reste aux côtés d'Emma pour conclure une nouvelle « promesse » entre humains et démons (saison 2, épisode 11)."
+  ],
+  "trivia": [
+    "📜 C'est lui qui révèle aux enfants l'existence de deux mondes séparés, celui des humains et celui des démons."
+  ],
+  "relations": [
+    {
+      "nomPersonnage": "Mujika",
+      "type": "allié"
+    },
+    {
+      "nomPersonnage": "Emma",
+      "type": "allié"
+    },
+    {
+      "nomPersonnage": "Ray",
+      "type": "allié"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "pn-don",
+  "_sources": [
+    "Anime : saison 1 épisodes 4, 5, 6, 8, 11 et 12, saison 2 épisodes 2, 7 et 11 (résumés des épisodes, Wikipédia anglais).",
+    "Âge, date de naissance, taille, plat préféré : The Promised Neverland Wiki (Fandom), d'après le fanbook officiel. Vérification des faits seulement.",
+    "Anciennes anecdotes retirées : numéro d'identification et doubleur (répétition ou non vérifié)."
+  ],
+  "rang": "Orphelin de Grace Field House",
+  "role": "allié",
+  "affiliation": "Grace Field House",
+  "age": "10 ans au début de l'histoire",
+  "dateNaissance": "4 juillet",
+  "taille": "155 cm au début de l'histoire",
+  "description": "Don est l'un des plus grands enfants de Grace Field House. Bruyant, blagueur et toujours partant pour jouer, il est adoré des plus petits, qui le réclament sans cesse. Derrière son côté impulsif, il tient profondément à sa famille, en particulier à la petite Conny. Lorsque Emma, Norman et Ray le mettent dans la confidence avec Gilda, il refuse d'être tenu à l'écart : il veut qu'on lui fasse confiance et qu'on le laisse aider. Sa force et son énergie deviennent un pilier du plan d'évasion.",
+  "pouvoirs": [
+    "Force physique",
+    "Mains agiles"
+  ],
+  "pouvoirsDetail": [
+    {
+      "nom": "Force physique",
+      "description": "Grand et costaud pour son âge, il est le plus fort des enfants. Là où Ray s'épuise à enfoncer une porte, il la défonce d'un seul coup d'épaule. Le soir de l'évasion, c'est lui qui lance la première corde par-dessus le précipice.",
+      "limite": "Impulsif, il fonce parfois sans réfléchir, au risque de mettre le groupe en danger.",
+      "source": "Saison 1, épisode 8"
+    },
+    {
+      "nom": "Mains agiles",
+      "description": "Il a des réflexes vifs et des doigts de pickpocket : en bousculant la Maman comme par accident, il lui subtilise sa clé pour fouiller son bureau avec Gilda."
+    }
+  ],
+  "revelations": [
+    "En fouillant la pièce secrète de la Maman avec Gilda, il découvre les affaires des enfants « adoptés » et comprend qu'on lui a menti : Conny est morte (saison 1, épisode 6).",
+    "Il libère Ray, enfermé par la Maman (saison 1, épisode 8).",
+    "Il réussit à s'évader avec les enfants de plus de cinq ans (saison 1, épisode 12)."
+  ],
+  "trivia": [
+    "🍔 Son plat préféré est le hamburger.",
+    "📏 Sans être le plus âgé, c'est le plus grand des enfants de la maison."
+  ],
+  "relations": [
+    { "nomPersonnage": "Gilda", "type": "ami" },
+    { "nomPersonnage": "Emma", "type": "ami" },
+    { "nomPersonnage": "Ray", "type": "ami" },
+    { "nomPersonnage": "Norman", "type": "ami" },
+    { "nomPersonnage": "Conny", "type": "ami" },
+    { "nomPersonnage": "Isabella", "type": "ennemi" }
+  ]
+}

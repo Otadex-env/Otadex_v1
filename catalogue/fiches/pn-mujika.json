@@ -1,0 +1,52 @@
+{
+  "id": "pn-mujika",
+  "_sources": [
+    "Anime : saison 2 épisodes 1, 2, 3, 6, 7, 9 et 11 (résumés des épisodes, Wikipédia anglais).",
+    "Taille, plat préféré : The Promised Neverland Wiki (Fandom), d'après le fanbook officiel. Vérification des faits seulement. Les éléments propres au manga ne sont pas repris.",
+    "Anciennes anecdotes retirées : doubleurs, « apparaît dès la deuxième saison » ; relation vers un groupe retirée."
+  ],
+  "rang": "Démone qui ne mange pas d'humains",
+  "role": "allié",
+  "taille": "143 cm",
+  "description": "Mujika est une démone encapuchonnée qui parcourt la forêt avec Sonju. Par conviction religieuse, elle refuse de manger des humains, ce qui la met à l'écart des autres démons. Lorsque les enfants évadés de Grace Field House se perdent dans la forêt, elle les recueille dans son refuge et, avec Sonju, leur apprend à survivre dans un monde hostile. Douce et facilement attachée aux autres, elle se prend d'affection pour Emma, qu'elle met souvent en garde contre les dangers de ce monde.",
+  "pouvoirs": [
+    "Connaissance du monde des démons",
+    "Enseignement de la survie"
+  ],
+  "pouvoirsDetail": [
+    {
+      "nom": "Connaissance du monde des démons",
+      "description": "Elle connaît la forêt, les dangers qui la peuplent et les règles de la société des démons. Elle met régulièrement les enfants en garde contre les menaces qu'ils ne soupçonnent pas.",
+      "source": "Saison 2, épisode 2 (épisode 14 au total)"
+    },
+    {
+      "nom": "Enseignement de la survie",
+      "description": "Avec Sonju, elle forme les enfants à se débrouiller seuls dans la nature : se nourrir, se cacher, se déplacer sans être repérés.",
+      "source": "Saison 2, épisode 2 (épisode 14 au total)"
+    }
+  ],
+  "revelations": [
+    "Son sang empêche les démons de dégénérer quand ils ne mangent pas d'humains. Il y a 700 ans, la famille royale a fait massacrer tous les démons qu'elle avait guéris ; on la croyait morte, mais elle se cache depuis (saison 2, épisode 7).",
+    "Norman, qui veut exterminer les démons, la considère comme une menace et veut la tuer (saison 2, épisode 7).",
+    "Elle distribue son sang pour sauver les démons de la ville frappés par la dégénérescence (saison 2, épisode 9).",
+    "Elle devient la reine des démons après la conclusion d'une nouvelle « promesse » (saison 2, épisode 11)."
+  ],
+  "trivia": [
+    "👀 Avant de secourir les enfants, elle n'avait jamais vu d'humain vivant.",
+    "📿 En se séparant des enfants, elle offre à Emma une amulette pour qu'elle se souvienne d'eux."
+  ],
+  "relations": [
+    {
+      "nomPersonnage": "Sonju",
+      "type": "allié"
+    },
+    {
+      "nomPersonnage": "Emma",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Ray",
+      "type": "allié"
+    }
+  ]
+}

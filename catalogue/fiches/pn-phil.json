@@ -1,0 +1,44 @@
+{
+  "id": "pn-phil",
+  "_sources": [
+    "Anime : saison 1 épisodes 1, 11 et 12, saison 2 épisodes 9 à 11 (résumés des épisodes, Wikipédia anglais).",
+    "Âge, date de naissance, taille : The Promised Neverland Wiki (Fandom), d'après le fanbook officiel. Vérification des faits seulement.",
+    "Anciennes anecdotes retirées : doubleurs (répétition des champs voix)."
+  ],
+  "rang": "Orphelin de Grace Field House",
+  "role": "secondaire",
+  "affiliation": "Grace Field House",
+  "age": "4 ans au début de l'histoire",
+  "dateNaissance": "31 juillet",
+  "taille": "100 cm au début de l'histoire",
+  "description": "Phil est l'un des petits de Grace Field House. Joyeux, spontané et affectueux, il adore jouer au loup et à cache-cache avec ses frères et sœurs, et il voue une admiration sans bornes à Emma, qui le porte souvent dans ses bras. Malgré son jeune âge, il obtient d'excellents résultats aux tests de la maison et se montre étonnamment réfléchi. Parmi les plus jeunes, c'est lui qui prend naturellement le rôle de grand frère et veille sur les autres.",
+  "pouvoirs": [
+    "Sens de l'observation",
+    "Sens des responsabilités"
+  ],
+  "pouvoirsDetail": [
+    {
+      "nom": "Sens de l'observation",
+      "description": "Il remarque ce que les autres enfants ne voient pas, en étudiant simplement les paroles et le comportement des adultes. Il garde pourtant ses soupçons pour lui tant qu'il n'est pas sûr."
+    },
+    {
+      "nom": "Sens des responsabilités",
+      "description": "Mûr pour son âge, il prend la tête des plus petits et veille sur eux. Il sait cacher ses propres émotions pour les rassurer."
+    }
+  ],
+  "revelations": [
+    "Il avait deviné depuis longtemps le secret de la ferme. Emma lui révèle tout et lui confie les enfants de moins de cinq ans, qui restent à la maison pendant l'évasion (saison 1, épisodes 11 et 12).",
+    "Peter Ratri annonce son « expédition » pour attirer les évadés dans un piège (saison 2, épisode 9).",
+    "Emma, Norman et Ray reviennent le chercher à Grace Field House avec les autres petits (saison 2, épisode 10)."
+  ],
+  "trivia": [
+    "✍️ L'auteur Kaiu Shirai a déclaré qu'il était son personnage préféré de la série.",
+    "🚂 Son rêve est de monter un jour dans un train à vapeur."
+  ],
+  "relations": [
+    {
+      "nomPersonnage": "Emma",
+      "type": "ami"
+    }
+  ]
+}

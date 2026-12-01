@@ -1,0 +1,61 @@
+{
+  "id": "pn-gilda",
+  "_sources": [
+    "Anime : saison 1 épisodes 4, 5, 6, 11 et 12, saison 2 épisodes 2, 7 et 11 (résumés des épisodes, Wikipédia anglais).",
+    "Âge, date de naissance, taille, plat préféré : The Promised Neverland Wiki (Fandom), d'après le fanbook officiel. Vérification des faits seulement.",
+    "Anciennes anecdotes retirées : doubleurs (répétition des champs voix)."
+  ],
+  "rang": "Orpheline de Grace Field House",
+  "role": "allié",
+  "affiliation": "Grace Field House",
+  "age": "10 ans au début de l'histoire",
+  "dateNaissance": "13 mai",
+  "taille": "138 cm au début de l'histoire",
+  "description": "Gilda est une fille calme et posée de Grace Field House, reconnaissable à ses grosses lunettes rondes. Fiable et attentive, elle aide aux tâches de la maison et s'occupe volontiers des plus jeunes. C'est aussi la meilleure amie de Don, qu'elle sait apaiser quand il s'emporte. Emma, Norman et Ray la mettent dans la confidence avec lui. Discrète mais déterminée, elle refuse de renoncer à l'évasion, même quand on lui dit qu'elle peut y laisser la vie.",
+  "pouvoirs": [
+    "Intuition",
+    "Sang-froid"
+  ],
+  "pouvoirsDetail": [
+    {
+      "nom": "Intuition",
+      "description": "Elle observe et analyse avec soin ce qui l'entoure. Elle devine vite que ses amis lui cachent encore une partie de la vérité."
+    },
+    {
+      "nom": "Sang-froid",
+      "description": "Sous ses airs timides, elle garde son calme sous la pression. Interrogée par Sister Krone, qui cherche à lui soutirer des informations, elle ne lâche rien.",
+      "limite": "Très sensible, elle est vite bouleversée quand un de ses proches est blessé ou en danger.",
+      "source": "Saison 1, épisode 4"
+    }
+  ],
+  "revelations": [
+    "Dans la pièce secrète de la Maman, elle découvre avec Don les affaires des enfants « adoptés » et comprend que Conny est morte (saison 1, épisode 6).",
+    "Elle réussit à s'évader avec les enfants de plus de cinq ans (saison 1, épisode 12)."
+  ],
+  "trivia": [
+    "🍎 Son plat préféré est les pommes cuites.",
+    "👗 Lassée de ne porter que du blanc, elle rêve de vêtements à la mode."
+  ],
+  "relations": [
+    {
+      "nomPersonnage": "Don",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Emma",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Norman",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Ray",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Sister Krone",
+      "type": "ennemi"
+    }
+  ]
+}
