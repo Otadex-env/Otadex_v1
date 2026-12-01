@@ -265,3 +265,11 @@ En suivant la même structure que `import_jjk.js` :
   local pendant la signature JWT Google Admin SDK.
 - Clé Claude API : uniquement via Firebase Cloud Function, jamais côté client
 - Firestore rules : déployer avant release (`firebase deploy --only firestore:rules`)
+
+## Tendances de la semaine (Wikipédia)
+
+- `trends/works.json` : œuvres Wikidata de chaque animé (choisies à la main ; la première donne l'article principal).
+- `node scripts/trends_resolve.js` : relie animés et personnages à leurs articles Wikipédia → `trends/wiki_articles.json` (relire le diff, puis commiter). À relancer après l'ajout d'un animé.
+- `node scripts/update_trends.js` : essai, affiche le classement. `--apply` écrit le document Firestore `trends/weekly`.
+- Automatique chaque lundi par `.github/workflows/weekly_trends.yml` (secret GitHub `FIREBASE_SERVICE_ACCOUNT` requis).
+- Données Wikimedia Pageviews : licence CC0.

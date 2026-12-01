@@ -5,6 +5,7 @@ import '../../../../../core/l10n/app_strings.dart';
 import '../../../../../core/providers/otadex_providers.dart';
 import '../../../../../core/widgets/skeleton_loader.dart';
 import '../../../../../core/utils/image_prefetcher.dart';
+import 'anime_trends_section.dart';
 import 'section_header.dart';
 import 'trending_character_card.dart';
 
@@ -15,6 +16,9 @@ class TrendingSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final trendingAsync = ref.watch(trendingCharactersProvider);
     final trendingTitle = AppStrings.of(context).trendingNow;
+    // Classement mesuré (Wikipédia) ou repli sur le classement interne.
+    final measured =
+        ref.watch(measuredTrendingCharactersProvider).valueOrNull != null;
 
     return trendingAsync.when(
       data: (characters) => Column(
@@ -27,6 +31,7 @@ class TrendingSection extends ConsumerWidget {
               'title': 'Tous les personnages',
             }),
           ),
+          if (measured) const TrendsSourceNote(),
           SizedBox(
             height: 180,
             child: ListView.builder(

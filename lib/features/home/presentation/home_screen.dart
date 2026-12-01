@@ -12,6 +12,7 @@ import '../../../core/providers/auth_provider.dart';
 import '../../../core/providers/user_profile_provider.dart';
 import '../../../core/theme/otadex_theme.dart';
 import '../../../core/widgets/auth_gate_modal.dart';
+import 'widgets/anime_trends_section.dart';
 import 'widgets/bottom_nav_bar.dart';
 import 'widgets/category_chips.dart';
 import 'widgets/character_grid_section.dart';
@@ -156,6 +157,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ),
                   const SliverToBoxAdapter(child: HeroFeaturedSlider()),
                   const SliverToBoxAdapter(child: TrendingSection()),
+                  const SliverToBoxAdapter(child: AnimeTrendsSection()),
                   const SliverToBoxAdapter(
                     child: Padding(
                       padding: EdgeInsets.only(top: 8),

@@ -99,6 +99,10 @@ class AppStrings {
     required this.ptsForNextLevel,
     required this.fanLevelNames,
     required this.seeRanks,
+    required this.trendsSource,
+    required this.animesOfTheMoment,
+    required this.thisSeason,
+    required this.airing,
     required this.noBadgesYet,
     required this.recentActivityHere,
     // ── Subscription card ──────────────────────────────────────────────────
@@ -291,6 +295,11 @@ class AppStrings {
   /// rangs Jonin/Kage).
   final List<String> fanLevelNames;
   final String seeRanks;
+  // ── Tendances (itération 4) ────────────────────────────────────────────────
+  final String trendsSource;
+  final String animesOfTheMoment;
+  final String thisSeason;
+  final String airing;
   final String noBadgesYet;
   final String recentActivityHere;
   // ── Subscription card ──────────────────────────────────────────────────────
@@ -506,6 +515,10 @@ class AppStrings {
       ptsForNextLevel: 'pts pour le niveau suivant',
       fanLevelNames: ['Spectateur', 'Fan débutant', 'Fan confirmé', 'Otaku', 'Légende OTADEX'],
       seeRanks: 'Voir les rangs Jonin et Kage',
+      trendsSource: "D'après les consultations Wikipédia de la semaine",
+      animesOfTheMoment: '📈 Animés du moment',
+      thisSeason: '📺 Cette saison',
+      airing: 'En diffusion',
       noBadgesYet: "Aucun badge pour l'instant",
       recentActivityHere: 'Ton activité récente apparaîtra ici',
       settingsAndSubscription: 'Paramètres & Abonnement',
@@ -699,6 +712,10 @@ class AppStrings {
     ptsForNextLevel: 'pts to the next level',
     fanLevelNames: ['Spectator', 'Rookie Fan', 'Seasoned Fan', 'Otaku', 'OTADEX Legend'],
     seeRanks: 'See Jonin and Kage ranks',
+    trendsSource: "Based on this week's Wikipedia views",
+    animesOfTheMoment: '📈 Anime of the moment',
+    thisSeason: '📺 This season',
+    airing: 'Airing',
     noBadgesYet: 'No badges yet',
     recentActivityHere: 'Your recent activity will appear here',
     settingsAndSubscription: 'Settings & Subscription',
@@ -884,6 +901,10 @@ class AppStrings {
     ptsForNextLevel: 'pts（次のレベルまで）',
     fanLevelNames: ['観客', '新米ファン', '熟練ファン', 'オタク', 'OTADEXレジェンド'],
     seeRanks: 'JoninとKageのランクを見る',
+    trendsSource: '今週のWikipedia閲覧数より',
+    animesOfTheMoment: '📈 今話題のアニメ',
+    thisSeason: '📺 今期放送中',
+    airing: '放送中',
     noBadgesYet: 'まだバッジはありません',
     recentActivityHere: '最近のアクティビティがここに表示されます',
     settingsAndSubscription: '設定 & サブスクリプション',
@@ -1069,6 +1090,10 @@ class AppStrings {
     ptsForNextLevel: 'pts（距下一级）',
     fanLevelNames: ['观众', '新手粉丝', '资深粉丝', '御宅族', 'OTADEX 传奇'],
     seeRanks: '查看 Jonin 和 Kage 等级',
+    trendsSource: '根据本周维基百科浏览量',
+    animesOfTheMoment: '📈 当下热门动画',
+    thisSeason: '📺 本季',
+    airing: '播出中',
     noBadgesYet: '暂无徽章',
     recentActivityHere: '最近的动态将显示在这里',
     settingsAndSubscription: '设置 & 订阅',

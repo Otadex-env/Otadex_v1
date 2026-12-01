@@ -1,0 +1,644 @@
+{
+  "animes": {
+    "attack-on-titan": {
+      "en": "Attack_on_Titan",
+      "fr": "L'Attaque_des_Titans"
+    },
+    "beastars": {
+      "en": "Beastars",
+      "fr": "Beastars"
+    },
+    "bleach": {
+      "en": "Bleach_(manga)",
+      "fr": "Bleach_(manga)"
+    },
+    "classroom-of-elite": {
+      "en": "Classroom_of_the_Elite",
+      "fr": "Classroom_of_the_Elite"
+    },
+    "dragon-ball": {
+      "en": "Dragon_Ball",
+      "fr": "Dragon_Ball"
+    },
+    "fairy-tail": {
+      "en": "Fairy_Tail",
+      "fr": "Fairy_Tail"
+    },
+    "fullmetal-alchemist": {
+      "en": "Fullmetal_Alchemist",
+      "fr": "Fullmetal_Alchemist"
+    },
+    "hunter-x-hunter": {
+      "en": "Hunter_×_Hunter",
+      "fr": "Hunter_×_Hunter"
+    },
+    "jujutsu-kaisen": {
+      "en": "Jujutsu_Kaisen",
+      "fr": "Jujutsu_Kaisen"
+    },
+    "kuroko-no-basket": {
+      "en": "Kuroko's_Basketball",
+      "fr": "Kuroko's_Basket"
+    },
+    "mushoku-tensei": {
+      "en": "Mushoku_Tensei",
+      "fr": "Mushoku_Tensei"
+    },
+    "my-hero-academia": {
+      "en": "My_Hero_Academia",
+      "fr": "My_Hero_Academia"
+    },
+    "naruto-shippuden": {
+      "en": "Naruto",
+      "fr": "Naruto"
+    },
+    "one-piece": {
+      "en": "One_Piece",
+      "fr": "One_Piece"
+    },
+    "re-zero": {
+      "en": "Re:Zero",
+      "fr": "Re:Zero_−_Re:vivre_dans_un_autre_monde_à_partir_de_zéro"
+    },
+    "the-promised-neverland": {
+      "en": "The_Promised_Neverland",
+      "fr": "The_Promised_Neverland"
+    },
+    "tokyo-ghoul": {
+      "en": "Tokyo_Ghoul",
+      "fr": "Tokyo_Ghoul"
+    },
+    "tokyo-revengers": {
+      "en": "Tokyo_Revengers",
+      "fr": "Tokyo_Revengers"
+    }
+  },
+  "characters": {
+    "aot-annie-leonhart": {
+      "wikidata": "Q97238076",
+      "en": "Annie_Leonhart"
+    },
+    "aot-armin-arlert": {
+      "wikidata": "Q63406576",
+      "en": "Armin_Arlert"
+    },
+    "aot-connie-springer": {
+      "wikidata": "Q97238634",
+      "en": "Connie_Springer"
+    },
+    "aot-eren-yeager": {
+      "wikidata": "Q18206694",
+      "en": "Eren_Yeager",
+      "fr": "Eren_Jäger"
+    },
+    "aot-erwin-smith": {
+      "wikidata": "Q85982428",
+      "en": "Erwin_Smith_(Attack_on_Titan)"
+    },
+    "aot-hange-zoe": {
+      "wikidata": "Q97236961",
+      "en": "Zoë_Hange"
+    },
+    "aot-historia-reiss": {
+      "wikidata": "Q109536771",
+      "en": "Historia_Reiss"
+    },
+    "aot-jean-kirstein": {
+      "wikidata": "Q97238407",
+      "en": "Jean_Kirstein"
+    },
+    "aot-levi-ackerman": {
+      "wikidata": "Q30311583",
+      "en": "Levi_Ackerman"
+    },
+    "aot-mikasa-ackerman": {
+      "wikidata": "Q30311579",
+      "en": "Mikasa_Ackerman",
+      "fr": "Mikasa_Ackerman"
+    },
+    "aot-reiner-braun": {
+      "wikidata": "Q85977759",
+      "en": "Reiner_Braun_(Attack_on_Titan)"
+    },
+    "aot-sasha-blouse": {
+      "wikidata": "Q85980221",
+      "en": "Sasha_Blouse"
+    },
+    "ble-byakuya-kuchiki": {
+      "wikidata": "Q755181",
+      "en": "Byakuya_Kuchiki"
+    },
+    "ble-ichigo-kurosaki": {
+      "wikidata": "Q719114",
+      "en": "Ichigo_Kurosaki",
+      "fr": "Ichigo_Kurosaki"
+    },
+    "ble-kenpachi-zaraki": {
+      "wikidata": "Q1200966",
+      "en": "Kenpachi_Zaraki"
+    },
+    "ble-mayuri-kurotsuchi": {
+      "wikidata": "Q1200960",
+      "en": "Mayuri_Kurotsuchi"
+    },
+    "ble-orihime-inoue": {
+      "wikidata": "Q498184",
+      "en": "Orihime_Inoue"
+    },
+    "ble-renji-abarai": {
+      "wikidata": "Q479308",
+      "en": "Renji_Abarai"
+    },
+    "ble-rukia-kuchiki": {
+      "wikidata": "Q728718",
+      "en": "Rukia_Kuchiki"
+    },
+    "ble-sosuke-aizen": {
+      "wikidata": "Q554163",
+      "en": "Sousuke_Aizen"
+    },
+    "ble-toshiro-hitsugaya": {
+      "wikidata": "Q845059",
+      "en": "Tōshirō_Hitsugaya"
+    },
+    "ble-uryu-ishida": {
+      "wikidata": "Q1044491",
+      "en": "Uryū_Ishida"
+    },
+    "ble-yasutora-sado": {
+      "wikidata": "Q629768",
+      "en": "Yasutora_Sado"
+    },
+    "ble-yhwach": {
+      "wikidata": "Q3811031",
+      "en": "Yhwach"
+    },
+    "ble-yoruichi-shihoin": {
+      "wikidata": "Q2084607",
+      "en": "Yoruichi_Shihōin"
+    },
+    "bst-legoshi": {
+      "wikidata": "Q110192761",
+      "en": "Legoshi"
+    },
+    "clk-arisu-sakayanagi": {
+      "wikidata": "Q121875661",
+      "en": "Arisu_Sakayanagi"
+    },
+    "clk-honami-ichinose": {
+      "wikidata": "Q111936535",
+      "en": "Honami_Ichinose"
+    },
+    "clk-kei-karuizawa": {
+      "wikidata": "Q124792209",
+      "en": "Kei_Karuizawa"
+    },
+    "clk-kikyo-kushida": {
+      "wikidata": "Q124796224",
+      "en": "Kikyo_Kushida"
+    },
+    "clk-kiyotaka-ayanokoji": {
+      "wikidata": "Q111936674",
+      "en": "Kiyotaka_Ayanokoji"
+    },
+    "clk-suzune-horikita": {
+      "wikidata": "Q124793122",
+      "en": "Suzune_Horikita"
+    },
+    "db-android-18": {
+      "wikidata": "Q2289037",
+      "en": "Android_18",
+      "fr": "C-18_(Dragon_Ball)"
+    },
+    "db-bulma": {
+      "wikidata": "Q1614785",
+      "en": "Bulma",
+      "fr": "Bulma"
+    },
+    "db-cell": {
+      "wikidata": "Q859351",
+      "en": "Cell_(Dragon_Ball)",
+      "fr": "Cell_(Dragon_Ball)"
+    },
+    "db-chi-chi": {
+      "wikidata": "Q1139513",
+      "en": "Chi-Chi_(Dragon_Ball)",
+      "fr": "Chichi"
+    },
+    "db-freezer": {
+      "wikidata": "Q757313",
+      "en": "Frieza",
+      "fr": "Freezer"
+    },
+    "db-kame-sennin": {
+      "wikidata": "Q1752065",
+      "en": "Master_Roshi",
+      "fr": "Kamé_Sennin"
+    },
+    "db-krillin": {
+      "wikidata": "Q757141",
+      "en": "Krillin",
+      "fr": "Krilin"
+    },
+    "db-majin-buu": {
+      "wikidata": "Q910881",
+      "en": "Majin_Buu",
+      "fr": "Boo_(Dragon_Ball)"
+    },
+    "db-mr-satan": {
+      "wikidata": "Q2294767",
+      "en": "Mr._Satan",
+      "fr": "Mister_Satan"
+    },
+    "db-piccolo": {
+      "wikidata": "Q151659",
+      "en": "Piccolo_(Dragon_Ball)",
+      "fr": "Piccolo_(Dragon_Ball)"
+    },
+    "db-son-gohan": {
+      "wikidata": "Q752269",
+      "en": "Gohan",
+      "fr": "Son_Gohan"
+    },
+    "db-son-goku": {
+      "wikidata": "Q2142",
+      "en": "Goku",
+      "fr": "Son_Goku"
+    },
+    "db-son-goten": {
+      "wikidata": "Q839766",
+      "fr": "Son_Goten"
+    },
+    "db-tenshinhan": {
+      "wikidata": "Q2069673",
+      "en": "Tien_Shinhan",
+      "fr": "Ten_Shin_Han"
+    },
+    "db-trunks": {
+      "wikidata": "Q757302",
+      "en": "Trunks_(Dragon_Ball)",
+      "fr": "Trunks"
+    },
+    "db-vegeta": {
+      "wikidata": "Q180916",
+      "en": "Vegeta",
+      "fr": "Vegeta"
+    },
+    "db-videl": {
+      "wikidata": "Q2294744",
+      "en": "Videl",
+      "fr": "Videl"
+    },
+    "db-yamcha": {
+      "wikidata": "Q843345",
+      "en": "Yamcha",
+      "fr": "Yamcha"
+    },
+    "fma-alphonse-elric": {
+      "wikidata": "Q661225",
+      "en": "Alphonse_Elric",
+      "fr": "Alphonse_Elric"
+    },
+    "fma-edward-elric": {
+      "wikidata": "Q987751",
+      "en": "Edward_Elric",
+      "fr": "Edward_Elric"
+    },
+    "fma-roy-mustang": {
+      "wikidata": "Q746314",
+      "en": "Roy_Mustang"
+    },
+    "fma-scar": {
+      "wikidata": "Q2724106",
+      "en": "Scar_(Fullmetal_Alchemist)"
+    },
+    "fma-winry-rockbell": {
+      "wikidata": "Q1079740",
+      "en": "Winry_Rockbell",
+      "fr": "Winry_Rockbell"
+    },
+    "ft-erza-scarlet": {
+      "wikidata": "Q4405800",
+      "fr": "Erza_Scarlett"
+    },
+    "ft-gray-fullbuster": {
+      "wikidata": "Q393128",
+      "fr": "Grey_Fullbuster"
+    },
+    "ft-happy": {
+      "wikidata": "Q10922148",
+      "en": "Happy_(manga_character)",
+      "fr": "Happy_(personnage_de_Fairy_Tail)"
+    },
+    "ft-lucy-heartfilia": {
+      "wikidata": "Q2571469",
+      "en": "Lucy_Heartfilia"
+    },
+    "ft-natsu-dragneel": {
+      "wikidata": "Q2569922",
+      "en": "Natsu_Dragneel",
+      "fr": "Natsu_Dragnir"
+    },
+    "hxh-gon-freecss": {
+      "wikidata": "Q2717608",
+      "en": "Gon_Freecss",
+      "fr": "Gon_Freecss"
+    },
+    "hxh-hisoka-morow": {
+      "wikidata": "Q2280812",
+      "en": "Hisoka"
+    },
+    "hxh-killua-zoldyck": {
+      "wikidata": "Q2717625",
+      "en": "Killua_Zoldyck",
+      "fr": "Kirua_Zoldik"
+    },
+    "hxh-kurapika": {
+      "wikidata": "Q2537895",
+      "en": "Kurapika"
+    },
+    "hxh-leorio-paradinight": {
+      "wikidata": "Q2611418",
+      "en": "Leorio_Paradinight"
+    },
+    "jjk-choso": {
+      "wikidata": "Q106438154",
+      "en": "Choso",
+      "fr": "Choso"
+    },
+    "jjk-gojo-satoru": {
+      "wikidata": "Q105037411",
+      "en": "Satoru_Gojo"
+    },
+    "jjk-maki-zenin": {
+      "wikidata": "Q105152624",
+      "en": "Maki_Zen'in"
+    },
+    "jjk-megumi-fushiguro": {
+      "wikidata": "Q105037399",
+      "en": "Megumi_Fushiguro",
+      "fr": "Megumi_Fushiguro"
+    },
+    "jjk-nobara-kugisaki": {
+      "wikidata": "Q105037400",
+      "en": "Nobara_Kugisaki",
+      "fr": "Nobara_Kugisaki"
+    },
+    "jjk-ryomen-sukuna": {
+      "wikidata": "Q105037685",
+      "en": "Ryomen_Sukuna",
+      "fr": "Ryomen_Sukuna"
+    },
+    "jjk-suguru-geto": {
+      "wikidata": "Q105153137",
+      "en": "Suguru_Geto"
+    },
+    "jjk-yuji-itadori": {
+      "wikidata": "Q105037387",
+      "en": "Yuji_Itadori",
+      "fr": "Yuji_Itadori"
+    },
+    "jjk-yuta-okkotsu": {
+      "wikidata": "Q109916309",
+      "en": "Yuta_Okkotsu",
+      "fr": "Yuta_Okkotsu"
+    },
+    "mha-all-for-one": {
+      "wikidata": "Q135976885",
+      "en": "All_For_One_(My_Hero_Academia)"
+    },
+    "mha-all-might": {
+      "wikidata": "Q63109256",
+      "en": "All_Might"
+    },
+    "mha-dabi": {
+      "wikidata": "Q101506971",
+      "en": "Dabi_(My_Hero_Academia)"
+    },
+    "mha-himiko-toga": {
+      "wikidata": "Q139833596",
+      "en": "Himiko_Toga"
+    },
+    "mha-izuku-midoriya": {
+      "wikidata": "Q65037327",
+      "en": "Izuku_Midoriya",
+      "fr": "Izuku_Midoriya"
+    },
+    "mha-katsuki-bakugo": {
+      "wikidata": "Q104051327",
+      "en": "Katsuki_Bakugo"
+    },
+    "mha-ochaco-uraraka": {
+      "wikidata": "Q112053248",
+      "en": "Ochaco_Uraraka"
+    },
+    "mha-shoto-todoroki": {
+      "wikidata": "Q65152141",
+      "en": "Shoto_Todoroki"
+    },
+    "mha-tsuyu-asui": {
+      "wikidata": "Q117874849",
+      "en": "Tsuyu_Asui"
+    },
+    "mt-rudeus-greyrat": {
+      "wikidata": "Q104246828",
+      "en": "Rudeus_Greyrat"
+    },
+    "ns-gaara": {
+      "wikidata": "Q221196",
+      "en": "Gaara",
+      "fr": "Gaara"
+    },
+    "ns-hinata-hyuga": {
+      "wikidata": "Q718965",
+      "en": "Hinata_Hyuga",
+      "fr": "Hinata_Hyûga"
+    },
+    "ns-itachi-uchiha": {
+      "wikidata": "Q1043344",
+      "en": "Itachi_Uchiha",
+      "fr": "Itachi_Uchiwa"
+    },
+    "ns-jiraiya": {
+      "wikidata": "Q912184",
+      "en": "Jiraiya_(Naruto)",
+      "fr": "Jiraya"
+    },
+    "ns-kakashi-hatake": {
+      "wikidata": "Q1767",
+      "en": "Kakashi_Hatake",
+      "fr": "Kakashi_Hatake"
+    },
+    "ns-konan": {
+      "wikidata": "Q128947",
+      "fr": "Konan_(Naruto)"
+    },
+    "ns-madara-uchiha": {
+      "wikidata": "Q700543",
+      "en": "Madara_Uchiha",
+      "fr": "Madara_Uchiwa"
+    },
+    "ns-might-guy": {
+      "wikidata": "Q719014",
+      "en": "Might_Guy",
+      "fr": "Gaï_Maito"
+    },
+    "ns-minato-namikaze": {
+      "wikidata": "Q700540",
+      "fr": "Minato_Namikaze"
+    },
+    "ns-naruto-uzumaki": {
+      "wikidata": "Q931",
+      "en": "Naruto_Uzumaki",
+      "fr": "Naruto_Uzumaki"
+    },
+    "ns-neji-hyuga": {
+      "wikidata": "Q718982",
+      "fr": "Neji_Hyûga"
+    },
+    "ns-obito-uchiha": {
+      "wikidata": "Q718818",
+      "en": "Obito_Uchiha",
+      "fr": "Obito_Uchiwa"
+    },
+    "ns-orochimaru": {
+      "wikidata": "Q1744341",
+      "en": "Orochimaru_(Naruto)",
+      "fr": "Orochimaru_(Naruto)"
+    },
+    "ns-pain": {
+      "wikidata": "Q718509",
+      "en": "Nagato_(Naruto)",
+      "fr": "Pain_(Naruto)"
+    },
+    "ns-rock-lee": {
+      "wikidata": "Q52852",
+      "en": "Rock_Lee",
+      "fr": "Rock_Lee"
+    },
+    "ns-sakura-haruno": {
+      "wikidata": "Q203240",
+      "en": "Sakura_Haruno",
+      "fr": "Sakura_Haruno"
+    },
+    "ns-sasuke-uchiha": {
+      "wikidata": "Q1740",
+      "en": "Sasuke_Uchiha",
+      "fr": "Sasuke_Uchiwa"
+    },
+    "ns-shikamaru-nara": {
+      "wikidata": "Q30334",
+      "en": "Shikamaru_Nara",
+      "fr": "Shikamaru_Nara"
+    },
+    "ns-tsunade": {
+      "wikidata": "Q10924557",
+      "en": "Tsunade_(Naruto)",
+      "fr": "Tsunade_(Naruto)"
+    },
+    "op-boa-hancock": {
+      "wikidata": "Q2359852",
+      "en": "Boa_Hancock"
+    },
+    "op-brook": {
+      "wikidata": "Q4376780",
+      "en": "Brook_(One_Piece)",
+      "fr": "Brook_(One_Piece)"
+    },
+    "op-franky": {
+      "wikidata": "Q1190670",
+      "en": "Franky_(One_Piece)",
+      "fr": "Franky"
+    },
+    "op-jinbe": {
+      "wikidata": "Q1041837",
+      "en": "Jimbei",
+      "fr": "Jinbe"
+    },
+    "op-monkey-d-luffy": {
+      "wikidata": "Q477948",
+      "en": "Monkey_D._Luffy",
+      "fr": "Monkey_D._Luffy"
+    },
+    "op-nami": {
+      "wikidata": "Q877964",
+      "en": "Nami_(One_Piece)",
+      "fr": "Nami"
+    },
+    "op-nico-robin": {
+      "wikidata": "Q1190653",
+      "en": "Nico_Robin",
+      "fr": "Nico_Robin"
+    },
+    "op-portgas-d-ace": {
+      "wikidata": "Q2084755",
+      "en": "Portgas_D._Ace"
+    },
+    "op-roronoa-zoro": {
+      "wikidata": "Q858432",
+      "en": "Roronoa_Zoro",
+      "fr": "Roronoa_Zoro"
+    },
+    "op-sabo": {
+      "wikidata": "Q9072468",
+      "en": "Sabo_(One_Piece)"
+    },
+    "op-sanji-vinsmoke": {
+      "wikidata": "Q1061765",
+      "en": "Sanji_(One_Piece)",
+      "fr": "Sanji_Vinsmoke"
+    },
+    "op-shanks": {
+      "wikidata": "Q2321523",
+      "en": "Shanks_(One_Piece)"
+    },
+    "op-tony-tony-chopper": {
+      "wikidata": "Q1152213",
+      "en": "Tony_Tony_Chopper",
+      "fr": "Tony-Tony_Chopper"
+    },
+    "op-trafalgar-law": {
+      "wikidata": "Q3997231",
+      "en": "Trafalgar_D._Water_Law"
+    },
+    "op-usopp": {
+      "wikidata": "Q1078696",
+      "en": "Usopp",
+      "fr": "Usopp"
+    },
+    "pn-emma": {
+      "wikidata": "Q114243628",
+      "en": "Emma_(The_Promised_Neverland)",
+      "fr": "Emma_(The_Promised_Neverland)"
+    },
+    "rz-emilia": {
+      "wikidata": "Q98312780",
+      "en": "Emilia_(Re:Zero)"
+    },
+    "rz-natsuki-subaru": {
+      "wikidata": "Q85988152",
+      "en": "Subaru_Natsuki",
+      "fr": "Subaru_Natsuki"
+    },
+    "rz-ram": {
+      "wikidata": "Q80116144",
+      "en": "Ram_(Re:Zero)"
+    },
+    "rz-rem": {
+      "wikidata": "Q28859527",
+      "en": "Rem_(Re:Zero)"
+    },
+    "tr-manjiro-sano-mikey": {
+      "wikidata": "Q125800348",
+      "en": "Manjiro_Sano"
+    },
+    "tr-takemichi-hanagaki": {
+      "wikidata": "Q122509199",
+      "en": "Takemichi_Hanagaki"
+    },
+    "tr-tetta-kisaki": {
+      "wikidata": "Q116448311",
+      "en": "Tetta_Kisaki"
+    }
+  }
+}

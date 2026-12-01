@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../models/character.dart';
 import '../models/anime_entry.dart';
 import '../models/creator_entry.dart';
+import '../models/weekly_trends.dart';
 import '../theme/app_colors.dart';
 import '../constants/app_assets.dart';
 
@@ -168,6 +169,51 @@ class FirestoreCharacterService {
   List<Character> _poolToCharacters(List<Map<String, dynamic>> docs) => docs
       .map((m) => _characterFromFirestore(m['id'] as String, m))
       .toList();
+
+  // ── Tendances de la semaine (trends/weekly) ─────────────────────────────────
+  static const _trendsKey = 'weekly_trends_v1';
+  static const _trendsTtl = Duration(hours: 24);
+
+  /// Document `trends/weekly`, mis à jour une fois par semaine : gardé 24 h
+  /// sur l'appareil, soit au plus une lecture Firestore par jour. Null si le
+  /// document n'existe pas encore ou est illisible.
+  Future<WeeklyTrends?> getWeeklyTrends() async {
+    final prefs = await SharedPreferences.getInstance();
+    WeeklyTrends? cached;
+    DateTime? cachedAt;
+    try {
+      final raw = prefs.getString(_trendsKey);
+      if (raw != null) {
+        final m = jsonDecode(raw) as Map<String, dynamic>;
+        cachedAt = DateTime.fromMillisecondsSinceEpoch(m['ts'] as int);
+        cached = WeeklyTrends.fromMap(m['data'] as Map<String, dynamic>?);
+      }
+    } catch (_) {
+      cached = null; // cache illisible : on l'ignore
+    }
+    if (cached != null &&
+        cachedAt != null &&
+        DateTime.now().difference(cachedAt) < _trendsTtl) {
+      return cached;
+    }
+
+    try {
+      final doc = await _db.collection('trends').doc('weekly').get();
+      final trends = WeeklyTrends.fromMap(doc.data());
+      if (trends == null) return cached;
+      await prefs.setString(
+        _trendsKey,
+        jsonEncode({
+          'ts': DateTime.now().millisecondsSinceEpoch,
+          'data': trends.toMap(),
+        }),
+      );
+      return trends;
+    } catch (e) {
+      debugPrint('⚠️ Firestore getWeeklyTrends error: $e');
+      return cached;
+    }
+  }
 
   Future<(List<Character>, DocumentSnapshot?)> getCharactersPaginated({
     int limit = 20,

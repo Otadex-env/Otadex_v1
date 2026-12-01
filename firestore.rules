@@ -42,6 +42,8 @@ service cloud.firestore {
     match /badges/{document=**}     { allow read: if true; allow write: if false; }
     match /studios/{studioId}       { allow read: if true; allow write: if false; }
     match /quizzes/{quizId}         { allow read: if true; allow write: if false; }
+    // Tendances de la semaine : écrites par scripts/update_trends.js (Admin SDK).
+    match /trends/{trendId}         { allow read: if true; allow write: if false; }
 
     match /likes/{likeId} {
       allow read: if true;

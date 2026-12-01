@@ -7,6 +7,7 @@ import '../constants/genre_catalog.dart';
 import '../models/character.dart';
 import '../models/anime_entry.dart';
 import '../models/creator_entry.dart';
+import '../models/weekly_trends.dart';
 import '../services/firestore_character_service.dart';
 import '../services/otadex_data_service.dart';
 
@@ -46,8 +47,67 @@ final searchPoolProvider = FutureProvider<List<Character>>((ref) async {
   return ref.watch(allCharactersProvider.future);
 });
 
-// ── Trending : top 5 par animé, interleaved pour diversité visuelle ────────
+// ── Tendances de la semaine (Wikipédia, scripts/update_trends.js) ──────────
+final weeklyTrendsProvider = FutureProvider<WeeklyTrends?>((ref) async {
+  ref.keepAlive();
+  return ref.watch(_firestoreServiceProvider).getWeeklyTrends();
+});
+
+/// Personnages réellement en vogue cette semaine, dans l'ordre mesuré ; null
+/// tant que le document n'existe pas ou en compte moins de 5 du catalogue.
+/// Ceux déjà chargés par l'Accueil ne coûtent aucune lecture ; les autres sont
+/// lus par ID (20 au plus).
+final measuredTrendingCharactersProvider =
+    FutureProvider<List<Character>?>((ref) async {
+  final trends = await ref.watch(weeklyTrendsProvider.future);
+  if (trends == null || trends.characters.length < 5) return null;
+  final all = await ref.watch(allCharactersProvider.future);
+  final byId = {for (final c in all) c.id: c};
+  final ids = trends.characters.map((t) => t.id).toList();
+  final missing = ids.where((id) => !byId.containsKey(id)).toList();
+  if (missing.isNotEmpty) {
+    final fetched =
+        await ref.watch(_firestoreServiceProvider).getCharactersByIds(missing);
+    for (final c in fetched) {
+      byId[c.id] = c;
+    }
+  }
+  final result = [
+    for (final id in ids)
+      if (byId[id] != null) byId[id]!,
+  ];
+  return result.length < 5 ? null : result;
+});
+
+/// Animés du catalogue classés par consultations de la semaine, avec leur
+/// mesure. Vide sans document de tendances (la section est alors masquée).
+final trendingAnimesOfWeekProvider =
+    FutureProvider<List<(AnimeEntry, TrendItem)>>((ref) async {
+  final trends = await ref.watch(weeklyTrendsProvider.future);
+  if (trends == null) return const [];
+  final animes = await ref.watch(allAnimesProvider.future);
+  final byId = {for (final a in animes) a.id: a};
+  return [
+    for (final t in trends.animes)
+      if (byId[t.id] != null) (byId[t.id]!, t),
+  ];
+});
+
+/// « Cette saison » : animés du catalogue dont la diffusion est en cours
+/// (champ `statutAnime` vérifié à la main). Vide tant qu'aucun n'est renseigné.
+final airingAnimesProvider = FutureProvider<List<AnimeEntry>>((ref) async {
+  final animes = await ref.watch(allAnimesProvider.future);
+  return animes.where(isAiring).toList();
+});
+
+bool isAiring(AnimeEntry a) =>
+    a.animeStatus?.trim().toLowerCase().startsWith('en cours') ?? false;
+
+// ── Tendances : mesurées si possible, sinon classement interne ─────────────
+// Repli : top 5 par animé (popularityRank), entrelacés pour la diversité.
 final trendingCharactersProvider = FutureProvider<List<Character>>((ref) async {
+  final measured = await ref.watch(measuredTrendingCharactersProvider.future);
+  if (measured != null) return measured;
   final all = await ref.watch(allCharactersProvider.future);
   if (all.isEmpty) return [];
 

@@ -1,0 +1,32 @@
+name: Tendances de la semaine
+
+on:
+  schedule:
+    # Chaque lundi à 6h00 UTC (7h00 à Douala) : la semaine écoulée est complète.
+    - cron: '0 6 * * 1'
+
+  # Permettre de déclencher manuellement depuis GitHub
+  workflow_dispatch:
+
+jobs:
+  trends:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout du repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Installer les dépendances
+        run: npm install
+
+      - name: Mesurer et écrire trends/weekly
+        env:
+          # Contenu JSON de la clé de compte de service Firebase (secret à
+          # créer dans Settings > Secrets and variables > Actions).
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node scripts/update_trends.js --apply

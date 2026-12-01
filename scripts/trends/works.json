@@ -1,0 +1,21 @@
+{
+  "_note": "Œuvres Wikidata de chaque animé du catalogue. La PREMIÈRE œuvre de la liste donne l'article principal mesuré pour l'animé (dans chaque langue, la première qui a un article). Les autres servent seulement à trouver les personnages. Vérifier les identifiants sur wikidata.org avant d'en ajouter. Puis : node scripts/trends_resolve.js",
+  "attack-on-titan": ["Q586025", "Q22126305", "Q106712785"],
+  "beastars": ["Q30924292", "Q62583787"],
+  "bleach": ["Q904", "Q12685666", "Q5362638", "Q435261"],
+  "classroom-of-elite": ["Q24874162", "Q61648728", "Q61648727", "Q137109062"],
+  "dragon-ball": ["Q2020", "Q15051307", "Q239506", "Q477916", "Q3551230"],
+  "fairy-tail": ["Q18796", "Q16510277", "Q104527543"],
+  "fullmetal-alchemist": ["Q189562", "Q437808", "Q711257", "Q107201417"],
+  "hunter-x-hunter": ["Q696071", "Q70209136", "Q21232458", "Q132542678"],
+  "jujutsu-kaisen": ["Q55522899", "Q98836216", "Q105037395"],
+  "kuroko-no-basket": ["Q482715", "Q120118751"],
+  "mushoku-tensei": ["Q19840456", "Q102126892", "Q102126884", "Q104246919", "Q104246921"],
+  "my-hero-academia": ["Q18047903", "Q63686324", "Q104918088", "Q104884320"],
+  "naruto-shippuden": ["Q26971382", "Q12500134", "Q642", "Q25929253", "Q1088263"],
+  "one-piece": ["Q28667972", "Q673", "Q710324", "Q16682047"],
+  "re-zero": ["Q20718351", "Q65086934", "Q102400517"],
+  "the-promised-neverland": ["Q28682687", "Q61786454"],
+  "tokyo-ghoul": ["Q11102941", "Q40239998", "Q107428568", "Q107428571", "Q24955678"],
+  "tokyo-revengers": ["Q63981675", "Q100255568"]
+}

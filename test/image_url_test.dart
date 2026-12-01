@@ -3,12 +3,21 @@ import 'package:otadex/core/constants/anime_cover_faces.dart';
 import 'package:otadex/core/utils/image_url.dart';
 
 void main() {
-  test('otadex-assets passe par jsDelivr, accents et espaces encodés', () {
+  test('otadex-assets reste sur GitHub Raw, accents et espaces encodés', () {
     expect(
       resolveImageUrl('https://raw.githubusercontent.com/Otadex-env/'
           'otadex-assets/main/Animé pictures/Bleach/Ichigo Kurosaki/a.jpeg'),
-      'https://cdn.jsdelivr.net/gh/Otadex-env/otadex-assets@main/'
+      'https://raw.githubusercontent.com/Otadex-env/otadex-assets/main/'
       'Anim%C3%A9%20pictures/Bleach/Ichigo%20Kurosaki/a.jpeg',
+    );
+  });
+
+  test('une ancienne adresse jsDelivr est ramenée sur GitHub Raw', () {
+    expect(
+      resolveImageUrl('https://cdn.jsdelivr.net/gh/Otadex-env/'
+          'otadex-assets@main/Anim%C3%A9%20pictures/x.jpeg'),
+      'https://raw.githubusercontent.com/Otadex-env/otadex-assets/main/'
+      'Anim%C3%A9%20pictures/x.jpeg',
     );
   });
 
