@@ -82,6 +82,24 @@ class _AnimeDetailScreenState extends ConsumerState<AnimeDetailScreen> {
                       .firstOrNull,
                 ),
                 _StatsBand(anime: anime, theme: theme),
+                if (anime.animeStatus != null || anime.mangaStatus != null)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        if (anime.animeStatus != null)
+                          _StatusChip(
+                              label: 'Animé', value: anime.animeStatus!,
+                              theme: theme),
+                        if (anime.mangaStatus != null)
+                          _StatusChip(
+                              label: 'Manga', value: anime.mangaStatus!,
+                              theme: theme),
+                      ],
+                    ),
+                  ),
                 _SynopsisSection(
                   synopsis: anime.synopsis,
                   showFull: _showFullSynopsis,
@@ -358,6 +376,38 @@ class _StatsBand extends StatelessWidget {
   }
 }
 
+/// « Animé : En cours » — vert si en cours, gris sinon.
+class _StatusChip extends StatelessWidget {
+  final String label;
+  final String value;
+  final RankTheme theme;
+  const _StatusChip(
+      {required this.label, required this.value, required this.theme});
+
+  @override
+  Widget build(BuildContext context) {
+    final ongoing = value.toLowerCase().startsWith('en cours');
+    final color = ongoing ? AppColors.success : theme.textSecondary;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: color.withValues(alpha: 0.4)),
+      ),
+      child: Text.rich(
+        TextSpan(children: [
+          TextSpan(text: '$label : '),
+          TextSpan(
+              text: value,
+              style: const TextStyle(fontWeight: FontWeight.w700)),
+        ]),
+        style: GoogleFonts.nunitoSans(fontSize: 12, color: color),
+      ),
+    );
+  }
+}
+
 class _StatCell extends StatelessWidget {
   final String label;
   final String value;
@@ -502,23 +552,26 @@ class _CharacterRow extends StatelessWidget {
                             ),
                           ),
                         ),
-                        if (character.role != null) ...[
+                        // Pastille = rôle court (Principal, Rival…). Le titre
+                        // complet (`rang`) passe en dessous au lieu d'être
+                        // tronqué dans la pastille.
+                        if (character.narrativeRoleLabel != null) ...[
                           const SizedBox(width: 6),
-                          Flexible(
-                            fit: FlexFit.loose,
-                            child: CharPill(
-                              character.role!,
-                              bg: theme.accentColor.withValues(alpha: 0.15),
-                              color: theme.accentColor,
-                              fontSize: 9,
-                            ),
+                          CharPill(
+                            character.narrativeRoleLabel!,
+                            bg: theme.accentColor.withValues(alpha: 0.15),
+                            color: theme.accentColor,
+                            fontSize: 9,
                           ),
                         ],
                       ],
                     ),
                     Text(
-                      character.animeName,
-                      maxLines: 1,
+                      // Sur la page d'un animé, son nom serait redondant.
+                      (character.role?.trim().isNotEmpty ?? false)
+                          ? character.role!
+                          : character.animeName,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: GoogleFonts.nunitoSans(
                         fontSize: 12,

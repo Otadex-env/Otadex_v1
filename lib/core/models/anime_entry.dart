@@ -20,6 +20,13 @@ class AnimeEntry {
   final List<String> tags;
   final String? airedSeason;
 
+  /// Statuts séparés (`statutAnime`, `statutManga` dans Firestore) :
+  /// « En cours », « Terminé », « En pause », « Annoncé ». Absents tant
+  /// qu'ils n'ont pas été vérifiés ; l'ancien [status], ambigu, n'est pas
+  /// affiché sur la page de l'animé.
+  final String? animeStatus;
+  final String? mangaStatus;
+
   const AnimeEntry({
     required this.id,
     required this.name,
@@ -39,6 +46,8 @@ class AnimeEntry {
     this.isFeatured = false,
     this.tags = const [],
     this.airedSeason,
+    this.animeStatus,
+    this.mangaStatus,
   });
 
   factory AnimeEntry.fromJson(Map<String, dynamic> json) {

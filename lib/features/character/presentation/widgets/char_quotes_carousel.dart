@@ -16,6 +16,11 @@ class CharQuotesCarousel extends StatefulWidget {
   State<CharQuotesCarousel> createState() => _CharQuotesCarouselState();
 }
 
+/// Répliques sourcées (nouveau format) ; à défaut, les anciennes citations.
+List<(String, String?)> _quotesOf(Character c) => c.sourcedQuotes.isNotEmpty
+    ? [for (final q in c.sourcedQuotes) (q.text, q.source)]
+    : [for (final q in c.quotes) (q, null)];
+
 class _CharQuotesCarouselState extends State<CharQuotesCarousel> {
   late final PageController _controller;
   int _page = 0;
@@ -23,7 +28,7 @@ class _CharQuotesCarouselState extends State<CharQuotesCarousel> {
   @override
   void initState() {
     super.initState();
-    final single = widget.character.quotes.length <= 1;
+    final single = _quotesOf(widget.character).length <= 1;
     _controller = PageController(viewportFraction: single ? 1.0 : 0.9);
   }
 
@@ -36,7 +41,7 @@ class _CharQuotesCarouselState extends State<CharQuotesCarousel> {
   @override
   Widget build(BuildContext context) {
     final c = widget.character;
-    final quotes = c.quotes;
+    final quotes = _quotesOf(c);
     if (quotes.isEmpty) return const SizedBox.shrink();
 
     // Hauteur fixe (exigée par PageView) qui grandit avec la police système.
@@ -52,7 +57,7 @@ class _CharQuotesCarouselState extends State<CharQuotesCarousel> {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: CharSectionHeader(
               icon: Icons.format_quote_rounded,
-              title: 'Citations',
+              title: 'Répliques',
               accent: c.accentColor,
               count: quotes.length,
             ),
@@ -70,7 +75,8 @@ class _CharQuotesCarouselState extends State<CharQuotesCarousel> {
                   left: quotes.length <= 1 ? 16 : (i == 0 ? 16 : 5),
                   right: quotes.length <= 1 ? 16 : 5,
                 ),
-                child: _QuoteCard(quote: quotes[i], character: c),
+                child: _QuoteCard(
+                    quote: quotes[i].$1, source: quotes[i].$2, character: c),
               ),
             ),
           ),
@@ -104,8 +110,10 @@ class _CharQuotesCarouselState extends State<CharQuotesCarousel> {
 
 class _QuoteCard extends StatelessWidget {
   final String quote;
+  final String? source;
   final Character character;
-  const _QuoteCard({required this.quote, required this.character});
+  const _QuoteCard(
+      {required this.quote, required this.source, required this.character});
 
   @override
   Widget build(BuildContext context) {
@@ -175,7 +183,9 @@ class _QuoteCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '— ${character.name}',
+                  source == null
+                      ? '— ${character.name}'
+                      : '— ${character.name} · $source',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.rajdhani(

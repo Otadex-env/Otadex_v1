@@ -26,9 +26,11 @@ class CharIdentityGrid extends StatelessWidget {
     final cells = <(IconData, String, String?)>[
       (Icons.timelapse_rounded, 'Âge', c.age),
       (Icons.wc_rounded, 'Genre', c.gender),
-      // Pas de repli sur le rôle : un rôle affiché sous « Statut » trompe.
-      // Sans statut vérifié, la case est masquée.
-      (Icons.military_tech_rounded, 'Statut', c.status),
+      // L'ancien champ `statut` mélangeait état, rôle et poste : il n'est plus
+      // affiché. Rôle et affiliation viennent du nouveau format ; l'état
+      // (vivant/décédé) est montré masqué dans « Révélations ».
+      (Icons.theater_comedy_rounded, 'Rôle', c.narrativeRoleLabel),
+      (Icons.groups_rounded, 'Affiliation', c.affiliation),
       (Icons.public_rounded, 'Nationalité', c.nationality),
       (Icons.water_drop_rounded, 'Groupe sanguin', c.bloodType),
       (Icons.cake_rounded, 'Naissance', c.birthday ?? c.dateOfBirth),

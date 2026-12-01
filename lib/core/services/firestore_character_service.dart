@@ -9,6 +9,62 @@ import '../models/creator_entry.dart';
 import '../theme/app_colors.dart';
 import '../constants/app_assets.dart';
 
+/// Titres des œuvres d'un créateur. Firestore contient deux formats selon
+/// l'import : `["Bleach", …]` ou `[{titre: "Bleach", …}, …]`.
+List<String> parseCreatorWorks(dynamic raw) {
+  if (raw is! List) return const [];
+  return raw
+      .map((o) => switch (o) {
+            String s => s,
+            Map m => (m['titre'] ?? m['title'] ?? '').toString(),
+            _ => '',
+          })
+      .map((t) => t.trim())
+      .where((t) => t.isNotEmpty)
+      .toList();
+}
+
+String? _nonEmpty(dynamic v) {
+  if (v is! String) return null;
+  final t = v.trim();
+  return t.isEmpty ? null : t;
+}
+
+/// Liste de textes, en ignorant ce qui n'est pas une chaîne non vide.
+List<String> parseStringList(dynamic raw) => raw is List
+    ? raw.map(_nonEmpty).whereType<String>().toList()
+    : const [];
+
+/// `pouvoirsDetail` : `[{nom, description, limite, source}]`. Un pouvoir sans
+/// nom est ignoré.
+List<PowerDetail> parsePowerDetails(dynamic raw) {
+  if (raw is! List) return const [];
+  return [
+    for (final p in raw)
+      if (p is Map && _nonEmpty(p['nom']) != null)
+        PowerDetail(
+          name: _nonEmpty(p['nom'])!,
+          description: _nonEmpty(p['description']),
+          limit: _nonEmpty(p['limite']),
+          source: _nonEmpty(p['source']),
+        ),
+  ];
+}
+
+/// `repliques` : `[{texte, source}]`. Sans source, pas de réplique (règle
+/// « vérifié ou absent »).
+List<SourcedQuote> parseSourcedQuotes(dynamic raw) {
+  if (raw is! List) return const [];
+  return [
+    for (final q in raw)
+      if (q is Map &&
+          _nonEmpty(q['texte']) != null &&
+          _nonEmpty(q['source']) != null)
+        SourcedQuote(
+            text: _nonEmpty(q['texte'])!, source: _nonEmpty(q['source'])!),
+  ];
+}
+
 class FirestoreCharacterService {
   final FirebaseFirestore _db = FirebaseFirestore.instance;
 
@@ -284,9 +340,15 @@ class FirestoreCharacterService {
   Future<List<CreatorEntry>> getAllCreators() async {
     try {
       final snap = await _db.collection('creators').get();
-      return snap.docs
-          .map((d) => _creatorFromFirestore(d.id, d.data()))
-          .toList();
+      // Un document mal formé est ignoré seul : avant, il faisait échouer
+      // toute la liste et la section « Créateur » disparaissait partout.
+      final out = <CreatorEntry>[];
+      for (final d in snap.docs) {
+        try {
+          out.add(_creatorFromFirestore(d.id, d.data()));
+        } catch (_) {}
+      }
+      return out;
     } catch (_) {
       return [];
     }
@@ -306,9 +368,9 @@ class FirestoreCharacterService {
   Character _characterFromFirestore(String id, Map<String, dynamic> d) {
     final rang = d['rang'] as String? ?? '';
     final animeId = d['animeId'] as String? ?? '';
-    final pouvoirs = (d['pouvoirs'] as List<dynamic>?)?.cast<String>() ?? [];
-    final citations = (d['citations'] as List<dynamic>?)?.cast<String>() ?? [];
-    final trivia = (d['trivia'] as List<dynamic>?)?.cast<String>() ?? [];
+    final pouvoirs = parseStringList(d['pouvoirs']);
+    final citations = parseStringList(d['citations']);
+    final trivia = parseStringList(d['trivia']);
     final popularityRank = (d['popularityRank'] as num?)?.toInt() ?? 99;
 
     final animePrefix = _assetPrefixForAnime(animeId);
@@ -382,6 +444,12 @@ class FirestoreCharacterService {
       voiceActors: voiceActors,
       mediaAppearances: [],
       quizQuestions: [],
+      narrativeRole: _nonEmpty(d['role']),
+      affiliation: _nonEmpty(d['affiliation']),
+      lifeState: _nonEmpty(d['etat']),
+      powerDetails: parsePowerDetails(d['pouvoirsDetail']),
+      sourcedQuotes: parseSourcedQuotes(d['repliques']),
+      revelations: parseStringList(d['revelations']),
     );
   }
 
@@ -417,15 +485,14 @@ class FirestoreCharacterService {
       accentColor: _accentColorForAnime(id),
       isFeatured: true,
       tags: genres,
+      animeStatus: _nonEmpty(d['statutAnime']),
+      mangaStatus: _nonEmpty(d['statutManga']),
     );
   }
 
   // ── Mapping Firestore → CreatorEntry ─────────────────────────────────────────
   CreatorEntry _creatorFromFirestore(String id, Map<String, dynamic> d) {
-    final oeuvres = (d['oeuvres'] as List<dynamic>? ?? []).map((o) {
-      final om = o as Map<String, dynamic>;
-      return om['titre'] as String? ?? '';
-    }).where((t) => t.isNotEmpty).toList();
+    final oeuvres = parseCreatorWorks(d['oeuvres']);
 
     final nom = d['nom'] as String? ?? '';
     final initials = nom.trim().split(' ').where((p) => p.isNotEmpty).take(2)
@@ -440,7 +507,10 @@ class FirestoreCharacterService {
       works: oeuvres,
       initials: initials,
       bio: d['bio'] as String?,
-      tags: (d['influences'] as List<dynamic>?)?.cast<String>() ?? [],
+      tags: (d['influences'] as List<dynamic>?)
+              ?.whereType<String>()
+              .toList() ??
+          [],
     );
   }
 

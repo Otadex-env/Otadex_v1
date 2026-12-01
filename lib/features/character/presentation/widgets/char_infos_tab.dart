@@ -19,6 +19,7 @@ import 'char_gallery_strip.dart';
 import 'char_identity_grid.dart';
 import 'char_powers_section.dart';
 import 'char_quotes_carousel.dart';
+import 'char_revelations_section.dart';
 import 'char_section_header.dart';
 import 'char_voice_actors_row.dart';
 
@@ -57,9 +58,14 @@ class _CharDetailInfosTabState extends ConsumerState<CharDetailInfosTab> {
         CharIdentityGrid(character: c),
         CharGalleryStrip(character: c, images: widget.images),
         _buildAboutSection(),
-        if (c.powers.isNotEmpty)
-          CharPowersSection(powers: c.powers, accent: _accent),
+        if (c.powers.isNotEmpty || c.powerDetails.isNotEmpty)
+          CharPowersSection(
+            powers: c.powers,
+            details: c.powerDetails,
+            accent: _accent,
+          ),
         CharQuotesCarousel(character: c),
+        CharRevelationsSection(character: c),
         _buildVoiceActorsSection(),
         _buildTriviaSection(),
         _buildCommentsSection(),
@@ -102,7 +108,6 @@ class _CharDetailInfosTabState extends ConsumerState<CharDetailInfosTab> {
             decoration: BoxDecoration(
               color: AppColors.backgroundElevated,
               borderRadius: BorderRadius.circular(16),
-              border: Border(left: BorderSide(color: _accent, width: 3)),
             ),
             child: !hasBio
                 ? Text(

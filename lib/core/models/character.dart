@@ -73,6 +73,48 @@ class QuizQuestion {
   });
 }
 
+// ── Nouveau format des fiches (ANIME_WORKFLOW.md, étape 6) ───────────────────
+
+/// Pouvoir détaillé : ce qu'il fait, sa limite, son épisode/chapitre d'origine.
+class PowerDetail {
+  final String name;
+  final String? description;
+  final String? limit;
+  final String? source;
+
+  const PowerDetail({
+    required this.name,
+    this.description,
+    this.limit,
+    this.source,
+  });
+}
+
+/// Réplique exacte, toujours accompagnée de sa source (épisode, chapitre).
+class SourcedQuote {
+  final String text;
+  final String source;
+  const SourcedQuote({required this.text, required this.source});
+}
+
+/// Rôle narratif (`role` Firestore) → libellé affiché.
+const Map<String, String> kNarrativeRoleLabels = {
+  'principal': 'Principal',
+  'allié': 'Allié',
+  'rival': 'Rival',
+  'mentor': 'Mentor',
+  'antagoniste': 'Antagoniste',
+  'ambivalent': 'Ambivalent',
+  'secondaire': 'Secondaire',
+};
+
+/// État (`etat` Firestore) → libellé affiché. Toujours montré masqué.
+const Map<String, String> kLifeStateLabels = {
+  'vivant': 'Vivant',
+  'décédé': 'Décédé',
+  'inconnu': 'Inconnu',
+};
+
 // ─────────────────────────────────────────────────────────────────────────────
 
 enum CharacterTier { ss, s, a, b }
@@ -122,6 +164,20 @@ class Character {
   final List<VoiceActorMock> voiceActors;
   final List<MediaAppearanceMock> mediaAppearances;
   final List<QuizQuestion> quizQuestions;
+  // ── Nouveau format (facultatif : absent des fiches pas encore réécrites) ──
+  /// `role` Firestore : principal, allié, rival… (≠ [role], qui porte `rang`).
+  final String? narrativeRole;
+  final String? affiliation;
+  /// `etat` : vivant, décédé, inconnu. Affiché masqué (révélation).
+  final String? lifeState;
+  final List<PowerDetail> powerDetails;
+  final List<SourcedQuote> sourcedQuotes;
+  final List<String> revelations;
+
+  /// Libellé court du rôle narratif, ou `null` s'il n'est pas renseigné.
+  String? get narrativeRoleLabel => narrativeRole == null
+      ? null
+      : kNarrativeRoleLabels[narrativeRole!.toLowerCase()];
 
   const Character({
     required this.id,
@@ -165,6 +221,12 @@ class Character {
     this.voiceActors = const [],
     this.mediaAppearances = const [],
     this.quizQuestions = const [],
+    this.narrativeRole,
+    this.affiliation,
+    this.lifeState,
+    this.powerDetails = const [],
+    this.sourcedQuotes = const [],
+    this.revelations = const [],
   });
 
   factory Character.fromJson(Map<String, dynamic> json) {

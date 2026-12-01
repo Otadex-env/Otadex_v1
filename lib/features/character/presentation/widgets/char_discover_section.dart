@@ -124,18 +124,6 @@ class _PortraitCard extends StatelessWidget {
               ),
             ),
             Positioned(
-              top: 10,
-              left: 10,
-              child: Container(
-                width: 4,
-                height: 16,
-                decoration: BoxDecoration(
-                  color: char.accentColor,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-            ),
-            Positioned(
               left: 10,
               right: 10,
               bottom: 10,

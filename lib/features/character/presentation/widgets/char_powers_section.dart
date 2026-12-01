@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../../core/models/character.dart';
 import '../../../../core/theme/app_colors.dart';
 import 'char_section_header.dart';
 
@@ -14,10 +15,15 @@ class CharPowersSection extends StatefulWidget {
   final List<String> powers;
   final Color accent;
 
+  /// Nouveau format (`pouvoirsDetail`) : s'il est rempli, il remplace la
+  /// simple liste de noms par des cartes « ce que ça fait / limite / source ».
+  final List<PowerDetail> details;
+
   const CharPowersSection({
     super.key,
     required this.powers,
     required this.accent,
+    this.details = const [],
   });
 
   @override
@@ -32,6 +38,34 @@ class _CharPowersSectionState extends State<CharPowersSection> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.details.isNotEmpty) {
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(16, 22, 16, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            CharSectionHeader(
+              icon: Icons.bolt_rounded,
+              title: 'Pouvoirs & Capacités',
+              accent: widget.accent,
+              count: widget.details.length,
+            ),
+            const SizedBox(height: 12),
+            for (var i = 0; i < widget.details.length; i++)
+              Padding(
+                padding: EdgeInsets.only(top: i == 0 ? 0 : 10),
+                child: _PowerDetailCard(
+                  power: widget.details[i],
+                  accent: widget.accent,
+                  index: i,
+                  initiallyExpanded: i == 0,
+                ),
+              ),
+          ],
+        ),
+      );
+    }
+
     final powers = widget.powers;
     if (powers.isEmpty) return const SizedBox.shrink();
 
@@ -78,6 +112,162 @@ class _CharPowersSectionState extends State<CharPowersSection> {
                 ),
               ),
             ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Carte d'un pouvoir détaillé : le nom toujours visible ; description,
+/// limite et source dépliables (le premier pouvoir est déplié d'office).
+class _PowerDetailCard extends StatefulWidget {
+  final PowerDetail power;
+  final Color accent;
+  final int index;
+  final bool initiallyExpanded;
+
+  const _PowerDetailCard({
+    required this.power,
+    required this.accent,
+    required this.index,
+    required this.initiallyExpanded,
+  });
+
+  @override
+  State<_PowerDetailCard> createState() => _PowerDetailCardState();
+}
+
+class _PowerDetailCardState extends State<_PowerDetailCard> {
+  late bool _open = widget.initiallyExpanded;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = widget.power;
+    final accent = widget.accent;
+    final hasMore = p.description != null || p.limit != null || p.source != null;
+    return GestureDetector(
+      onTap: hasMore ? () => setState(() => _open = !_open) : null,
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              accent.withValues(alpha: widget.index == 0 ? 0.30 : 0.16),
+              AppColors.backgroundElevated,
+            ],
+          ),
+          border: Border.all(color: accent.withValues(alpha: 0.35)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 38,
+                  height: 38,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: accent.withValues(alpha: 0.25),
+                  ),
+                  child: Icon(_iconFor(p.name, widget.index),
+                      color: Colors.white, size: 20),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    p.name,
+                    style: GoogleFonts.nunitoSans(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.textPrimary,
+                      height: 1.2,
+                    ),
+                  ),
+                ),
+                if (hasMore)
+                  Icon(
+                    _open
+                        ? Icons.expand_less_rounded
+                        : Icons.expand_more_rounded,
+                    color: AppColors.textSecondary,
+                  ),
+              ],
+            ),
+            if (_open && hasMore) ...[
+              if (p.description != null) ...[
+                const SizedBox(height: 10),
+                Text(
+                  p.description!,
+                  style: GoogleFonts.nunitoSans(
+                    fontSize: 14,
+                    color: AppColors.textSecondary,
+                    height: 1.45,
+                  ),
+                ),
+              ],
+              if (p.limit != null)
+                _DetailLine(
+                    icon: Icons.warning_amber_rounded,
+                    label: 'Limite',
+                    text: p.limit!,
+                    accent: accent),
+              if (p.source != null)
+                _DetailLine(
+                    icon: Icons.menu_book_rounded,
+                    label: 'Première apparition',
+                    text: p.source!,
+                    accent: accent),
+            ],
+          ],
+        ),
+      ),
+    ).animate().fadeIn(delay: (70 * widget.index).ms, duration: 300.ms);
+  }
+}
+
+class _DetailLine extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final String text;
+  final Color accent;
+  const _DetailLine({
+    required this.icon,
+    required this.label,
+    required this.text,
+    required this.accent,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 16, color: accent),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text.rich(
+              TextSpan(children: [
+                TextSpan(
+                  text: '$label : ',
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                TextSpan(text: text),
+              ]),
+              style: GoogleFonts.nunitoSans(
+                fontSize: 13,
+                color: AppColors.textSecondary,
+                height: 1.4,
+              ),
+            ),
+          ),
         ],
       ),
     );
