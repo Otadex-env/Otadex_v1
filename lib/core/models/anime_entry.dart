@@ -27,6 +27,10 @@ class AnimeEntry {
   final String? animeStatus;
   final String? mangaStatus;
 
+  /// Affiche de l'animé (`coverUrl` dans Firestore), si une a été ajoutée.
+  /// Sans elle, l'app compose une mosaïque des personnages principaux.
+  final String? coverUrl;
+
   const AnimeEntry({
     required this.id,
     required this.name,
@@ -48,6 +52,7 @@ class AnimeEntry {
     this.airedSeason,
     this.animeStatus,
     this.mangaStatus,
+    this.coverUrl,
   });
 
   factory AnimeEntry.fromJson(Map<String, dynamic> json) {

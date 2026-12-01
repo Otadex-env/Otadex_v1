@@ -487,6 +487,7 @@ class FirestoreCharacterService {
       tags: genres,
       animeStatus: _nonEmpty(d['statutAnime']),
       mangaStatus: _nonEmpty(d['statutManga']),
+      coverUrl: _nonEmpty(d['coverUrl']),
     );
   }
 

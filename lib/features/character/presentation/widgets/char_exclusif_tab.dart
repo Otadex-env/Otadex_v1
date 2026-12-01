@@ -7,6 +7,7 @@ import '../../../../core/models/character.dart';
 import '../../../../core/providers/anilist_providers.dart';
 import '../../../../core/subscription/rank_providers.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/utils/image_url.dart';
 import '../../../../core/utils/price_formatter.dart';
 import '../../../../core/widgets/subscription_modal.dart';
 
@@ -152,7 +153,8 @@ class _CharDetailExclusifTabState extends ConsumerState<CharDetailExclusifTab> {
                     width: 64,
                     height: 64,
                     child: c.imagePath != null
-                        ? Image.network(c.imagePath!, fit: BoxFit.cover,
+                        ? Image.network(resolveImageUrl(c.imagePath!),
+                            fit: BoxFit.cover,
                             errorBuilder: (_, __, ___) =>
                                 _CharInitial(name: c.name))
                         : _CharInitial(name: c.name),

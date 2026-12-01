@@ -7,6 +7,7 @@ import '../../../../core/models/character.dart';
 import '../../../../core/providers/anilist_providers.dart';
 import '../../../../core/providers/otadex_providers.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/anime_cover.dart';
 import '../../../../core/widgets/otadex_image.dart';
 import '../../../../core/widgets/skeleton_loader.dart';
 
@@ -338,19 +339,14 @@ class CharDetailMediasTab extends ConsumerWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
+                    SizedBox(
                       width: 56,
                       height: 72,
-                      decoration: BoxDecoration(
+                      child: AnimeCover(
+                        anime: anime,
+                        maxFaces: 1,
                         borderRadius: BorderRadius.circular(8),
-                        gradient: LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: [anime.cardColor, anime.accentColor],
-                        ),
-                      ),
-                      child: Center(
-                        child: Text(
+                        fallback: Text(
                           anime.name.isNotEmpty
                               ? anime.name[0].toUpperCase()
                               : '?',

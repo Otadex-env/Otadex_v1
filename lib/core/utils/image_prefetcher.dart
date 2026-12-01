@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/widgets.dart';
 import '../constants/app_assets.dart';
 import '../models/character.dart';
+import 'image_url.dart';
 
 class ImagePrefetcher {
   /// Précache les images d'un personnage au moment du tap, avant la navigation.
@@ -17,13 +18,9 @@ class ImagePrefetcher {
     }
   }
 
-  static String _normalizeUrl(String url) {
-    try {
-      return Uri.encodeFull(Uri.decodeFull(url));
-    } catch (_) {
-      return url;
-    }
-  }
+  // Même adresse que celle chargée par OtadexImage, sinon le préchargement
+  // remplirait le cache pour rien.
+  static String _normalizeUrl(String url) => resolveImageUrl(url);
 
   static List<String> _resolveImages(Character character) {
     final all = <String>[];

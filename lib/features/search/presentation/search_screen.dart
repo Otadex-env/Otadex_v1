@@ -19,6 +19,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/otadex_theme.dart';
 import '../../../core/theme/rank_theme.dart';
 import '../../../core/utils/format_likes.dart';
+import '../../../core/widgets/anime_cover.dart';
 import '../../../core/widgets/otadex_image.dart';
 
 class RechercheScreen extends ConsumerStatefulWidget {
@@ -1911,17 +1912,14 @@ class _RechercheScreenState extends ConsumerState<RechercheScreen>
         ),
         child: Row(
           children: [
-            Container(
+            SizedBox(
               width: 52,
               height: 52,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [a.cardColor, a.accentColor],
-                ),
+              child: AnimeCover(
+                anime: a,
+                maxFaces: 1,
                 borderRadius: BorderRadius.circular(8),
-              ),
-              child: Center(
-                child: Text(
+                fallback: Text(
                   a.name.substring(0, 1),
                   style: GoogleFonts.rajdhani(
                     color: Colors.white,

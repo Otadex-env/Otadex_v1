@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 import '../theme/app_colors.dart';
+import '../utils/image_url.dart';
 
 class OtadexImage extends StatelessWidget {
   final String imagePath;
@@ -30,13 +31,7 @@ class OtadexImage extends StatelessWidget {
   bool get _isNetwork =>
       imagePath.startsWith('http://') || imagePath.startsWith('https://');
 
-  static String _normalizeUrl(String url) {
-    try {
-      return Uri.encodeFull(Uri.decodeFull(url));
-    } catch (_) {
-      return url;
-    }
-  }
+  static String _normalizeUrl(String url) => resolveImageUrl(url);
 
   @override
   Widget build(BuildContext context) {
@@ -66,6 +61,7 @@ class OtadexImage extends StatelessWidget {
           fit: fit,
           alignment: alignment,
           placeholder: (_, __) => _shimmer(),
+          fadeInDuration: const Duration(milliseconds: 250),
           errorWidget: (_, __, ___) => _placeholder(),
         ),
       );
@@ -74,9 +70,12 @@ class OtadexImage extends StatelessWidget {
     return _placeholder();
   }
 
+  // Reflet plus marqué qu'avant : les testeurs prenaient l'ancien, presque
+  // invisible, pour une case vide.
   Widget _shimmer() => Shimmer.fromColors(
-        baseColor: AppColors.backgroundCard,
-        highlightColor: AppColors.backgroundElevated,
+        baseColor: AppColors.backgroundElevated,
+        highlightColor:
+            Color.lerp(AppColors.backgroundElevated, Colors.white, 0.10)!,
         child: Container(
           width: width,
           height: height,

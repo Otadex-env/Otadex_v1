@@ -8,6 +8,7 @@ import '../../../core/models/character.dart';
 import '../../../core/models/creator_entry.dart';
 import '../../../core/providers/otadex_providers.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/anime_cover.dart';
 import '../../../core/widgets/skeleton_loader.dart';
 import '../../../core/widgets/otadex_image.dart';
 import '../../../core/theme/otadex_theme.dart';
@@ -464,16 +465,8 @@ class _BibliographyGrid extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  // Gradient background
-                  Container(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [anime.cardColor, anime.accentColor],
-                      ),
-                    ),
-                  ),
+                  // Mosaïque des personnages principaux, sinon le dégradé.
+                  AnimeCover(anime: anime),
 
                   // Bottom overlay
                   Container(

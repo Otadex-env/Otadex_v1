@@ -11,6 +11,7 @@ import '../../../core/models/character.dart';
 import '../../../core/models/creator_entry.dart';
 import '../../../core/providers/anilist_providers.dart';
 import '../../../core/providers/otadex_providers.dart';
+import '../../../core/widgets/anime_cover.dart';
 import '../../../core/widgets/skeleton_loader.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/otadex_image.dart';
@@ -808,6 +809,13 @@ class _SimilarRow extends StatelessWidget {
               ),
               child: Stack(
                 children: [
+                  // Mosaïque des personnages principaux (plus de case vide).
+                  Positioned.fill(
+                    child: AnimeCover(
+                      anime: anime,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
                   // Scrim bottom
                   Positioned(
                     bottom: 0,
