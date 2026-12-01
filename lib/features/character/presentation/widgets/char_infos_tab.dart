@@ -1,4 +1,5 @@
-﻿import 'package:flutter/material.dart';
+﻿import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -6,6 +7,8 @@ import '../../../../core/constants/app_constants.dart';
 import '../../../../core/models/character.dart';
 import '../../../../core/providers/anilist_providers.dart';
 import '../../../../core/providers/auth_provider.dart';
+import '../../../../core/providers/fan_score_provider.dart';
+import '../../../../core/services/moderation_service.dart';
 import '../../../../core/subscription/rank_providers.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/auth_gate_modal.dart';
@@ -283,6 +286,12 @@ class _CharDetailInfosTabState extends ConsumerState<CharDetailInfosTab> {
             loading: () => shimmerBox(height: 60, radius: 10),
             error: (_, __) => const SizedBox.shrink(),
             data: (comments) {
+              final blocked = ref.watch(blockedUsersProvider);
+              comments = comments
+                  .where((m) =>
+                      !blocked.containsKey(m['user_id']) &&
+                      !_hiddenCommentIds.contains(m['id']))
+                  .toList();
               if (comments.isEmpty) {
                 return Container(
                   width: double.infinity,
@@ -372,16 +381,261 @@ class _CharDetailInfosTabState extends ConsumerState<CharDetailInfosTab> {
               ],
             ),
           ),
+          // Signaler / bloquer (commentaire d'un autre) ou supprimer (le sien).
+          SizedBox(
+            width: 32,
+            height: 32,
+            child: IconButton(
+              padding: EdgeInsets.zero,
+              iconSize: 18,
+              tooltip: 'Options du commentaire',
+              icon: const Icon(Icons.more_vert_rounded,
+                  color: AppColors.textSecondary),
+              onPressed: () => _showCommentActions(comment),
+            ),
+          ),
         ],
       ),
     );
   }
 
-  void _showCommentSheet() {
+  // ── Modération : signaler, bloquer, supprimer ─────────────────────
+
+  final Set<String> _hiddenCommentIds = {};
+
+  void _snack(String text) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(text)));
+  }
+
+  void _showCommentActions(Map<String, dynamic> comment) {
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid == null) {
+      showAuthGateModal(context,
+          message: 'Connecte-toi pour signaler ou bloquer.');
+      return;
+    }
+    final isOwn = comment['user_id'] == uid;
+    final pseudo = (comment['pseudo'] as String?) ?? 'Fan OTADEX';
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: AppColors.backgroundElevated,
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      builder: (sheetCtx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: 8),
+            if (isOwn)
+              _actionTile(
+                icon: Icons.delete_outline_rounded,
+                label: 'Supprimer mon commentaire',
+                danger: true,
+                onTap: () {
+                  Navigator.pop(sheetCtx);
+                  _confirmDelete(comment);
+                },
+              )
+            else ...[
+              _actionTile(
+                icon: Icons.flag_outlined,
+                label: 'Signaler ce commentaire',
+                onTap: () {
+                  Navigator.pop(sheetCtx);
+                  _showReportSheet(comment);
+                },
+              ),
+              _actionTile(
+                icon: Icons.block_rounded,
+                label: 'Bloquer $pseudo',
+                danger: true,
+                onTap: () {
+                  Navigator.pop(sheetCtx);
+                  _confirmBlock(comment);
+                },
+              ),
+            ],
+            const SizedBox(height: 8),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _actionTile({
+    required IconData icon,
+    required String label,
+    required VoidCallback onTap,
+    bool danger = false,
+  }) {
+    final color = danger ? AppColors.error : AppColors.textPrimary;
+    return ListTile(
+      leading: Icon(icon, color: color),
+      title: Text(label,
+          style: GoogleFonts.nunitoSans(
+              fontSize: 14, fontWeight: FontWeight.w600, color: color)),
+      onTap: onTap,
+    );
+  }
+
+  void _showReportSheet(Map<String, dynamic> comment) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: AppColors.backgroundElevated,
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      builder: (sheetCtx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 18, 20, 6),
+              child: Text('Pourquoi signales-tu ce commentaire ?',
+                  style: GoogleFonts.rajdhani(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.textPrimary)),
+            ),
+            for (final e in kReportReasons.entries)
+              ListTile(
+                title: Text(e.value,
+                    style: GoogleFonts.nunitoSans(
+                        fontSize: 14, color: AppColors.textPrimary)),
+                onTap: () async {
+                  Navigator.pop(sheetCtx);
+                  final ok = await ref
+                      .read(moderationServiceProvider)
+                      .reportComment(comment: comment, reason: e.key);
+                  if (ok) {
+                    setState(
+                        () => _hiddenCommentIds.add(comment['id'] as String));
+                    _snack('Merci, le commentaire est signalé. '
+                        'Il ne s\'affiche plus pour toi.');
+                  } else {
+                    _snack('Signalement impossible (déjà envoyé ou pas de '
+                        'connexion).');
+                  }
+                },
+              ),
+            const SizedBox(height: 8),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _confirmBlock(Map<String, dynamic> comment) async {
+    final userId = comment['user_id'] as String?;
+    if (userId == null) return;
+    final pseudo = (comment['pseudo'] as String?) ?? 'Fan OTADEX';
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (dCtx) => AlertDialog(
+        backgroundColor: AppColors.backgroundElevated,
+        title: Text('Bloquer $pseudo ?',
+            style: GoogleFonts.rajdhani(
+                fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
+        content: Text(
+            'Tu ne verras plus ses commentaires. Tu pourras le débloquer '
+            'depuis Profil > Utilisateurs bloqués.',
+            style: GoogleFonts.nunitoSans(color: AppColors.textSecondary)),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(dCtx, false),
+              child: const Text('Annuler')),
+          TextButton(
+              onPressed: () => Navigator.pop(dCtx, true),
+              child: const Text('Bloquer',
+                  style: TextStyle(color: AppColors.error))),
+        ],
+      ),
+    );
+    if (yes != true) return;
+    final ok =
+        await ref.read(moderationServiceProvider).blockUser(userId, pseudo);
+    _snack(ok ? '$pseudo est bloqué.' : 'Blocage impossible. Réessaie.');
+  }
+
+  Future<void> _confirmDelete(Map<String, dynamic> comment) async {
+    final id = comment['id'] as String?;
+    if (id == null) return;
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (dCtx) => AlertDialog(
+        backgroundColor: AppColors.backgroundElevated,
+        title: Text('Supprimer ton commentaire ?',
+            style: GoogleFonts.rajdhani(
+                fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(dCtx, false),
+              child: const Text('Annuler')),
+          TextButton(
+              onPressed: () => Navigator.pop(dCtx, true),
+              child: const Text('Supprimer',
+                  style: TextStyle(color: AppColors.error))),
+        ],
+      ),
+    );
+    if (yes != true) return;
+    final ok = await ref.read(moderationServiceProvider).deleteOwnComment(id);
+    _snack(ok ? 'Commentaire supprimé.' : 'Suppression impossible.');
+  }
+
+  /// Avant le premier commentaire : règles de la communauté à accepter
+  /// (exigence Google Play). Retourne vrai si elles sont acceptées.
+  Future<bool> _ensureCommunityRules() async {
+    if (ref.read(communityRulesAcceptedProvider)) return true;
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (dCtx) => AlertDialog(
+        backgroundColor: AppColors.backgroundElevated,
+        title: Text('Règles de la communauté',
+            style: GoogleFonts.rajdhani(
+                fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
+        content: SingleChildScrollView(
+          child: Text(
+            'Avant de publier, tu t\'engages à ne pas poster :\n\n'
+            '• de propos haineux, discriminatoires ou de harcèlement\n'
+            '• de contenu sexuel ou illégal\n'
+            '• de spam ou de publicité\n'
+            '• de spoilers sans prévenir\n\n'
+            'Chacun peut signaler un commentaire ou bloquer un utilisateur. '
+            'TilStack examine les signalements et peut supprimer un contenu '
+            'ou suspendre un compte.',
+            style: GoogleFonts.nunitoSans(
+                color: AppColors.textSecondary, height: 1.4),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(dCtx, false);
+              context.push('/terms');
+            },
+            child: const Text('Lire les conditions'),
+          ),
+          TextButton(
+              onPressed: () => Navigator.pop(dCtx, true),
+              child: const Text('J\'accepte')),
+        ],
+      ),
+    );
+    if (yes != true) return false;
+    final ok = await ref.read(moderationServiceProvider).acceptCommunityRules();
+    if (!ok) _snack('Impossible d\'enregistrer ton accord. Réessaie.');
+    return ok;
+  }
+
+  Future<void> _showCommentSheet() async {
     if (!ref.read(isLoggedInProvider)) {
       showAuthGateModal(context);
       return;
     }
+    if (!await _ensureCommunityRules() || !mounted) return;
     final controller = TextEditingController();
     showModalBottomSheet(
       context: context,

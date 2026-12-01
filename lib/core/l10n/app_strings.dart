@@ -96,7 +96,9 @@ class AppStrings {
     required this.myCollection,
     required this.manage,
     required this.level,
-    required this.ptsForKageSupreme,
+    required this.ptsForNextLevel,
+    required this.fanLevelNames,
+    required this.seeRanks,
     required this.noBadgesYet,
     required this.recentActivityHere,
     // ── Subscription card ──────────────────────────────────────────────────
@@ -284,7 +286,11 @@ class AppStrings {
   final String myCollection;
   final String manage;
   final String level;
-  final String ptsForKageSupreme;
+  final String ptsForNextLevel;
+  /// Noms des 5 niveaux de points (statut honorifique, sans lien avec les
+  /// rangs Jonin/Kage).
+  final List<String> fanLevelNames;
+  final String seeRanks;
   final String noBadgesYet;
   final String recentActivityHere;
   // ── Subscription card ──────────────────────────────────────────────────────
@@ -472,9 +478,9 @@ class AppStrings {
       joninFeature2Title: 'Sans publicités',
       joninFeature2Desc:
           "Profite de l'expérience OTADEX sans interruption publicitaire.",
-      joninFeature3Title: 'IA chatbot + quiz',
+      joninFeature3Title: 'Quiz + chatbot IA (bientôt)',
       joninFeature3Desc:
-          "Pose des questions sur tes personnages préférés et teste tes connaissances avec l'IA.",
+          "Teste tes connaissances avec les quiz. Le chatbot IA sera bientôt disponible.",
       joninFeature4Title: 'Badge Jonin 🦊',
       joninFeature4Desc:
           'Affiche ton rang Jonin sur ton profil et dans les commentaires.',
@@ -497,7 +503,9 @@ class AppStrings {
       myCollection: 'Ma Collection',
       manage: 'Gérer',
       level: 'Niveau',
-      ptsForKageSupreme: 'pts pour Kage Suprême',
+      ptsForNextLevel: 'pts pour le niveau suivant',
+      fanLevelNames: ['Spectateur', 'Fan débutant', 'Fan confirmé', 'Otaku', 'Légende OTADEX'],
+      seeRanks: 'Voir les rangs Jonin et Kage',
       noBadgesYet: "Aucun badge pour l'instant",
       recentActivityHere: 'Ton activité récente apparaîtra ici',
       settingsAndSubscription: 'Paramètres & Abonnement',
@@ -528,7 +536,7 @@ class AppStrings {
       aiDisabled: 'IA désactivée',
       unlimitedCollection: 'Collection illimitée',
       noAds: 'Sans publicités',
-      aiChatbot: 'IA chatbot + quiz',
+      aiChatbot: 'Quiz + chatbot IA (bientôt disponible)',
       joninBadge: 'Badge Jonin 🦊',
       joninIncluded: 'Tout Jonin inclus',
       aiImageGen: 'Génération images IA ⭐',
@@ -665,9 +673,9 @@ class AppStrings {
     joninFeature2Title: 'No ads',
     joninFeature2Desc:
         'Enjoy the OTADEX experience without any ad interruptions.',
-    joninFeature3Title: 'AI chatbot + quiz',
+    joninFeature3Title: 'Quiz + AI chatbot (coming soon)',
     joninFeature3Desc:
-        'Ask questions about your favourite characters and test your knowledge with AI.',
+        'Test your knowledge with quizzes. The AI chatbot is coming soon.',
     joninFeature4Title: 'Jonin Badge 🦊',
     joninFeature4Desc:
         'Display your Jonin rank on your profile and in comments.',
@@ -688,7 +696,9 @@ class AppStrings {
     myCollection: 'My Collection',
     manage: 'Manage',
     level: 'Level',
-    ptsForKageSupreme: 'pts to Kage Supreme',
+    ptsForNextLevel: 'pts to the next level',
+    fanLevelNames: ['Spectator', 'Rookie Fan', 'Seasoned Fan', 'Otaku', 'OTADEX Legend'],
+    seeRanks: 'See Jonin and Kage ranks',
     noBadgesYet: 'No badges yet',
     recentActivityHere: 'Your recent activity will appear here',
     settingsAndSubscription: 'Settings & Subscription',
@@ -719,7 +729,7 @@ class AppStrings {
     aiDisabled: 'AI disabled',
     unlimitedCollection: 'Unlimited collection',
     noAds: 'No ads',
-    aiChatbot: 'AI chatbot + quiz',
+    aiChatbot: 'Quiz + AI chatbot (coming soon)',
     joninBadge: 'Jonin Badge 🦊',
     joninIncluded: 'All Jonin features',
     aiImageGen: 'AI image generation ⭐',
@@ -852,8 +862,8 @@ class AppStrings {
     joninFeature1Desc: '百科事典のすべてのキャラクターを制限なく収集できます。',
     joninFeature2Title: '広告なし',
     joninFeature2Desc: '広告なしでOTADEX体験をお楽しみください。',
-    joninFeature3Title: 'AIチャット + クイズ',
-    joninFeature3Desc: 'お気に入りのキャラクターについて質問し、AIで知識をテストしよう。',
+    joninFeature3Title: 'クイズ + AIチャット（近日公開）',
+    joninFeature3Desc: 'クイズで知識をテストしよう。AIチャットは近日公開予定です。',
     joninFeature4Title: 'ジョニンバッジ 🦊',
     joninFeature4Desc: 'プロフィールとコメントにジョニンランクを表示しよう。',
     kageFeature1Title: 'ジョニンパスすべて含む',
@@ -871,7 +881,9 @@ class AppStrings {
     myCollection: 'マイコレクション',
     manage: '管理',
     level: 'レベル',
-    ptsForKageSupreme: 'pts でカゲ最高位へ',
+    ptsForNextLevel: 'pts（次のレベルまで）',
+    fanLevelNames: ['観客', '新米ファン', '熟練ファン', 'オタク', 'OTADEXレジェンド'],
+    seeRanks: 'JoninとKageのランクを見る',
     noBadgesYet: 'まだバッジはありません',
     recentActivityHere: '最近のアクティビティがここに表示されます',
     settingsAndSubscription: '設定 & サブスクリプション',
@@ -902,7 +914,7 @@ class AppStrings {
     aiDisabled: 'AI無効',
     unlimitedCollection: '無制限コレクション',
     noAds: '広告なし',
-    aiChatbot: 'AIチャット + クイズ',
+    aiChatbot: 'クイズ + AIチャット（近日公開）',
     joninBadge: 'ジョニンバッジ 🦊',
     joninIncluded: 'ジョニン全機能含む',
     aiImageGen: 'AI画像生成 ⭐',
@@ -1035,8 +1047,8 @@ class AppStrings {
     joninFeature1Desc: '无限制地收藏百科全书中的所有角色。',
     joninFeature2Title: '无广告',
     joninFeature2Desc: '无广告打扰地享受 OTADEX 体验。',
-    joninFeature3Title: 'AI 聊天 + 测验',
-    joninFeature3Desc: '向 AI 提问你最喜爱的角色，并测试你的知识。',
+    joninFeature3Title: '测验 + AI 聊天（即将推出）',
+    joninFeature3Desc: '通过测验检验你的知识。AI 聊天即将推出。',
     joninFeature4Title: '上忍徽章 🦊',
     joninFeature4Desc: '在个人资料和评论中展示你的上忍等级。',
     kageFeature1Title: '包含完整上忍通行证',
@@ -1054,7 +1066,9 @@ class AppStrings {
     myCollection: '我的收藏',
     manage: '管理',
     level: '等级',
-    ptsForKageSupreme: 'pts 至影最高位',
+    ptsForNextLevel: 'pts（距下一级）',
+    fanLevelNames: ['观众', '新手粉丝', '资深粉丝', '御宅族', 'OTADEX 传奇'],
+    seeRanks: '查看 Jonin 和 Kage 等级',
     noBadgesYet: '暂无徽章',
     recentActivityHere: '最近的动态将显示在这里',
     settingsAndSubscription: '设置 & 订阅',
@@ -1085,7 +1099,7 @@ class AppStrings {
     aiDisabled: 'AI 已禁用',
     unlimitedCollection: '无限收藏',
     noAds: '无广告',
-    aiChatbot: 'AI 聊天 + 测验',
+    aiChatbot: '测验 + AI 聊天（即将推出）',
     joninBadge: '上忍徽章 🦊',
     joninIncluded: '包含所有上忍功能',
     aiImageGen: 'AI 图像生成 ⭐',

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../core/constants/app_constants.dart';
 import '../../../core/subscription/rank_providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/otadex_image.dart';
@@ -144,6 +145,59 @@ class _CharacterChatScreenState extends ConsumerState<CharacterChatScreen>
   }
 
   // ── Gate ─────────────────────────────────────────────────────────────────
+
+  /// Écran « bientôt disponible » tant que [kChatbotAvailable] est faux.
+  Widget _buildComingSoon() {
+    return Scaffold(
+      backgroundColor: AppColors.backgroundDeep,
+      body: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(left: 8, top: 4),
+              child: IconButton(
+                onPressed: () => context.pop(),
+                icon: const Icon(Icons.arrow_back_ios_new_rounded,
+                    color: AppColors.textPrimary),
+              ),
+            ),
+            Expanded(
+              child: Center(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 32),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Text('🛠️', style: TextStyle(fontSize: 56)),
+                      const SizedBox(height: 20),
+                      Text(
+                        'Chatbot IA : bientôt disponible',
+                        style: GoogleFonts.dmSans(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.textPrimary),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        'Discuter avec ${widget.charName} n\'est pas encore '
+                        'possible. Cette fonction arrivera dans une prochaine '
+                        'mise à jour.',
+                        style: GoogleFonts.dmSans(
+                            fontSize: 14, color: AppColors.textSecondary),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
   Widget _buildGate() {
     return Scaffold(
@@ -564,6 +618,8 @@ class _CharacterChatScreenState extends ConsumerState<CharacterChatScreen>
 
   @override
   Widget build(BuildContext context) {
+    // Pas de vraie IA branchée : aucune conversation simulée.
+    if (!kChatbotAvailable) return _buildComingSoon();
     // Chatbot IA : Jonin et Kage (PRD §6.3)
     if (!ref.watch(effectiveRankProvider).canUseChatbot) {
       return _buildGate();

@@ -61,6 +61,13 @@ class AppConstants {
 /// masquées.
 const String kNewsletterFormUrl = 'https://otadexcat.tilstack.me/newsletter';
 
+// ── Chatbot IA ───────────────────────────────────────────────────────────────
+/// `false` tant qu'aucun vrai service d'IA ne répond : la carte du chatbot et
+/// les listes d'avantages affichent « bientôt disponible », et l'écran
+/// `/chat/:charId` n'ouvre plus la conversation simulée (réponses toutes
+/// faites). Passer à `true` seulement quand l'IA est réellement branchée.
+const bool kChatbotAvailable = false;
+
 // ── Firestore ────────────────────────────────────────────────────────────────
 /// Champ `users/{uid}` portant le rang réel de l'utilisateur.
 /// Écrit UNIQUEMENT côté serveur / activation licence — jamais par un widget.

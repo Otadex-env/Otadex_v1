@@ -122,14 +122,17 @@ class _CharDetailExclusifTabState extends ConsumerState<CharDetailExclusifTab> {
   /// Carte d'accès au chatbot IA — palier Jonin+ (PRD §6.3).
   Widget _buildChatbotCard() {
     return GestureDetector(
-      onTap: () => context.push(
-        '/chat/${c.id}',
-        extra: {
-          'charName': c.name,
-          'charImageUrl': c.imagePath ?? '',
-          'charBio': c.bio ?? '',
-        },
-      ),
+      // Tant que l'IA n'est pas branchée, la carte n'ouvre rien.
+      onTap: !kChatbotAvailable
+          ? null
+          : () => context.push(
+                '/chat/${c.id}',
+                extra: {
+                  'charName': c.name,
+                  'charImageUrl': c.imagePath ?? '',
+                  'charBio': c.bio ?? '',
+                },
+              ),
       child: Container(
         margin: const EdgeInsets.only(bottom: 12),
         decoration: BoxDecoration(
@@ -169,7 +172,9 @@ class _CharDetailExclusifTabState extends ConsumerState<CharDetailExclusifTab> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Assistant local · Sans Cloud Function',
+                        kChatbotAvailable
+                            ? 'Chatbot IA personnage'
+                            : 'Chatbot IA · bientôt disponible',
                         style: GoogleFonts.nunitoSans(
                             fontSize: 13, color: AppColors.textSecondary),
                       ),
@@ -182,14 +187,22 @@ class _CharDetailExclusifTabState extends ConsumerState<CharDetailExclusifTab> {
             Container(
               height: 48,
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [AppColors.statPurple, AppColors.statPurpleDark],
-                ),
+                gradient: kChatbotAvailable
+                    ? const LinearGradient(
+                        colors: [
+                          AppColors.statPurple,
+                          AppColors.statPurpleDark
+                        ],
+                      )
+                    : null,
+                color: kChatbotAvailable ? null : AppColors.backgroundElevated,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Center(
                 child: Text(
-                  'Démarrer la conversation 💬',
+                  kChatbotAvailable
+                      ? 'Démarrer la conversation 💬'
+                      : 'Bientôt disponible',
                   style: GoogleFonts.nunitoSans(
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
@@ -236,7 +249,7 @@ class _CharDetailExclusifTabState extends ConsumerState<CharDetailExclusifTab> {
             const SizedBox(height: 8),
             const _FeatureRow(
                 icon: Icons.smart_toy_rounded,
-                label: 'Chatbot IA personnage',
+                label: 'Chatbot IA personnage (bientôt disponible)',
                 tier: 'Jonin+'),
             const SizedBox(height: 8),
             const _FeatureRow(
@@ -258,9 +271,15 @@ class _CharDetailExclusifTabState extends ConsumerState<CharDetailExclusifTab> {
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12)),
                 ),
-                onPressed: () => context.push('/subscription'),
+                // Sans achat dans l'app : saisie d'une clé, pas d'incitation
+                // à « obtenir » une offre qu'on ne peut pas souscrire ici.
+                onPressed: () => context.push(kEnablePaidPlans
+                    ? '/subscription'
+                    : '/activate-license'),
                 child: Text(
-                  'Obtenir Kage Pass 👑',
+                  kEnablePaidPlans
+                      ? 'Obtenir Kage Pass 👑'
+                      : 'J\'ai une clé de licence',
                   style: GoogleFonts.nunitoSans(
                       color: Colors.white,
                       fontWeight: FontWeight.w600,

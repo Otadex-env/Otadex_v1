@@ -120,20 +120,8 @@ class UserProfile {
     return 1;
   }
 
-  String get fanLevelName {
-    switch (fanLevel) {
-      case 5:
-        return 'Kage Suprême';
-      case 4:
-        return 'Jonin Otaku';
-      case 3:
-        return 'Chunin Fan';
-      case 2:
-        return 'Otaku Débutant';
-      default:
-        return 'Spectateur';
-    }
-  }
+  // Les noms des niveaux sont traduits : `AppStrings.fanLevelNames[fanLevel - 1]`.
+  // Ils ne reprennent pas les rangs Jonin/Kage, qui désignent les plans.
 
   int get nextLevelScore {
     switch (fanLevel) {
@@ -148,6 +136,16 @@ class UserProfile {
       default:
         return 5000;
     }
+  }
+
+  /// Seuil d'entrée du niveau actuel.
+  int get currentLevelScore => const [0, 100, 500, 2000, 5000][fanLevel - 1];
+
+  /// Avancement dans le niveau actuel, de 0 à 1 (1 au niveau maximal).
+  double get levelProgress {
+    if (fanLevel >= 5) return 1;
+    final span = nextLevelScore - currentLevelScore;
+    return ((fanScore - currentLevelScore) / span).clamp(0.0, 1.0);
   }
 
   static UserProfile mock() => UserProfile(

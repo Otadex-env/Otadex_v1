@@ -4,7 +4,9 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/constants/app_constants.dart';
+import '../../../core/l10n/app_strings.dart';
 import '../../../core/l10n/locale_provider.dart';
+import '../../../core/theme/otadex_theme.dart';
 import '../../../core/providers/anilist_providers.dart';
 import '../../../core/providers/fan_score_provider.dart';
 import '../../../core/subscription/rank_providers.dart';
@@ -303,13 +305,16 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           ),
           ProfileTabContent(
             selectedTab: _selectedTab,
-            progressPct: profile.progressPct,
-            currentPts: profile.currentPts,
-            maxPts: profile.maxPts,
+            // Calculés depuis le vrai score (les champs progressPct /
+            // currentPts du profil sont des valeurs de démonstration).
+            progressPct: profile.levelProgress,
+            currentPts: profile.fanScore,
+            maxPts: profile.nextLevelScore,
             collectCount: collectCount,
             collectionItems: collectionItems,
             fanLevel: profile.fanLevel,
-            fanLevelName: profile.fanLevelName,
+            fanLevelName:
+                AppStrings.of(context).fanLevelNames[profile.fanLevel - 1],
           ),
           if (_showKageBanner && kEnablePaidPlans) ...[
             const SizedBox(height: 20),
@@ -319,10 +324,39 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           const SizedBox(height: 24),
           const SubscriptionCard(),
           const SizedBox(height: 20),
-          PlanSection(
-            billingCycle: _billingCycle,
-            onBillingChanged: (v) => setState(() => _billingCycle = v),
-          ),
+          // Sans achat dans l'app, les cartes de plans restent repliées :
+          // les testeurs trouvaient qu'elles prenaient trop de place pour une
+          // offre qu'on ne peut pas souscrire ici.
+          if (kEnablePaidPlans)
+            PlanSection(
+              billingCycle: _billingCycle,
+              onBillingChanged: (v) => setState(() => _billingCycle = v),
+            )
+          else
+            Theme(
+              data: Theme.of(context)
+                  .copyWith(dividerColor: Colors.transparent),
+              child: ExpansionTile(
+                tilePadding: const EdgeInsets.symmetric(horizontal: 16),
+                iconColor: OtadexTheme.of(context).textSecondary,
+                collapsedIconColor: OtadexTheme.of(context).textSecondary,
+                title: Text(
+                  AppStrings.of(context).seeRanks,
+                  style: GoogleFonts.rajdhani(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: OtadexTheme.of(context).textPrimary,
+                  ),
+                ),
+                children: [
+                  PlanSection(
+                    billingCycle: _billingCycle,
+                    onBillingChanged: (v) =>
+                        setState(() => _billingCycle = v),
+                  ),
+                ],
+              ),
+            ),
           const SizedBox(height: 28),
           SettingsSection(
             notificationsEnabled: _notificationsEnabled,

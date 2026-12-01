@@ -26,7 +26,9 @@ class CharIdentityGrid extends StatelessWidget {
     final cells = <(IconData, String, String?)>[
       (Icons.timelapse_rounded, 'Âge', c.age),
       (Icons.wc_rounded, 'Genre', c.gender),
-      (Icons.military_tech_rounded, 'Statut', c.status ?? c.role),
+      // Pas de repli sur le rôle : un rôle affiché sous « Statut » trompe.
+      // Sans statut vérifié, la case est masquée.
+      (Icons.military_tech_rounded, 'Statut', c.status),
       (Icons.public_rounded, 'Nationalité', c.nationality),
       (Icons.water_drop_rounded, 'Groupe sanguin', c.bloodType),
       (Icons.cake_rounded, 'Naissance', c.birthday ?? c.dateOfBirth),

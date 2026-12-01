@@ -6,6 +6,8 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/ads/ads_service.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/l10n/app_strings.dart';
+import '../../../../core/providers/fan_score_provider.dart';
+import '../../../../core/services/moderation_service.dart';
 import '../../../../core/services/url_launcher_service.dart';
 import '../../../../core/theme/otadex_theme.dart';
 import '../../../newsletter/presentation/newsletter_invite.dart';
@@ -283,6 +285,23 @@ class SettingsSection extends StatelessWidget {
               onTap: () => _openHiddenCategories(context, s),
             ),
             const _SettingsDivider(),
+            Consumer(
+              builder: (context, ref, _) {
+                final count = ref.watch(blockedUsersProvider).length;
+                return _SettingsRow(
+                  icon: '🚫',
+                  label: 'Utilisateurs bloqués',
+                  value: '$count',
+                  hasArrow: true,
+                  onTap: () => showModalBottomSheet(
+                    context: context,
+                    backgroundColor: Colors.transparent,
+                    builder: (_) => const _BlockedUsersSheet(),
+                  ),
+                );
+              },
+            ),
+            const _SettingsDivider(),
             _SettingsRow(
               icon: '📊',
               label: s.myHistory,
@@ -516,6 +535,62 @@ class _LanguageSheetState extends State<_LanguageSheet> {
               ),
             ],
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Liste des utilisateurs bloqués, avec « Débloquer » pour chacun.
+class _BlockedUsersSheet extends ConsumerWidget {
+  const _BlockedUsersSheet();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = OtadexTheme.of(context);
+    final blocked = ref.watch(blockedUsersProvider);
+    return Container(
+      decoration: BoxDecoration(
+        color: theme.backgroundCard,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        border: Border(top: BorderSide(color: theme.borderSubtle)),
+      ),
+      padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Utilisateurs bloqués',
+            style: GoogleFonts.rajdhani(
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
+              color: theme.textPrimary,
+            ),
+          ),
+          const SizedBox(height: 12),
+          if (blocked.isEmpty)
+            Text(
+              'Tu n\'as bloqué personne. Pour bloquer quelqu\'un, touche ⋮ '
+              'sur l\'un de ses commentaires.',
+              style: GoogleFonts.nunitoSans(
+                  fontSize: 14, color: theme.textSecondary, height: 1.4),
+            )
+          else
+            for (final e in blocked.entries)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(
+                  e.value.isEmpty ? 'Fan OTADEX' : e.value,
+                  style: GoogleFonts.nunitoSans(
+                      fontSize: 14, color: theme.textPrimary),
+                ),
+                trailing: TextButton(
+                  onPressed: () =>
+                      ref.read(moderationServiceProvider).unblockUser(e.key),
+                  child: const Text('Débloquer'),
+                ),
+              ),
         ],
       ),
     );

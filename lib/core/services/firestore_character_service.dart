@@ -481,7 +481,9 @@ class FirestoreCharacterService {
         .orderBy('created_at', descending: true)
         .limit(10)
         .snapshots()
-        .map((snap) => snap.docs.map((d) => d.data()).toList());
+        // `id` : nécessaire pour signaler ou supprimer un commentaire.
+        .map((snap) =>
+            snap.docs.map((d) => {...d.data(), 'id': d.id}).toList());
   }
 
   Future<bool> voteForCharacter(String charId) async {

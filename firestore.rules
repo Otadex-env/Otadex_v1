@@ -75,6 +75,17 @@ service cloud.firestore {
       allow delete: if isSignedIn() && resource.data.user_id == request.auth.uid;
     }
 
+    // Signalements de commentaires : écrits par l'app, lus uniquement depuis
+    // la console Firebase. Un seul par personne et par commentaire.
+    match /reports/{reportId} {
+      allow create: if isSignedIn()
+        && request.resource.data.reporter_id == request.auth.uid
+        && reportId == request.auth.uid + '_' + request.resource.data.comment_id
+        && request.resource.data.reason in
+             ['haine', 'sexuel', 'spam', 'spoiler', 'autre'];
+      allow read, update, delete: if false;
+    }
+
     match /subscriptions/{subscriptionId} {
       allow read: if isSignedIn() && resource.data.user_id == request.auth.uid;
       allow create, update, delete: if false;

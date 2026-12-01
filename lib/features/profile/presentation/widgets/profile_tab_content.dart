@@ -148,7 +148,7 @@ class _ProgressCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            '$currentPts / $maxPts ${s.ptsForKageSupreme}',
+            '$currentPts / $maxPts ${s.ptsForNextLevel}',
             style:
                 GoogleFonts.nunitoSans(fontSize: 11, color: theme.textSecondary),
           ),

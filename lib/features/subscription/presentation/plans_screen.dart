@@ -121,7 +121,7 @@ class _PlansScreenState extends ConsumerState<PlansScreen> {
                 features: const [
                   (true, 'Collection illimitée'),
                   (true, 'Sans publicités'),
-                  (true, 'IA chatbot'),
+                  (true, 'Chatbot IA (bientôt disponible)'),
                   (true, 'Badge Jonin 🥷'),
                 ],
                 buttonLabel: _isAnnual
