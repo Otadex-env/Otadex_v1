@@ -1,0 +1,50 @@
+{
+  "id": "mha-fumikage-tokoyami",
+  "_sources": [
+    "Anime : saison 2 épisodes 4, 8 et 11, saison 3 épisodes 5 et 6, saison 5 épisode 15 (résumés des épisodes, Wikipédia anglais).",
+    "Alter, technique, date de naissance, taille : My Hero Academia Wiki (Fandom), vérification des faits seulement."
+  ],
+  "rang": "Élève de la classe 1-A du lycée U.A. — Alter Dark Shadow — Héros « Tsukuyomi »",
+  "role": "allié",
+  "affiliation": "Lycée U.A., classe 1-A",
+  "dateNaissance": "30 octobre",
+  "taille": "158 cm",
+  "description": "Fumikage Tokoyami, le héros Tsukuyomi, est un élève de la classe 1-A à la tête d'oiseau, accompagné en permanence de son ombre vivante. Il fait équipe avec Deku au Festival sportif, puis bat Momo Yaoyorozu en un instant avant d'être éliminé par Bakugo, qui a compris que son ombre craint la lumière. Lors de l'attaque du camp d'entraînement, son Alter échappe à son contrôle dans l'obscurité de la forêt. Il apprend ensuite à le maîtriser, notamment pendant son stage auprès de Hawks.",
+  "pouvoirs": [
+    "Dark Shadow",
+    "Piercing Twilight Claws"
+  ],
+  "pouvoirsDetail": [
+    {
+      "nom": "Dark Shadow",
+      "description": "Une créature d'ombre consciente, qui sort de son corps et y rentre à volonté. Elle attaque, protège et se bat à ses côtés avec sa propre personnalité. Dans l'obscurité totale, elle devient gigantesque et assez forte pour abattre des arbres.",
+      "limite": "La lumière vive l'affaiblit et épuise son énergie. Dans le noir, au contraire, elle devient difficile à contrôler et peut se déchaîner. Les émotions négatives de Tokoyami la rendent aussi plus incontrôlable.",
+      "source": "Saison 2, épisode 8 (épisode 21 au total)"
+    },
+    {
+      "nom": "Piercing Twilight Claws",
+      "description": "Dark Shadow projette une griffe qui frappe à très grande vitesse."
+    }
+  ],
+  "trivia": [
+    "Pour mieux maîtriser son ombre, il s'entraîne dans une grotte plongée dans le noir, là où elle est la plus puissante."
+  ],
+  "relations": [
+    {
+      "nomPersonnage": "Izuku Midoriya",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Keigo Takami",
+      "type": "mentor"
+    },
+    {
+      "nomPersonnage": "Katsuki Bakugo",
+      "type": "rival"
+    },
+    {
+      "nomPersonnage": "Momo Yaoyorozu",
+      "type": "rival"
+    }
+  ]
+}

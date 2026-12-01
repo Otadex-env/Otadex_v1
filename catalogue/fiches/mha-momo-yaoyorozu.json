@@ -1,0 +1,46 @@
+{
+  "id": "mha-momo-yaoyorozu",
+  "_sources": [
+    "Anime : saison 2 épisodes 8, 21 et 22, saison 3 épisode 6 (résumés des épisodes, Wikipédia anglais).",
+    "Alter, équipement, date de naissance, taille : My Hero Academia Wiki (Fandom), vérification des faits seulement.",
+    "Vice-déléguée et entrée sur recommandation : My Hero Academia Wiki."
+  ],
+  "rang": "Vice-déléguée de la classe 1-A du lycée U.A. — Alter Creation — Héroïne « Creati »",
+  "role": "allié",
+  "affiliation": "Lycée U.A., classe 1-A",
+  "dateNaissance": "23 septembre",
+  "taille": "173 cm",
+  "description": "Momo Yaoyorozu est la vice-déléguée de la classe 1-A, l'une des deux élèves admis à l'U.A. sur recommandation. Sa défaite éclair contre Tokoyami au Festival sportif ébranle pourtant sa confiance. Aux examens de fin de semestre, face à Aizawa, c'est Shoto Todoroki qui l'aide à la retrouver en lui disant qu'il avait voté pour elle comme déléguée de classe : ensemble, ils mettent au point le plan qui leur permet de réussir. Avant les examens, elle accueille ses camarades chez elle pour une séance de révision.",
+  "pouvoirs": [
+    "Creation"
+  ],
+  "pouvoirsDetail": [
+    {
+      "nom": "Creation",
+      "description": "Elle crée n'importe quel objet non vivant à partir de sa peau, en transformant la structure de ses cellules graisseuses : masque à gaz ou balise de localisation. Elle consigne dans un carnet tout ce qu'elle sait fabriquer.",
+      "limite": "Elle doit connaître la structure moléculaire de ce qu'elle crée. Plus l'objet est grand ou complexe, plus il lui faut de temps et de peau découverte. Elle doit beaucoup manger : si elle crée trop sans refaire ses réserves, elle s'affaiblit.",
+      "source": "Saison 2, épisode 22 (épisode 35 au total)"
+    }
+  ],
+  "trivia": [
+    "Gravement blessée lors de l'attaque du camp d'entraînement, elle parvient quand même à créer une balise de localisation, qu'un élève fixe sur un Nomu pour suivre les vilains."
+  ],
+  "relations": [
+    {
+      "nomPersonnage": "Shoto Todoroki",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Fumikage Tokoyami",
+      "type": "rival"
+    },
+    {
+      "nomPersonnage": "Tsuyu Asui",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Shota Aizawa",
+      "type": "professeur"
+    }
+  ]
+}

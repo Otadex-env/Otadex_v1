@@ -1,0 +1,46 @@
+{
+  "id": "mha-denki-kaminari",
+  "_sources": [
+    "Anime : saison 2 épisodes 8 et 23, saison 3 épisodes 17 et 18, saison 5 épisode 4 (résumés des épisodes, Wikipédia anglais).",
+    "Alter, technique, date de naissance, taille : My Hero Academia Wiki (Fandom), vérification des faits seulement."
+  ],
+  "rang": "Élève de la classe 1-A du lycée U.A. — Alter Electrification — Héros « Chargebolt »",
+  "role": "allié",
+  "affiliation": "Lycée U.A., classe 1-A",
+  "dateNaissance": "29 juin",
+  "taille": "168 cm",
+  "description": "Denki Kaminari, le héros Chargebolt, est un élève de la classe 1-A, proche de Bakugo et de Kirishima. Son Alter électrique est puissant mais difficile à diriger, et il le pousse parfois trop loin. Il gagne pourtant en assurance : à l'examen de licence provisoire, il profite d'une diversion pour électrocuter l'adversaire qui avait neutralisé Bakugo et Kirishima, et permet aux trois de réussir. Lors de l'entraînement commun avec la classe 1-B, il accepte même de se faire capturer pour servir de diversion.",
+  "pouvoirs": [
+    "Electrification",
+    "Target Electo"
+  ],
+  "pouvoirsDetail": [
+    {
+      "nom": "Electrification",
+      "description": "Il emmagasine de l'électricité et la libère, en couvrant son corps de courant ou en la projetant à distance. Il peut aussi absorber et neutraliser l'électricité et les Alters de foudre.",
+      "limite": "À distance, la décharge part dans toutes les directions et peut toucher ses alliés. S'il dépasse sa limite de puissance, son cerveau « court-circuite » : il reste hébété et sans défense pendant environ une heure.",
+      "source": "Saison 3, épisode 18 (épisode 56 au total)"
+    },
+    {
+      "nom": "Target Electo",
+      "description": "Grâce à un équipement de visée, il place des cibles sur ses adversaires et y envoie sa décharge en ligne droite, sans risquer de toucher ses alliés."
+    }
+  ],
+  "trivia": [
+    "Pour supporter davantage d'électricité, il s'entraîne en faisant passer son courant à travers une batterie de grande capacité."
+  ],
+  "relations": [
+    {
+      "nomPersonnage": "Katsuki Bakugo",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Eijiro Kirishima",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Minoru Mineta",
+      "type": "ami"
+    }
+  ]
+}

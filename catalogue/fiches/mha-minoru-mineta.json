@@ -1,0 +1,52 @@
+{
+  "id": "mha-minoru-mineta",
+  "_sources": [
+    "Anime : saison 1 épisodes 10 et 11, saison 2 épisode 23 (résumés des épisodes, Wikipédia anglais).",
+    "Alter, techniques, date de naissance, taille : My Hero Academia Wiki (Fandom), vérification des faits seulement."
+  ],
+  "rang": "Élève de la classe 1-A du lycée U.A. — Alter Pop Off — Héros « Grape Juice »",
+  "role": "secondaire",
+  "affiliation": "Lycée U.A., classe 1-A",
+  "dateNaissance": "8 octobre",
+  "taille": "108 cm",
+  "description": "Minoru Mineta, le héros Grape Juice, est un élève de la classe 1-A qui mesure à peine plus d'un mètre. Peureux et souvent déplacé avec les filles de la classe, il se montre pourtant ingénieux quand il n'a plus le choix. Lors de l'attaque de l'U.S.J., encerclé avec Deku et Tsuyu, il participe au plan qui leur permet de s'échapper. Aux examens de fin de semestre, seul face à l'héroïne Midnight, il feint la peur pour l'éloigner, se protège de son Alter endormant et réussit l'épreuve, ce qui impressionne son adversaire.",
+  "pouvoirs": [
+    "Pop Off",
+    "Grape Rush",
+    "Grape Buckler"
+  ],
+  "pouvoirsDetail": [
+    {
+      "nom": "Pop Off",
+      "description": "Il arrache de sa tête des boules très collantes, qui repoussent aussitôt. Elles adhèrent à toutes les surfaces, sauf à lui-même : il rebondit dessus, ce qui l'aide à se déplacer.",
+      "limite": "S'il en arrache trop, son cuir chevelu se met à saigner. La durée de leur adhérence dépend de son état de santé.",
+      "source": "Saison 1, épisode 10"
+    },
+    {
+      "nom": "Grape Rush",
+      "description": "Il fonce sur l'adversaire en lui lançant une rafale de boules collantes, ce qui le cloue sur place.",
+      "source": "Saison 2, épisode 23 (épisode 36 au total), contre Midnight"
+    },
+    {
+      "nom": "Grape Buckler",
+      "description": "Il couvre un bouclier de ses boules : il pare les projectiles et colle tout ce qui le frappe."
+    }
+  ],
+  "trivia": [
+    "Face à Midnight, il s'entoure le visage du ruban adhésif de son camarade Sero pour ne pas respirer le parfum endormant de son Alter."
+  ],
+  "relations": [
+    {
+      "nomPersonnage": "Izuku Midoriya",
+      "type": "camarade"
+    },
+    {
+      "nomPersonnage": "Tsuyu Asui",
+      "type": "camarade"
+    },
+    {
+      "nomPersonnage": "Denki Kaminari",
+      "type": "ami"
+    }
+  ]
+}
