@@ -1,4 +1,5 @@
 import { T } from "@/components/T";
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Nunito_Sans, Rajdhani } from "next/font/google";
 import Link from "next/link";
@@ -62,6 +63,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </p>
         </footer>
         <Prefs />
+        {/* Mesure d'audience Vercel : sans cookie, aucune donnée personnelle conservée. */}
+        <Analytics />
       </body>
     </html>
   );
