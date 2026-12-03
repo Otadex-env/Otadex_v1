@@ -69,7 +69,7 @@ class _CharDetailInfosTabState extends ConsumerState<CharDetailInfosTab> {
         _buildVoiceActorsSection(),
         _buildTriviaSection(),
         _buildCommentsSection(),
-        CharDiscoverSection(currentCharId: c.id),
+        CharDiscoverSection(currentCharId: c.id, animeId: c.animeId),
       ],
     );
   }

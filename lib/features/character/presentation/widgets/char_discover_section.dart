@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/constants/app_assets.dart';
 import '../../../../core/models/character.dart';
 import '../../../../core/utils/image_prefetcher.dart';
+import '../../../../core/providers/anilist_providers.dart';
 import '../../../../core/providers/otadex_providers.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/otadex_image.dart';
@@ -12,18 +13,35 @@ import 'char_section_header.dart';
 
 class CharDiscoverSection extends ConsumerWidget {
   final String currentCharId;
+  final String? animeId;
 
-  const CharDiscoverSection({super.key, required this.currentCharId});
+  const CharDiscoverSection({
+    super.key,
+    required this.currentCharId,
+    this.animeId,
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final allAsync = ref.watch(allCharactersProvider);
+    // Personnages du même animé d'abord (même requête et même cache que
+    // l'onglet Médias), complétés par ceux de l'Accueil.
+    final sameAnime = (animeId == null || animeId!.isEmpty)
+        ? const <Character>[]
+        : ref
+                .watch(sameAnimeCharactersProvider(
+                    (animeId: animeId!, excludeId: currentCharId)))
+                .valueOrNull ??
+            const <Character>[];
     return allAsync.when(
       loading: () => const SizedBox.shrink(),
       error: (_, __) => const SizedBox.shrink(),
       data: (all) {
-        final others =
-            all.where((ch) => ch.id != currentCharId).take(6).toList();
+        final seen = <String>{currentCharId};
+        final others = [
+          ...sameAnime,
+          ...all.where((ch) => ch.animeId != animeId),
+        ].where((ch) => seen.add(ch.id)).take(6).toList();
         if (others.isEmpty) return const SizedBox.shrink();
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,

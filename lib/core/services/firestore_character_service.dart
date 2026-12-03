@@ -97,7 +97,9 @@ class FirestoreCharacterService {
     }
   }
 
-  static const _poolKey = 'search_pool_v1';
+  // v2 : la v1 ne gardait que 300 personnages (voir getSearchPool) ; changer
+  // de clé force les appareils à recharger le catalogue complet.
+  static const _poolKey = 'search_pool_v2';
   static const _poolTtl = Duration(hours: 24);
 
   /// Catalogue élargi pour la recherche, mis en cache 24 h sur le téléphone.
@@ -109,7 +111,26 @@ class FirestoreCharacterService {
   /// complète d'un personnage est relue à l'ouverture, document par document).
   /// Si Firestore refuse (quota dépassé, hors ligne), on retombe sur la copie
   /// périmée plutôt que sur une liste vide.
-  Future<List<Character>> getSearchPool({int limit = 300}) async {
+  ///
+  /// Tout le catalogue est lu, sans tri ni limite : `popularityRank` est un
+  /// rang à l'intérieur de chaque animé, et l'ancienne limite à 300 écartait
+  /// les 2 ou 3 personnages les moins connus de chaque animé (Orochimaru,
+  /// Konan, Videl…), justement ceux qu'on vient chercher.
+  ///
+  /// Une seule lecture à la fois, et le résultat complet est gardé en mémoire
+  /// pour la session : sans cela, chaque frappe dans la recherche relancerait
+  /// la lecture des ~330 documents tant que le cache n'est pas rempli.
+  Future<List<Character>> getSearchPool() {
+    final memo = _poolMemo;
+    if (memo != null) return Future.value(memo);
+    return _poolInFlight ??=
+        _loadSearchPool().whenComplete(() => _poolInFlight = null);
+  }
+
+  static List<Character>? _poolMemo;
+  static Future<List<Character>>? _poolInFlight;
+
+  Future<List<Character>> _loadSearchPool() async {
     final prefs = await SharedPreferences.getInstance();
     List<Map<String, dynamic>>? cached;
     DateTime? cachedAt;
@@ -128,14 +149,15 @@ class FirestoreCharacterService {
         cached.isNotEmpty &&
         cachedAt != null &&
         DateTime.now().difference(cachedAt) < _poolTtl;
-    if (fresh) return _poolToCharacters(cached);
+    if (fresh) return _poolMemo = _poolToCharacters(cached);
 
     try {
+      // Serveur uniquement : hors ligne, un get() ordinaire renverrait sans
+      // erreur le cache local du SDK (souvent quelques personnages), qui
+      // serait alors gardé 24 h comme s'il s'agissait du catalogue.
       final snap = await _db
           .collection('characters')
-          .orderBy('popularityRank')
-          .limit(limit)
-          .get();
+          .get(const GetOptions(source: Source.server));
       if (snap.docs.isEmpty) {
         return cached == null ? [] : _poolToCharacters(cached);
       }
@@ -159,8 +181,10 @@ class FirestoreCharacterService {
         _poolKey,
         jsonEncode({'ts': DateTime.now().millisecondsSinceEpoch, 'docs': slim}),
       );
-      return _poolToCharacters(slim);
+      return _poolMemo = _poolToCharacters(slim);
     } catch (e) {
+      // Copie périmée ou liste vide, non mémorisée : la prochaine demande
+      // retentera Firestore.
       debugPrint('⚠️ Firestore getSearchPool error: $e');
       return cached == null ? [] : _poolToCharacters(cached);
     }
@@ -246,9 +270,11 @@ class FirestoreCharacterService {
     if (query.trim().length < 2) return [];
     final q = query.toLowerCase().trim();
     try {
-      final snap = await _db.collection('characters').limit(20).get();
-      return snap.docs
-          .map((d) => _characterFromFirestore(d.id, d.data()))
+      // Filtre le catalogue de recherche (cache 24 h) : l'ancienne version
+      // relisait 20 documents quelconques à chaque frappe, sans garantie d'y
+      // trouver le personnage cherché.
+      final pool = await getSearchPool();
+      return pool
           .where((c) =>
               c.name.toLowerCase().contains(q) ||
               c.animeName.toLowerCase().contains(q) ||

@@ -191,7 +191,7 @@ class CharDetailMediasTab extends ConsumerWidget {
     if (animeId == null || animeId.isEmpty) return const SizedBox.shrink();
 
     final sameAnimeAsync = ref.watch(sameAnimeCharactersProvider(
-        {'animeId': animeId, 'excludeId': c.id}));
+        (animeId: animeId, excludeId: c.id)));
 
     return sameAnimeAsync.when(
       loading: () => const SizedBox.shrink(),

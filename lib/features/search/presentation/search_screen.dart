@@ -377,8 +377,15 @@ class _RechercheScreenState extends ConsumerState<RechercheScreen>
       if (!_poolRequested) {
         _poolRequested = true;
         ref.read(searchPoolProvider.future).then((chars) {
-          if (mounted && chars.length > _localChars.length) {
+          if (!mounted) return;
+          if (chars.length > _localChars.length) {
             setState(() => _localChars = chars);
+          } else {
+            // Catalogue non chargé (hors ligne, Firestore lent) : on réessaiera
+            // au prochain passage dans la barre de recherche, au lieu de rester
+            // toute la session sur les 20 personnages de l'Accueil.
+            _poolRequested = false;
+            ref.invalidate(searchPoolProvider);
           }
         });
       }

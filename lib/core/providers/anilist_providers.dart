@@ -138,10 +138,13 @@ final searchAnimesProvider = FutureProvider.autoDispose
   return firestoreService.searchAnimes(query);
 });
 
+/// Clé en record (comparé par valeur) : avec une Map, chaque reconstruction de
+/// l'écran créait une nouvelle clé, donc une nouvelle requête Firestore.
 final sameAnimeCharactersProvider = FutureProvider.autoDispose
-    .family<List<Character>, Map<String, String>>((ref, params) async {
-  final animeId = params['animeId'] ?? '';
-  final excludeId = params['excludeId'] ?? '';
+    .family<List<Character>, ({String animeId, String excludeId})>(
+        (ref, params) async {
+  final animeId = params.animeId;
+  final excludeId = params.excludeId;
   if (animeId.isEmpty) return [];
   final firestoreService = ref.watch(firestoreCharacterServiceProvider);
   final firestoreChars = await firestoreService.getSameAnimeCharacters(
