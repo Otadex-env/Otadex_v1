@@ -31,6 +31,82 @@ const HEROS = {
   "kuroko-no-basket": "knb-kuroko-tetsuya",
 };
 
+// Accroches courtes, sans révélation, pour l'entrée de l'accueil (fr, en).
+const ACCROCHES = {
+  "attack-on-titan": [
+    "L'humanité survit derrière d'immenses murs. Le jour où un Titan les franchit, Eren jure de tous les exterminer.",
+    "Humanity survives behind giant walls. When a Titan breaks through, Eren vows to wipe them all out."
+  ],
+  "beastars": [
+    "Dans une école où carnivores et herbivores étudient ensemble, Legoshi, un loup timide, lutte contre son instinct.",
+    "In a school where carnivores and herbivores study side by side, Legoshi, a shy wolf, fights his own instincts."
+  ],
+  "bleach": [
+    "Ichigo voit les esprits. Le jour où il reçoit les pouvoirs d'une Shinigami, il devient leur protecteur.",
+    "Ichigo can see ghosts. When he inherits a Soul Reaper's powers, he becomes their protector."
+  ],
+  "classroom-of-elite": [
+    "Dans un lycée d'élite où tout se paie en points, Ayanokoji cache son jeu au fond de la pire classe.",
+    "In an elite school where everything costs points, Ayanokoji hides his true skills in the worst class."
+  ],
+  "dragon-ball": [
+    "Goku, un garçon à queue de singe, part avec Bulma à la recherche des sept boules de cristal.",
+    "Goku, a boy with a monkey tail, sets off with Bulma to find the seven Dragon Balls."
+  ],
+  "fairy-tail": [
+    "Lucy rêve d'entrer à Fairy Tail, la guilde de mages la plus bruyante du royaume. Natsu lui ouvre la porte.",
+    "Lucy dreams of joining Fairy Tail, the rowdiest wizard guild in the kingdom. Natsu opens the door."
+  ],
+  "fullmetal-alchemist": [
+    "Deux frères alchimistes ont payé cher une erreur. Ils cherchent la pierre philosophale pour tout réparer.",
+    "Two alchemist brothers paid dearly for one mistake. They seek the Philosopher's Stone to set things right."
+  ],
+  "hunter-x-hunter": [
+    "Gon, 12 ans, veut devenir Hunter pour retrouver son père. Il faudra d'abord survivre à l'examen.",
+    "Gon, 12, wants to become a Hunter to find his father. First, he has to survive the exam."
+  ],
+  "jujutsu-kaisen": [
+    "Des fléaux nés des émotions humaines menacent le monde. Les exorcistes de Tokyo leur font face.",
+    "Curses born from human emotions threaten the world. Tokyo's sorcerers stand against them."
+  ],
+  "kuroko-no-basket": [
+    "Kuroko, le joueur que personne ne voit, rejoint Seirin avec Kagami pour défier la Génération des Miracles.",
+    "Kuroko, the player nobody sees, joins Seirin with Kagami to take on the Generation of Miracles."
+  ],
+  "mushoku-tensei": [
+    "Réincarné dans un monde de magie, Rudeus se jure de vivre pleinement cette seconde vie.",
+    "Reborn in a world of magic, Rudeus swears to live his second life to the fullest."
+  ],
+  "my-hero-academia": [
+    "Dans un monde où presque tout le monde a un super-pouvoir, Izuku, né sans Alter, rêve de devenir un héros.",
+    "In a world where almost everyone has a superpower, Izuku, born without one, dreams of being a hero."
+  ],
+  "naruto-shippuden": [
+    "Après deux ans et demi d'entraînement, Naruto revient au village, plus déterminé que jamais.",
+    "After two and a half years of training, Naruto returns to his village, more determined than ever."
+  ],
+  "one-piece": [
+    "Luffy, au corps élastique, prend la mer pour trouver le One Piece et devenir le roi des pirates.",
+    "Rubber-bodied Luffy sets sail to find the One Piece and become King of the Pirates."
+  ],
+  "re-zero": [
+    "Transporté dans un monde fantastique, Subaru découvre un pouvoir étrange : revenir en arrière quand il meurt.",
+    "Thrown into a fantasy world, Subaru finds a strange power: returning to the past whenever he dies."
+  ],
+  "the-promised-neverland": [
+    "Emma, Norman et Ray grandissent heureux dans un orphelinat… jusqu'à ce qu'ils en découvrent le secret.",
+    "Emma, Norman and Ray grow up happy in an orphanage… until they uncover its secret."
+  ],
+  "tokyo-ghoul": [
+    "À Tokyo, des goules se cachent parmi les humains. Kaneki, simple étudiant, se retrouve entre les deux mondes.",
+    "In Tokyo, ghouls hide among humans. Kaneki, an ordinary student, ends up caught between both worlds."
+  ],
+  "tokyo-revengers": [
+    "Takemichi remonte douze ans en arrière pour sauver Hinata, son amour de lycée.",
+    "Takemichi travels twelve years back in time to save Hinata, his high-school sweetheart."
+  ]
+};
+
 const rangDe = (c) => (Number.isFinite(c.popularityRank) ? c.popularityRank : 999);
 const image = (c) => c.imagePath || (c.images || [])[0] || "";
 
@@ -51,7 +127,7 @@ export function vedettes(characters, animes, scenes = {}) {
       annee: a.annee || null,
       studio: a.studio || "",
       genres: (a.genres || []).filter((g) => g !== a.type).slice(0, 3),
-      synopsis: court(a.synopsis),
+      accroche: ACCROCHES[a.id] ? { fr: ACCROCHES[a.id][0], en: ACCROCHES[a.id][1] } : { fr: court(a.synopsis, 150), en: "" },
       nbPersonnages: characters.filter((c) => c.animeId === a.id).length,
       vedette: { id: vedette.id, nom: vedette.nom, image: image(vedette) },
       personnages: persos

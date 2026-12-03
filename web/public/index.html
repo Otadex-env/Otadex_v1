@@ -1193,20 +1193,38 @@
       }
       /* Le personnage vedette : une seule photo, présentée comme une affiche. */
       .stage-side { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+      .stage-poster { position: relative; }
+      .stage-poster::before {
+        content: "";
+        position: absolute;
+        inset: -12% -16%;
+        z-index: -1;
+        background: radial-gradient(closest-side, rgba(92, 43, 226, 0.45), rgba(255, 101, 0, 0.12) 60%, transparent);
+        filter: blur(20px);
+      }
       .stage-hero {
-        width: min(32vw, 400px);
+        width: min(34vw, 440px);
         aspect-ratio: 4 / 5;
         margin: 0;
-        border-radius: 22px;
-        overflow: hidden;
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        background: rgba(255, 255, 255, 0.05);
-        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 90px rgba(92, 43, 226, 0.35);
+        /* L'image se fond dans le fond : bords adoucis, pas de cadre. */
+        -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+        mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
         opacity: 0;
-        transform: translateY(16px) rotate(1.5deg);
+        transform: translateY(16px);
         transition: opacity 0.8s ease, transform 0.8s ease;
       }
-      .stage-hero.on { opacity: 1; transform: rotate(1.5deg); }
+      .stage-hero.on { opacity: 1; transform: none; }
+      /* Le logo OTADEX, qui tourne, posé sur l'affiche (comme l'ancienne version). */
+      .stage-logo {
+        position: absolute;
+        top: 6%;
+        left: 2%;
+        width: clamp(64px, 7vw, 96px);
+        height: auto;
+        filter: drop-shadow(0 10px 26px rgba(255, 101, 0, 0.55));
+        animation: spin 40s linear infinite;
+      }
+      @media (prefers-reduced-motion: reduce) { .stage-logo { animation: none; } }
       .stage-hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
       .stage-inner { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px 56px; align-items: center; }
       .stage-copy { max-width: 640px; }
@@ -1214,7 +1232,7 @@
         display: flex;
         align-items: center;
         gap: 10px;
-        margin: 0 0 18px;
+        margin: 0 0 14px;
         font: 600 0.98rem/1.3 "Nunito Sans", system-ui, sans-serif;
         color: rgba(244, 244, 251, 0.78);
       }
@@ -1252,7 +1270,7 @@
         backdrop-filter: blur(6px);
       }
       .stage-meta li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
-      .stage-desc { margin: 14px 0 20px; font-size: 1.04rem; line-height: 1.7; color: rgba(244, 244, 251, 0.86); max-width: 52ch; }
+      .stage-desc { margin: 16px 0 22px; font-size: 1.08rem; line-height: 1.6; color: rgba(244, 244, 251, 0.9); max-width: 44ch; }
       .stage-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
       .btn-glass {
         color: #fff;
@@ -1323,7 +1341,7 @@
         .stage { padding: 96px 0 28px; align-items: flex-end; }
         .stage-inner { grid-template-columns: minmax(0, 1fr); }
         .stage-side { order: -1; align-items: center; }
-        .stage-hero { width: min(62vw, 280px); transform: none; }
+        .stage-hero { width: min(70vw, 300px); transform: none; }
         .stage-hero.on { transform: none; }
         .stage-shade { background: linear-gradient(0deg, var(--bg-deep) 0%, rgba(7, 7, 13, 0.92) 40%, rgba(7, 7, 13, 0.35) 62%, rgba(7, 7, 13, 0.55) 100%); }
         .stage-copy { max-width: none; }
@@ -1331,7 +1349,6 @@
         .stage-brand { margin-bottom: 16px; font-size: 0.88rem; }
         .stage-desc { font-size: 0.98rem; margin: 14px 0 20px; }
         .stage-tag { display: none; }
-        .stage-brand { display: none; }
         .stage-dots { display: none; }
         .stage-strip-title { font-size: 0.95rem; }
         .stage-copy { text-align: left; }
@@ -1381,6 +1398,76 @@
       @media (min-width: 1101px) {
         footer { padding-bottom: 80px; }
       }
+
+      /* ── THÈME CLAIR ───────────────────────────────────────────────────
+         Règles suivies : fond légèrement teinté (pas de blanc pur partout)
+         et cartes blanches qui s'en détachent par une ombre douce ; texte
+         presque noir et non noir pur ; orange assombri pour le texte et les
+         boutons (contraste d'au moins 4,5:1 sur fond clair, norme WCAG AA). */
+      [data-theme="light"] {
+        --bg-deep: #f6f5fb;
+        --bg-card: #ffffff;
+        --bg-raised: #efedf8;
+        --text: #17152b;
+        --muted: #55536e;
+        --border: #e4e1f0;
+        --accent: #c2410c;
+        --accent-bright: #e0560c;
+        --genin: #3d7ba3;
+        --jonin: #7d3c98;
+        --nav-bg: rgba(246, 245, 251, 0.92);
+        --mobile-menu: #f6f5fb;
+        --shadow-card: rgba(23, 21, 43, 0.1);
+      }
+      [data-theme="light"] .btn-primary {
+        background: linear-gradient(135deg, #c2410c, #dc4c0b);
+        box-shadow: 0 8px 22px rgba(194, 65, 12, 0.28);
+      }
+      [data-theme="light"] .btn-primary:hover { box-shadow: 0 12px 28px rgba(194, 65, 12, 0.34); }
+      [data-theme="light"] .feature-card,
+      [data-theme="light"] .rank-card {
+        background-color: #fff;
+        border-color: var(--border);
+        box-shadow: 0 1px 2px rgba(23, 21, 43, 0.05), 0 10px 28px rgba(23, 21, 43, 0.06);
+      }
+      [data-theme="light"] .feature-card:hover { box-shadow: 0 2px 4px rgba(23, 21, 43, 0.06), 0 18px 40px rgba(23, 21, 43, 0.1); }
+
+      /* Entrée de l'accueil en clair : même mise en page, fond lumineux. */
+      [data-theme="light"] .stage { background: var(--bg-deep); color: var(--text); }
+      [data-theme="light"] .stage-layer.plain {
+        background:
+          radial-gradient(55% 65% at 74% 40%, rgba(92, 43, 226, 0.16), transparent 70%),
+          radial-gradient(45% 55% at 90% 88%, rgba(255, 140, 60, 0.2), transparent 70%),
+          radial-gradient(40% 50% at 12% 18%, rgba(92, 43, 226, 0.08), transparent 70%),
+          #f6f5fb;
+      }
+      [data-theme="light"] .stage-layer.scene { filter: brightness(1.05) saturate(1.05); }
+      [data-theme="light"] .stage-shade {
+        background:
+          linear-gradient(90deg, rgba(246, 245, 251, 0.92) 0%, rgba(246, 245, 251, 0.55) 45%, transparent 75%),
+          linear-gradient(0deg, var(--bg-deep) 0%, transparent 26%);
+      }
+      [data-theme="light"] .stage-poster::before {
+        background: radial-gradient(closest-side, rgba(92, 43, 226, 0.22), rgba(255, 140, 60, 0.12) 60%, transparent);
+      }
+      [data-theme="light"] .stage-brand { color: var(--muted); }
+      [data-theme="light"] .stage-brand strong,
+      [data-theme="light"] .stage-title { color: var(--text); text-shadow: none; }
+      [data-theme="light"] .stage-jp { color: var(--muted); }
+      [data-theme="light"] .stage-meta li { background: #fff; border-color: var(--border); color: var(--text); backdrop-filter: none; }
+      [data-theme="light"] .stage-meta li.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+      [data-theme="light"] .stage-desc { color: #3a3852; }
+      [data-theme="light"] .btn-glass { color: var(--text); background: #fff; border-color: var(--border); box-shadow: 0 2px 8px rgba(23, 21, 43, 0.06); }
+      [data-theme="light"] .btn-glass:hover { border-color: var(--accent); color: var(--accent); background: #fff; }
+      [data-theme="light"] .stage-tag { color: var(--text); background: linear-gradient(270deg, rgba(255, 255, 255, 0.85), transparent); }
+      [data-theme="light"] .stage-tag-label { color: var(--muted); }
+      [data-theme="light"] .stage-tag:hover .stage-tag-name { color: var(--accent); }
+      [data-theme="light"] .stage-strip-title { color: var(--muted); }
+      [data-theme="light"] .stage-arrow { color: var(--text); background: #fff; border-color: var(--border); }
+      [data-theme="light"] .stage-arrow:hover { color: var(--accent); border-color: var(--accent); }
+      [data-theme="light"] .stage-dots button { background: #cfcbe3; }
+      [data-theme="light"] .stage-dots button[aria-selected="true"] { background: var(--accent); }
+      [data-theme="light"] .stage-card { border-color: var(--border); box-shadow: 0 6px 18px rgba(23, 21, 43, 0.1); }
     </style>
   </head>
   <body>
@@ -1429,11 +1516,9 @@
       <div class="container stage-inner">
         <div class="stage-copy">
           <h1 class="stage-brand">
-            <img src="assets/img/logo-swirl.webp" alt="" width="34" height="34" />
             <span><strong>OTADEX</strong> <span data-key="stage_tagline">— ton encyclopédie d'animés gamifiée</span></span>
           </h1>
 
-          <p class="stage-kicker" id="stage-kicker" data-key="stage_kicker">À l'affiche</p>
           <p class="stage-title" id="stage-title">Plonge dans l'univers des animés</p>
           <p class="stage-jp" id="stage-jp"></p>
           <ul class="stage-meta" id="stage-meta"></ul>
@@ -1456,9 +1541,12 @@
 
 
         <div class="stage-side">
-          <figure class="stage-hero" id="stage-hero">
-            <img id="stage-hero-img" alt="" />
-          </figure>
+          <div class="stage-poster">
+            <figure class="stage-hero" id="stage-hero">
+              <img id="stage-hero-img" alt="" />
+            </figure>
+            <img class="stage-logo" src="assets/img/logo-swirl.webp" alt="OTADEX" width="96" height="96" />
+          </div>
           <a class="stage-tag" id="stage-tag" href="/personnages" hidden>
             <span class="stage-tag-label" data-key="stage_featured">Personnage à la une</span>
             <span class="stage-tag-name" id="stage-tag-name"></span>
@@ -2215,7 +2303,7 @@
 
           $("stage-title").innerHTML = `<a href="/anime/${encodeURIComponent(v.id)}">${esc(v.titre)}</a>`;
           $("stage-jp").textContent = v.titreJaponais;
-          $("stage-desc").textContent = v.synopsis;
+          $("stage-desc").textContent = (currentLang === "en" && v.accroche.en) || v.accroche.fr;
           $("stage-desc").removeAttribute("data-key");
           const meta = [];
           meta.push(`<li class="hot">${esc(v.nbPersonnages)} ${esc(t.stage_chars_count)}</li>`);
