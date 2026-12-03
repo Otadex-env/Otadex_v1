@@ -1,0 +1,52 @@
+{
+  "id": "pn-thoma",
+  "_sources": [
+    "Anime : saison 1 épisodes 11 et 12, saison 2 épisode 11 (résumés des épisodes, Wikipédia anglais).",
+    "Âge, date de naissance, taille, plat préféré : The Promised Neverland Wiki (Fandom), d'après le fanbook officiel. Vérification des faits seulement. Les éléments propres au manga ne sont pas repris. Origine du prénom : mini-jeu du site officiel.",
+    "Anciennes anecdotes retirées : doubleurs, numéro d'identification ; relation vers un groupe retirée. Fusée à eau (manga) non reprise."
+  ],
+  "rang": "Orphelin de Grace Field House",
+  "role": "secondaire",
+  "affiliation": "Grace Field House",
+  "age": "7 ans au début de l'histoire",
+  "dateNaissance": "30 août",
+  "taille": "123 cm au début de l'histoire",
+  "description": "Thoma est un garçon espiègle de Grace Field House, toujours fourré avec son meilleur ami Lannion. Les deux inséparables partagent tout : les farces, les jeux de poursuite, la chasse aux insectes et les inventions bricolées. Ils se ressemblent tant qu'il leur arrive de dire la même phrase en même temps. Un peu peureux au fond, Thoma refuse pourtant de passer pour un lâche et joue les braves face au danger. Débrouillard et bon élève, il ferait tout pour aider sa famille.",
+  "pouvoirs": [
+    "Esprit inventif",
+    "Audace"
+  ],
+  "pouvoirsDetail": [
+    {
+      "nom": "Esprit inventif",
+      "description": "Avec Lannion, il adore bricoler et inventer de nouveaux objets à partir de ce qu'il trouve dans la maison. Les deux garçons obtiennent aussi de bons résultats aux tests."
+    },
+    {
+      "nom": "Audace",
+      "description": "Il ne recule pas devant les cascades risquées, pour montrer qu'il n'a peur de rien.",
+      "limite": "Son goût du risque le rend parfois imprudent."
+    }
+  ],
+  "revelations": [
+    "Il refuse de laisser Ray mourir et participe à la préparation du leurre le soir de l'incendie (saison 1, épisode 11).",
+    "Il réussit à s'évader avec les enfants de plus de cinq ans (saison 1, épisode 12)."
+  ],
+  "trivia": [
+    "🍢 Son plat préféré est le yakitori.",
+    "🍅 Selon un mini-jeu du site officiel, Isabella dit l'avoir appelé ainsi en pensant à une tomate (« tomato » en anglais)."
+  ],
+  "relations": [
+    {
+      "nomPersonnage": "Lannion",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Emma",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Ray",
+      "type": "ami"
+    }
+  ]
+}

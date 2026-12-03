@@ -1,0 +1,37 @@
+{
+  "id": "pn-conny",
+  "_sources": [
+    "Anime : saison 1 épisode 1 (résumés des épisodes, Wikipédia anglais).",
+    "Âge, date de naissance, taille, plat préféré : The Promised Neverland Wiki (Fandom), d'après le fanbook officiel. Vérification des faits seulement. Les éléments propres au manga ne sont pas repris.",
+    "Anciennes anecdotes retirées : doubleurs ; « Aucun pouvoir particulier » retiré (pas de capacité vérifiée)."
+  ],
+  "rang": "Orpheline de Grace Field House",
+  "role": "secondaire",
+  "affiliation": "Grace Field House",
+  "age": "6 ans",
+  "dateNaissance": "3 septembre",
+  "taille": "115 cm",
+  "description": "Conny est une petite fille de six ans de Grace Field House, douce, polie et un peu tête en l'air, qui ne se sépare jamais de son lapin en peluche, Little Bunny. Elle adore la Maman, Isabella, et rêve de devenir plus tard une maman comme elle, qui n'abandonnerait jamais un enfant. Au tout début de l'histoire, elle quitte la maison pour rejoindre sa nouvelle famille, et Emma et Norman courent lui rapporter la peluche qu'elle a oubliée.",
+  "pouvoirs": [],
+  "revelations": [
+    "Emma et Norman la découvrent morte dans un camion, près de la grille : les enfants « adoptés » sont en réalité livrés comme nourriture aux démons (saison 1, épisode 1)."
+  ],
+  "trivia": [
+    "🍞 Son aliment préféré est le pain blanc moelleux.",
+    "🐰 Sa peluche Little Bunny, oubliée le jour de son départ, déclenche toute l'histoire."
+  ],
+  "relations": [
+    {
+      "nomPersonnage": "Emma",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Don",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Isabella",
+      "type": "famille"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "pn-anna",
+  "_sources": [
+    "Anime : saison 1 épisodes 11 et 12, saison 2 épisode 11 (résumés des épisodes, Wikipédia anglais).",
+    "Âge, date de naissance, taille, plat préféré : The Promised Neverland Wiki (Fandom), d'après le fanbook officiel. Vérification des faits seulement. Les éléments propres au manga ne sont pas repris.",
+    "Anciennes anecdotes retirées : doubleurs, âge (répétition) ; relation vers un groupe retirée. Compétences médicales (manga, avec Lucas) non reprises."
+  ],
+  "rang": "Orpheline de Grace Field House",
+  "role": "secondaire",
+  "affiliation": "Grace Field House",
+  "age": "9 ans au début de l'histoire",
+  "dateNaissance": "25 avril",
+  "taille": "135 cm au début de l'histoire",
+  "description": "Anna est une fillette blonde de Grace Field House, douce, attentionnée et toujours souriante. Elle adore jardiner, lire, coudre et s'occuper des bébés de la maison, qu'elle protège comme une grande sœur. Comme Gilda, elle rêve de pouvoir un jour porter toutes sortes de vêtements. Emma la compte parmi les enfants en qui elle peut avoir confiance, et Anna n'hésite pas à se mettre en danger ou à faire des sacrifices pour sa famille.",
+  "pouvoirs": [
+    "Sens du soin",
+    "Doigts de fée"
+  ],
+  "pouvoirsDetail": [
+    {
+      "nom": "Sens du soin",
+      "description": "Elle veille sur les plus petits avec patience et les rassure dans les moments difficiles. Face au danger, elle n'hésite pas à les protéger de son corps."
+    },
+    {
+      "nom": "Doigts de fée",
+      "description": "Elle aime coudre, et c'est elle qui coupe les cheveux de tous les enfants de la maison."
+    }
+  ],
+  "revelations": [
+    "Elle sacrifie ses longs cheveux pour fabriquer le leurre qui fait croire à la mort de Ray dans l'incendie (saison 1, épisode 11).",
+    "Elle réussit à s'évader avec les enfants de plus de cinq ans (saison 1, épisode 12)."
+  ],
+  "trivia": [
+    "🥧 Son plat préféré est la quiche."
+  ],
+  "relations": [
+    {
+      "nomPersonnage": "Emma",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Gilda",
+      "type": "ami"
+    },
+    {
+      "nomPersonnage": "Ray",
+      "type": "ami"
+    }
+  ]
+}

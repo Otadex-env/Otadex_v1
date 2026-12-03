@@ -1,0 +1,54 @@
+{
+  "id": "pn-peter-ratri",
+  "_sources": [
+    "Anime : saison 2 épisodes 4, 8, 9, 10 et 11 (résumés des épisodes, Wikipédia anglais).",
+    "Âge, date de naissance, taille, plat préféré : The Promised Neverland Wiki (Fandom), d'après le fanbook officiel. Vérification des faits seulement. Les éléments propres au manga ne sont pas repris.",
+    "Anciennes anecdotes retirées : taille et anniversaire (répétition), doubleur ; relations vers des groupes retirées."
+  ],
+  "rang": "Chef de la famille Ratri",
+  "role": "antagoniste",
+  "affiliation": "Famille Ratri",
+  "dateNaissance": "23 septembre",
+  "taille": "183 cm",
+  "description": "Peter Ratri est le chef de la famille Ratri, un homme puissant qui veille à ce que l'ordre établi entre le monde des humains et celui des démons ne soit jamais remis en cause. Toujours souriant et courtois, il cache derrière ses bonnes manières une froideur absolue : pour lui, les enfants ne sont que des pions. Les évadés de Grace Field House représentent à ses yeux une menace qu'il compte bien éliminer, en tendant ses pièges avec patience plutôt qu'en se salissant les mains.",
+  "pouvoirs": [
+    "Manipulation",
+    "Autorité"
+  ],
+  "pouvoirsDetail": [
+    {
+      "nom": "Manipulation",
+      "description": "Il préfère attirer ses adversaires dans un piège plutôt que de les traquer. Il se sert de ce qui compte le plus pour les évadés, leurs frères et sœurs restés à Grace Field House, comme appât.",
+      "source": "Saison 2, épisode 9 (épisode 21 au total)"
+    },
+    {
+      "nom": "Autorité",
+      "description": "Il commande des hommes armés et les Mamans des maisons, et peut obtenir l'appui des démons. Sa position lui donne des moyens bien supérieurs à ceux des enfants.",
+      "limite": "Il sait se défendre, mais n'est pas un bon combattant : sans ses hommes, il est vulnérable."
+    }
+  ],
+  "revelations": [
+    "C'est lui qui reçoit Norman à sa sortie de Grace Field House et l'envoie à Lambda 7214, une ferme d'expérimentation qu'il supervise (saison 2, épisode 8).",
+    "Il veut étendre le modèle de Lambda, où des drogues développent le cerveau des enfants, pour produire des enfants brillants à moindre coût (saison 2, épisode 9).",
+    "Isabella et les Mamans se retournent contre lui, et les démons guéris par le sang de Mujika ruinent ses plans (saison 2, épisode 10).",
+    "William Minerva, qui aidait les enfants à s'évader, était en réalité son frère aîné, James Ratri (saison 2, épisode 11).",
+    "Refusant d'admettre que le monde puisse changer, il se donne la mort (saison 2, épisode 11)."
+  ],
+  "trivia": [
+    "🥧 Son dessert préféré est la tarte au citron."
+  ],
+  "relations": [
+    {
+      "nomPersonnage": "Norman",
+      "type": "ennemi"
+    },
+    {
+      "nomPersonnage": "Emma",
+      "type": "ennemi"
+    },
+    {
+      "nomPersonnage": "Ray",
+      "type": "ennemi"
+    }
+  ]
+}
