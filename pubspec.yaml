@@ -75,6 +75,7 @@ flutter:
     - assets/images/logo/
     - assets/images/onboarding/
     - assets/images/splash/
+    - assets/images/categories/
     - assets/data/
 
 flutter_launcher_icons:

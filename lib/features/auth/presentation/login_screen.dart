@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'auth_flow.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -65,7 +66,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         ref.read(isLoggedInProvider.notifier).state = true;
         if (!mounted) return;
         setState(() => _isLoading = false);
-        context.pushReplacement(AppRouter.home);
+        await continueAfterAuth(context);
       } catch (e) {
         if (!mounted) return;
         setState(() {
@@ -79,7 +80,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Future<void> _continueAsGuest() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(AppConstants.keyIsLoggedIn, false);
-    if (mounted) context.go(AppRouter.home);
+    if (mounted) leaveAuthFlow(context);
   }
 
   Future<void> _loginWithGoogle() async {
@@ -104,7 +105,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       ref.read(isLoggedInProvider.notifier).state = true;
       setState(() => _isLoading = false);
       if (!mounted) return;
-      context.pushReplacement(AppRouter.home);
+      await continueAfterAuth(context);
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -379,7 +380,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           ),
                         ),
                         GestureDetector(
-                          onTap: () => context.go(AppRouter.register),
+                          onTap: () => context.pushReplacement(AppRouter.register),
                           child: Text(
                             s.becomeGenin,
                             style: GoogleFonts.nunitoSans(

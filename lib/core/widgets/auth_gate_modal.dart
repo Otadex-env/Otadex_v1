@@ -1,9 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../l10n/app_strings.dart';
+import '../providers/auth_provider.dart';
 import '../router/app_router.dart';
 import '../theme/otadex_theme.dart';
+
+/// Lance [action] si l'utilisateur est connecté, sinon propose de se
+/// connecter. Utilisable depuis un widget sans `ref` (StatelessWidget).
+void runIfLoggedIn(BuildContext context, VoidCallback action,
+    {String? message}) {
+  if (ProviderScope.containerOf(context, listen: false)
+      .read(isLoggedInProvider)) {
+    action();
+  } else {
+    showAuthGateModal(context, message: message);
+  }
+}
 
 Future<void> showAuthGateModal(BuildContext context, {String? message}) {
   final router = GoRouter.of(context);

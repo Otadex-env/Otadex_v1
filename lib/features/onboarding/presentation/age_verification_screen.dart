@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/constants/app_constants.dart';
+import '../../../core/providers/auth_provider.dart';
+import '../../../core/services/firebase_auth_service.dart';
+import '../../../core/services/user_profile_sync.dart';
+import '../../auth/presentation/auth_flow.dart';
+import 'widgets/profile_setup_steps.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
 
@@ -77,15 +83,22 @@ class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
     final prefs = await SharedPreferences.getInstance();
     final birth = DateTime(_year, _month, _day);
     await prefs.setString(
-      AppConstants.keyBirthDate,
-      '${birth.year.toString().padLeft(4, '0')}-'
-      '${birth.month.toString().padLeft(2, '0')}-'
-      '${birth.day.toString().padLeft(2, '0')}',
-    );
+        AppConstants.keyBirthDate, UserProfileSync.formatDate(birth));
     await prefs.setInt(AppConstants.keyUserAge, age);
+    UserProfileSync.saveBirthDate(birth);
 
     if (!mounted) return;
-    context.push(AppRouter.interests);
+    final done = await context.push<bool>(AppRouter.interests);
+    if (done == true && mounted) leaveAuthFlow(context);
+  }
+
+  /// Moins de 13 ans : le compte qui vient d'être connecté est déconnecté,
+  /// puis on revient d'où l'on vient (l'app reste consultable sans compte).
+  Future<void> _signOutUnderAge() async {
+    final container = ProviderScope.containerOf(context, listen: false);
+    await FirebaseAuthService().signOut();
+    container.read(isLoggedInProvider.notifier).state = false;
+    if (mounted) leaveAuthFlow(context);
   }
 
   void _showAccessDenied() {
@@ -114,7 +127,7 @@ class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
           TextButton(
             onPressed: () {
               Navigator.of(context).pop();
-              context.go(AppRouter.login);
+              _signOutUnderAge();
             },
             child: Text(
               'Retour',
@@ -134,7 +147,8 @@ class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) context.go(AppRouter.login);
+        // Quitter sans répondre : l'âge sera redemandé à la prochaine connexion.
+        if (!didPop) leaveAuthFlow(context);
       },
       child: Scaffold(
         backgroundColor: AppColors.backgroundDeep,
@@ -161,7 +175,7 @@ class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           GestureDetector(
-            onTap: () => context.go(AppRouter.login),
+            onTap: () => leaveAuthFlow(context),
             child: Container(
               width: 44,
               height: 44,
@@ -177,7 +191,14 @@ class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
               ),
             ),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 18),
+          const ProfileSetupSteps(
+            step: 2,
+            reason: 'Ton compte est créé. OTADEX est réservé aux 13 ans et '
+                'plus : ta date de naissance sert à le vérifier et reste '
+                'privée.',
+          ),
+          const SizedBox(height: 18),
           Text(
             'Quel âge as-tu ?',
             style: GoogleFonts.rajdhani(
@@ -188,7 +209,7 @@ class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            'Confirme ta date de naissance pour accéder à OTADEX',
+            'Une seule fois, elle est gardée dans ton profil.',
             maxLines: 2,
             style: GoogleFonts.nunitoSans(
               fontSize: 14,

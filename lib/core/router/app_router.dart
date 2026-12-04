@@ -242,8 +242,10 @@ Future<String> getInitialRoute() async {
   final prefs = await SharedPreferences.getInstance();
   final hasSeenOnboarding =
       prefs.getBool(AppConstants.keyHasSeenOnboarding) ?? false;
-  final isLoggedIn = prefs.getBool(AppConstants.keyIsLoggedIn) ?? false;
 
+  // L'Accueil est ouvert à tous : la connexion n'est demandée qu'au moment
+  // d'une action réservée (j'aime, commentaire, partage, collection, profil),
+  // via showAuthGateModal.
   if (!hasSeenOnboarding) return AppRouter.onboarding;
-  return isLoggedIn ? AppRouter.home : AppRouter.login;
+  return AppRouter.home;
 }

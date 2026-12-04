@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'auth_flow.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -73,7 +74,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
       ref.read(isLoggedInProvider.notifier).state = true;
       setState(() => _isLoading = false);
       if (!mounted) return;
-      context.pushReplacement(AppRouter.home);
+      await continueAfterAuth(context);
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -143,7 +144,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
 
         if (!mounted) return;
         setState(() => _isLoading = false);
-        context.pushReplacement(AppRouter.home);
+        startProfileSetup(context);
       } catch (e) {
         if (!mounted) return;
         setState(() {
@@ -167,7 +168,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
             color: AppColors.textPrimary,
             size: 20,
           ),
-          onPressed: () => context.go(AppRouter.login),
+          onPressed: () => context.pushReplacement(AppRouter.login),
         ),
       ),
       body: Stack(
@@ -483,7 +484,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                             ),
                           ),
                           GestureDetector(
-                            onTap: () => context.go(AppRouter.login),
+                            onTap: () => context.pushReplacement(AppRouter.login),
                             child: Text(
                               s.login,
                               style: GoogleFonts.nunitoSans(

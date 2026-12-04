@@ -12,6 +12,7 @@ import '../../../core/models/creator_entry.dart';
 import '../../../core/providers/anilist_providers.dart';
 import '../../../core/providers/otadex_providers.dart';
 import '../../../core/widgets/anime_cover.dart';
+import '../../../core/widgets/auth_gate_modal.dart';
 import '../../../core/widgets/skeleton_loader.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/otadex_image.dart';
@@ -266,9 +267,13 @@ class _HeroBanner extends StatelessWidget {
                     ),
                     _CircleIconButton(
                       icon: Icons.share_rounded,
-                      onTap: () => ImageExportService.shareText(
-                        '${anime.name} (${anime.year}) — à découvrir sur OTADEX\n'
-                        '${AppConstants.playStoreUrl}',
+                      onTap: () => runIfLoggedIn(
+                        context,
+                        () => ImageExportService.shareText(
+                          '${anime.name} (${anime.year}) — à découvrir sur OTADEX\n'
+                          '${AppConstants.playStoreUrl}',
+                        ),
+                        message: 'Connecte-toi pour partager cet animé.',
                       ),
                     ),
                   ],

@@ -12,6 +12,7 @@ import '../../../core/providers/auth_provider.dart';
 import '../../../core/providers/user_profile_provider.dart';
 import '../../../core/theme/otadex_theme.dart';
 import '../../../core/widgets/auth_gate_modal.dart';
+import 'widgets/portal_intro.dart';
 import 'widgets/anime_trends_section.dart';
 import 'widgets/bottom_nav_bar.dart';
 import 'widgets/category_chips.dart';
@@ -110,7 +111,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final showsAds = ref.watch(effectiveRankProvider).showsAds;
     final bannerTab = _navIndex != 3;
 
-    return Scaffold(
+    return PortalIntro(
+        child: Scaffold(
       backgroundColor: Colors.transparent,
       extendBody: true,
       body: Container(
@@ -201,6 +203,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ),
         ],
       ),
-    );
+    ));
   }
 }

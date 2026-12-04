@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../core/services/image_export_service.dart';
 import '../../../core/subscription/rank_providers.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/auth_gate_modal.dart';
 import '../../../core/widgets/otadex_image.dart';
 
 class GalleryScreen extends ConsumerStatefulWidget {
@@ -265,7 +266,10 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
               ),
             ),
             IconButton(
-              onPressed: _exporting ? null : () => _onShare(context),
+              onPressed: _exporting
+                  ? null
+                  : () => runIfLoggedIn(context, () => _onShare(context),
+                      message: 'Connecte-toi pour partager cette image.'),
               icon: const Icon(Icons.ios_share_rounded,
                   color: Colors.white, size: 22),
             ),

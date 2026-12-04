@@ -8,7 +8,7 @@ import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/otadex_theme.dart';
 import '../../../../../core/constants/app_assets.dart';
 import '../../../../../core/utils/format_likes.dart';
-import '../../../../../core/widgets/collection_toggle.dart';
+import '../../../../../core/widgets/collection_bookmark_button.dart';
 import '../../../../../core/widgets/otadex_image.dart';
 
 class CharacterGridCard extends ConsumerStatefulWidget {
@@ -66,11 +66,12 @@ class _CharacterGridCardState extends ConsumerState<CharacterGridCard> {
               children: [
                 // Full-bleed image or fallback gradient
                 Builder(builder: (_) {
-                  final img = AppAssets.getByCharacterId(character.id).isNotEmpty
-                      ? AppAssets.getByCharacterId(character.id).first
-                      : character.images.isNotEmpty
-                          ? character.images.first
-                          : character.imagePath ?? '';
+                  final img =
+                      AppAssets.getByCharacterId(character.id).isNotEmpty
+                          ? AppAssets.getByCharacterId(character.id).first
+                          : character.images.isNotEmpty
+                              ? character.images.first
+                              : character.imagePath ?? '';
                   return img.isNotEmpty
                       ? OtadexImage(imagePath: img, fit: BoxFit.cover)
                       : _buildFallbackBg(character);
@@ -143,13 +144,16 @@ class _CharacterGridCardState extends ConsumerState<CharacterGridCard> {
                             height: 1.1,
                           ),
                         ),
-                        Text(
-                          character.animeName,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.nunitoSans(
-                            fontSize: 9,
-                            color: Colors.white.withValues(alpha: 0.55),
+                        Padding(
+                          padding: const EdgeInsets.only(right: 30),
+                          child: Text(
+                            character.animeName,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: GoogleFonts.nunitoSans(
+                              fontSize: 9,
+                              color: Colors.white.withValues(alpha: 0.55),
+                            ),
                           ),
                         ),
                         const SizedBox(height: 4),
@@ -209,44 +213,9 @@ class _CharacterGridCardState extends ConsumerState<CharacterGridCard> {
                     ),
                   ),
                 Positioned(
-                  top: 10,
-                  right: 10,
-                  child: Builder(builder: (context) {
-                    // Même source & même chemin d'écriture que le FAB de fiche
-                    // (collection Firestore). Zone tactile 44×44.
-                    final isCollected =
-                        ref.watch(isCollectedProvider(character.id));
-                    return GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () => toggleCollection(context, ref, character),
-                      child: SizedBox(
-                        width: 44,
-                        height: 44,
-                        child: Center(
-                          child: Container(
-                            width: 34,
-                            height: 34,
-                            decoration: BoxDecoration(
-                              color: theme.backgroundPrimary
-                                  .withValues(alpha: 0.75),
-                              shape: BoxShape.circle,
-                            ),
-                            child: Center(
-                              child: Icon(
-                                isCollected
-                                    ? Icons.bookmark_rounded
-                                    : Icons.bookmark_border_rounded,
-                                color: isCollected
-                                    ? AppColors.rankJonin
-                                    : theme.textSecondary,
-                                size: 18,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    );
-                  }),
+                  right: 0,
+                  bottom: 0,
+                  child: CollectionBookmarkButton(character: character),
                 ),
               ],
             ),

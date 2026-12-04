@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../core/theme/otadex_theme.dart';
+import 'animated_section_icon.dart';
 
 class SectionHeader extends StatelessWidget {
   final String title;
@@ -17,16 +18,20 @@ class SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = OtadexTheme.of(context);
+    final animated = AnimatedSectionIcon.fromTitle(title);
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 24, 16, 12),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           // Flexible + ellipsis : sur petit écran / police agrandie, le titre
           // cède la place au lien d'action au lieu de déborder de la Row.
-          Flexible(
+          if (animated != null) ...[
+            AnimatedSectionIcon(kind: animated.kind),
+            const SizedBox(width: 8),
+          ],
+          Expanded(
             child: Text(
-              title,
+              animated?.title ?? title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: GoogleFonts.rajdhani(

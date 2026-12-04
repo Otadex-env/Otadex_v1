@@ -1,34 +1,39 @@
 import 'dart:convert';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/constants/app_constants.dart';
+import '../../../core/providers/otadex_providers.dart';
 import '../../../core/router/app_router.dart';
+import '../../../core/services/user_profile_sync.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/skeleton_loader.dart';
+import 'widgets/profile_setup_steps.dart';
 
 class _Category {
   final String name;
-  final String emoji;
+  final String asset;
   final String example;
 
-  const _Category(this.name, this.emoji, this.example);
+  const _Category(this.name, this.asset, this.example);
 }
 
 const List<_Category> _categories = [
-  _Category('Shōnen', '🔥', 'One Piece, Naruto, MHA'),
-  _Category('Shōjo', '🌸', 'Fruits Basket, Sailor Moon'),
-  _Category('Seinen', '⚔️', 'Berserk, Vinland Saga'),
-  _Category('Josei', '💜', 'Nana, Chihayafuru'),
-  _Category('Manhwa', '🇰🇷', 'Solo Leveling, Tower of God'),
-  _Category('Webtoon', '📱', 'Lore Olympus, True Beauty'),
-  _Category('Donghua', '🐉', "The King's Avatar, MDZS"),
-  _Category('Isekai', '🌀', 'Re:Zero, Sword Art Online'),
-  _Category('Mecha', '🤖', 'Gundam, Evangelion'),
-  _Category('Slice of Life', '🍵', 'Your Lie in April, Clannad'),
+  _Category('Shōnen', 'assets/images/categories/shonen.svg', 'One Piece, Naruto, MHA'),
+  _Category('Shōjo', 'assets/images/categories/shojo.svg', 'Fruits Basket, Sailor Moon'),
+  _Category('Seinen', 'assets/images/categories/seinen.svg', 'Berserk, Vinland Saga'),
+  _Category('Josei', 'assets/images/categories/josei.svg', 'Nana, Chihayafuru'),
+  _Category('Manhwa', 'assets/images/categories/manhwa.svg', 'Solo Leveling, Tower of God'),
+  _Category('Webtoon', 'assets/images/categories/webtoon.svg', 'Lore Olympus, True Beauty'),
+  _Category('Donghua', 'assets/images/categories/donghua.svg', "The King's Avatar, MDZS"),
+  _Category('Isekai', 'assets/images/categories/isekai.svg', 'Re:Zero, Sword Art Online'),
+  _Category('Mecha', 'assets/images/categories/mecha.svg', 'Gundam, Evangelion'),
+  _Category('Slice of Life', 'assets/images/categories/slice_of_life.svg', 'Your Lie in April, Clannad'),
 ];
 
 class InterestsScreen extends StatefulWidget {
@@ -61,6 +66,11 @@ class _InterestsScreenState extends State<InterestsScreen> {
     final interests = _selected.map((i) => _categories[i].name).toList();
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(AppConstants.keyUserInterests, jsonEncode(interests));
+    UserProfileSync.saveInterests(interests);
+    if (mounted) {
+      ProviderScope.containerOf(context, listen: false)
+          .invalidate(recommendedCharactersProvider);
+    }
     await prefs.setBool(AppConstants.keyOnboardingCompleted, true);
 
     if (!mounted) return;
@@ -82,7 +92,12 @@ class _InterestsScreenState extends State<InterestsScreen> {
       ),
     );
 
-    context.go(AppRouter.home);
+    // L'écran d'âge attend ce `true` pour ramener à l'écran d'origine.
+    if (context.canPop()) {
+      context.pop(true);
+    } else {
+      context.go(AppRouter.home);
+    }
   }
 
   @override
@@ -127,6 +142,13 @@ class _InterestsScreenState extends State<InterestsScreen> {
             ),
           ),
           const SizedBox(height: 16),
+          const ProfileSetupSteps(
+            step: 3,
+            reason: 'Dernière étape : tes goûts remplissent la section '
+                '« Recommandés pour toi » de l’accueil. Tu pourras les '
+                'changer plus tard.',
+          ),
+          const SizedBox(height: 14),
           Text(
             'Tes univers préférés',
             style: GoogleFonts.rajdhani(
@@ -176,7 +198,8 @@ class _InterestsScreenState extends State<InterestsScreen> {
         // Le ratio 111/130 vaut pour la largeur seule ; le contenu (emoji +
         // nom sur 2 lignes + exemple) grandit avec la police système, d'où un
         // plancher en hauteur absolue.
-        final tileHeight = math.max(tileWidth * 130 / 111, 32 + 73 * textScale);
+        final tileHeight =
+            math.max(tileWidth * 170 / 111, 90 + 50 * textScale);
         return GridView.builder(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -337,15 +360,17 @@ class _CategoryCardState extends State<_CategoryCard>
               Center(
                 child: Padding(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
+                      const EdgeInsets.fromLTRB(6, 8, 6, 10),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(
-                        widget.category.emoji,
-                        style: const TextStyle(fontSize: 28),
+                      Expanded(
+                        child: SvgPicture.asset(
+                          widget.category.asset,
+                          fit: BoxFit.contain,
+                        ),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: 4),
                       Text(
                         widget.category.name,
                         textAlign: TextAlign.center,
