@@ -20,6 +20,7 @@ class CharRevelationsSection extends StatelessWidget {
         ? null
         : kLifeStateLabels[c.lifeState!.toLowerCase()];
     final items = [
+      if (c.hiddenRoleLabel != null) 'Rôle : ${c.hiddenRoleLabel}',
       if (state != null) 'État : $state',
       ...c.revelations,
     ];

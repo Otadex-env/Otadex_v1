@@ -517,6 +517,7 @@ class FirestoreCharacterService {
       mediaAppearances: [],
       quizQuestions: [],
       narrativeRole: _nonEmpty(d['role']),
+      hiddenRole: _nonEmpty(d['role_masque']),
       affiliation: _nonEmpty(d['affiliation']),
       lifeState: _nonEmpty(d['etat']),
       powerDetails: parsePowerDetails(d['pouvoirsDetail']),

@@ -3,7 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/models/character.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/narrative_role_badge.dart';
 import '../../../../core/widgets/otadex_image.dart';
+import 'anime_theme_button.dart';
 import 'char_circle_button.dart';
 import 'char_pill.dart';
 
@@ -206,6 +208,7 @@ class _CharDetailHeroState extends State<CharDetailHero>
                           color: Colors.white.withValues(alpha: 0.35)),
                       color: Colors.white70,
                     ),
+                    NarrativeRoleBadge(character: c),
                   ],
                 ),
                 const SizedBox(height: 8),
@@ -239,6 +242,13 @@ class _CharDetailHeroState extends State<CharDetailHero>
                       isActive: widget.isLiked,
                       activeColor: AppColors.error,
                       onTap: widget.onToggleLike,
+                    ),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: AnimeThemeButton(
+                        animeId: c.animeId,
+                        accent: c.accentColor,
+                      ),
                     ),
                   ],
                 ),

@@ -9,6 +9,7 @@ import '../../../../../core/theme/otadex_theme.dart';
 import '../../../../../core/constants/app_assets.dart';
 import '../../../../../core/utils/format_likes.dart';
 import '../../../../../core/widgets/collection_bookmark_button.dart';
+import '../../../../../core/widgets/narrative_role_badge.dart';
 import '../../../../../core/widgets/otadex_image.dart';
 
 class CharacterGridCard extends ConsumerStatefulWidget {
@@ -121,6 +122,13 @@ class _CharacterGridCardState extends ConsumerState<CharacterGridCard> {
                       ),
                     ),
                   ),
+
+                // Rôle (protagoniste, antagoniste…) — en haut à droite
+                Positioned(
+                  top: 8,
+                  right: 8,
+                  child: NarrativeRoleBadge(character: character, compact: true),
+                ),
 
                 // Info panel — bottom
                 Positioned(

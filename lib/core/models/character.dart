@@ -99,7 +99,7 @@ class SourcedQuote {
 
 /// Rôle narratif (`role` Firestore) → libellé affiché.
 const Map<String, String> kNarrativeRoleLabels = {
-  'principal': 'Principal',
+  'principal': 'Protagoniste',
   'allié': 'Allié',
   'rival': 'Rival',
   'mentor': 'Mentor',
@@ -167,6 +167,9 @@ class Character {
   // ── Nouveau format (facultatif : absent des fiches pas encore réécrites) ──
   /// `role` Firestore : principal, allié, rival… (≠ [role], qui porte `rang`).
   final String? narrativeRole;
+  /// `role_masque` : rôle qui dévoile l'intrigue (ex. traître caché).
+  /// Montré flouté, et seulement au toucher.
+  final String? hiddenRole;
   final String? affiliation;
   /// `etat` : vivant, décédé, inconnu. Affiché masqué (révélation).
   final String? lifeState;
@@ -178,6 +181,11 @@ class Character {
   String? get narrativeRoleLabel => narrativeRole == null
       ? null
       : kNarrativeRoleLabels[narrativeRole!.toLowerCase()];
+
+  /// Libellé du rôle masqué (spoiler), ou `null`.
+  String? get hiddenRoleLabel => hiddenRole == null
+      ? null
+      : kNarrativeRoleLabels[hiddenRole!.toLowerCase()];
 
   const Character({
     required this.id,
@@ -222,6 +230,7 @@ class Character {
     this.mediaAppearances = const [],
     this.quizQuestions = const [],
     this.narrativeRole,
+    this.hiddenRole,
     this.affiliation,
     this.lifeState,
     this.powerDetails = const [],
